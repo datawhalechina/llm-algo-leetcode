@@ -1,0 +1,4 @@
+models/
+speculative_lab_results/
+.ipynb_checkpoints/
+__pycache__/

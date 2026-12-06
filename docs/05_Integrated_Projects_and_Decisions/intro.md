@@ -29,6 +29,7 @@
 | [端到端性能优化与回归交付项目](./03_Performance_Optimization_Delivery/index.md) | 优化器路径、激活检查点与组合 | 固定训练负载下的完整训练步收益与回归判断 | [`PERF-CUDA-MECHANISM`](../gpu_environment_assets.md#perf-cuda-mechanism) |
 | [量化交付综合项目](./04_Quantization_Delivery/index.md) | GPTQ 产物生成、质量评测与 vLLM 部署 | 量化产物在目标服务负载下的质量、性能与资源结论 | [`Q-CUDA-MECHANISM`](../gpu_environment_assets.md#q-cuda-mechanism) → [`INF-VLLM-011-CU128`](../gpu_environment_assets.md#inf-vllm-011-cu128) |
 | [算子优化交付综合项目](./05_Operator_Optimization_Delivery/index.md) | Triton FlashAttention 与两层解码器预填充（prefill） | 固定形状下的输出正确性、长序列延迟与显存结论 | [`PERF-CUDA-MECHANISM`](../gpu_environment_assets.md#perf-cuda-mechanism) |
+| [推测解码原理与实验](./06_Speculative_Decoding_Delivery/index.md) | 原理导读、CPU 模拟、Qwen3-8B + EAGLE-3、Gemma 双模型与 Prompt Lookup | 采样正确性、草稿接受率、生成耗时、吞吐与显存；据实选择草稿长度与实现 | [独立实验环境与资源要求](./06_Speculative_Decoding_Delivery/ENVIRONMENT.md) |
 
 ## 5.2 开放实践项目
 

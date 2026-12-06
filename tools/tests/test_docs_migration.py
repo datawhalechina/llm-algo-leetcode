@@ -74,7 +74,7 @@ class DocsMigrationTests(unittest.TestCase):
         return source
 
     def output_tree(self, root):
-        return {str(p.relative_to(root)): p.read_bytes()
+        return {p.relative_to(root).as_posix(): p.read_bytes()
                 for p in (root / "docs").rglob("*") if p.is_file()}
 
     def test_converter_script_outputs_match_in_temporary_roots(self):
@@ -84,6 +84,12 @@ class DocsMigrationTests(unittest.TestCase):
                 root = Path(directory)
                 source = self.make_fixture(root, "05_Integrated_Projects_and_Decisions/01_Project")
                 (source / "project_config.example.yaml").write_text("project: fixture\n")
+                (source / "environment.yml").write_text("name: fixture\n")
+                notebook_path = source / "01_Example.ipynb"
+                notebook = json.loads(notebook_path.read_text())
+                notebook["cells"][0]["source"].append("![diagram](attachment:round.png)\n")
+                notebook["cells"][0]["attachments"] = {"round.png": {"image/png": "aW1hZ2U="}}
+                notebook_path.write_text(json.dumps(notebook))
                 before = {p: p.read_bytes() for p in source.iterdir()}
                 sibling = root / "docs/03_Triton_Kernels/keep.md"
                 sibling.parent.mkdir(parents=True)
@@ -97,7 +103,11 @@ class DocsMigrationTests(unittest.TestCase):
                 self.assertEqual({p: p.read_bytes() for p in source.iterdir()}, before)
                 tree = self.output_tree(root)
                 self.assertIn("docs/05_Integrated_Projects_and_Decisions/01_Project/01_Example.md", tree)
-                self.assertEqual(tree["docs/05_Integrated_Projects_and_Decisions/01_Project/project_config.example.yaml"], b"project: fixture\n")
+                self.assertEqual(tree["docs/05_Integrated_Projects_and_Decisions/01_Project/project_config.example.yaml"].replace(b"\r\n", b"\n"), b"project: fixture\n")
+                self.assertEqual(tree["docs/05_Integrated_Projects_and_Decisions/01_Project/environment.yml"].replace(b"\r\n", b"\n"), b"name: fixture\n")
+                page = tree["docs/05_Integrated_Projects_and_Decisions/01_Project/01_Example.md"].decode("utf-8")
+                self.assertIn("![diagram](data:image/png;base64,aW1hZ2U=)", page)
+                self.assertNotIn("attachment:round.png", page)
                 outputs.append(tree)
         self.assertEqual(outputs[0], outputs[1])
 

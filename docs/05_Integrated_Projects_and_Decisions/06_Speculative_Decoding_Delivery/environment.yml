@@ -1,0 +1,26 @@
+# Linux x86_64 + NVIDIA GPU; create with: conda env create -f environment.yml
+# Install PyTorch from pip, together with the CUDA wheels used by this tutorial.
+name: speculative-decoding
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      - torch==2.10.0+cu128
+      - torchvision==0.25.0+cu128
+      - torchaudio==2.10.0+cu128
+      - vllm==0.18.0
+      - transformers==4.57.6
+      - huggingface-hub==0.36.2
+      - accelerate==1.7.0
+      - numpy==2.2.6
+      - pandas==2.3.3
+      - matplotlib==3.10.9
+      - requests==2.34.2
+      - prometheus-client==0.26.0
+      - tqdm==4.70.1
+      - ipykernel==7.3.0
+      - jupyterlab==4.6.6
