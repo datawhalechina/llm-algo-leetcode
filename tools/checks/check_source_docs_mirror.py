@@ -25,7 +25,7 @@ SOURCE_DIRS = [
     ROOT / "05_Integrated_Projects_and_Decisions",
 ]
 DOCS_DIR = ROOT / "docs"
-MIRROR_ASSET_NAMES = {"project_config.example.yaml"}
+MIRROR_ASSET_NAMES = {"project_config.example.yaml", "environment.yml"}
 
 
 def is_mirrored_source(path: Path) -> bool:
