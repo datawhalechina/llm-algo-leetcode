@@ -84,6 +84,13 @@ class DocumentToolingTests(unittest.TestCase):
         self.assertEqual(normalized, "# Example\n\n[page](./example.md)\n")
         self.assertEqual(converter.normalize_generated_markdown(normalized), normalized)
 
+    def test_notebook_links_with_fragments_point_to_markdown(self):
+        text = "[section](./one.ipynb#intro) [cell](./one.ipynb#cell-id=example)"
+        self.assertEqual(
+            converter.normalize_markdown_links(text),
+            "[section](./one.md#intro) [cell](./one.md)",
+        )
+
     def test_explicit_empty_directory_does_not_fall_back_to_all_parts(self):
         """A local conversion must not silently select unrelated chapters."""
         with tempfile.TemporaryDirectory() as directory, working_directory(directory):
