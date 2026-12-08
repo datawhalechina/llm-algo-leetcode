@@ -1,66 +1,45 @@
-name: Deploy VitePress site to EdgeOne
+name: Build and Deploy to EdgeOne
 
 on:
   push:
     branches: [main, master]
   workflow_dispatch:
 
-permissions:
-  contents: read
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Setup Node
+
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '22.11.0'
           cache: npm
           cache-dependency-path: package-lock.json
+
       - name: Install dependencies
         run: npm ci
+
+      # 保留你原版的 Python 检查
       - name: Check SVG layout regressions
         working-directory: ./
         run: python tools/check_svg_layout.py
-      - name: Build with VitePress
+
+      # 保留 8GB 内存限制，防止构建 400 多节教程时崩溃
+      - name: Build project
         env:
           NODE_OPTIONS: --max-old-space-size=8192
         run: npm run docs:build
-      # 把构建好的静态文件存下来，传给下一个部署任务
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: dist
-          path: docs/.vitepress/dist
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    name: Deploy to EdgeOne
-    steps:
-      - name: Download artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: dist
-          path: ./dist
-          
+      # 使用官方给的部署命令，填入实际目录和项目名
       - name: Deploy to EdgeOne
-        # 这里直接读取管理员在组织层面配置的 Token
+        run: npx edgeone makers deploy docs/.vitepress/dist -n hugging-infra -t ${{ secrets.EDGEONE_API_TOKEN }}
         env:
           EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
-        run: |
-          # 这里调用 EdgeOne 的 CLI 工具进行部署
-          # 如果管理员给了你具体的部署命令，请把下面这行替换掉
-          npx edgeone-cli deploy ./dist --project-name hugging-infra --token $EDGEONE_API_TOKEN
 # name: Deploy VitePress site to Pages
 
 # on:
