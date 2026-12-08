@@ -67,18 +67,19 @@ cp project_config.example.yaml project_config.yaml
 
 JupyterLab 打开 `Jev_Guy_Jupyter_Project.ipynb` → **Run All**。零配置可完整跑通主线（随机/规则大脑、环境物理、录像导出）；填入模型路径后 SemIf / kev / 采集 / 训练章节自动解锁。
 
-**模型权重不在仓库内**（按需下载）：
+**模型权重不在仓库内**（按需下载；以下路径与 `project_config.example.yaml` 缺省值一一对应，AutoDL 上照抄后 `cp` 配置即可直接用）：
 
 ```bash
+# kev 成品 adapter（81MB，ModelScope）
+modelscope download --model MilkveScope/kev-v1 --local_dir /root/autodl-tmp/models/kev-v1
+
 # kev / 训练用 bf16 基座（8.8GB，二选一）
-modelscope download --model Qwen/Qwen3.5-4B --local_dir /path/qwen35-4b-bf16
-# 或：HF_ENDPOINT=https://hf-mirror.com huggingface-cli download Qwen/Qwen3.5-4B --local-dir /path/qwen35-4b-bf16
+modelscope download --model Qwen/Qwen3.5-4B --local_dir /root/autodl-tmp/models/qwen35-4b-bf16
+# 或：HF_ENDPOINT=https://hf-mirror.com huggingface-cli download Qwen/Qwen3.5-4B --local-dir /root/autodl-tmp/models/qwen35-4b-bf16
 
 # SemIf 用 GGUF（2.6GB）
 HF_ENDPOINT=https://hf-mirror.com huggingface-cli download \
-  SandLogicTechnologies/Qwen3.5-4B-GGUF Qwen3.5-4B_Q4_k_m.gguf --local-dir /path/models
-
-# kev 成品 adapter（81MB）：见下方模型链接节，或用第 8 节自行训练
+  SandLogicTechnologies/Qwen3.5-4B-GGUF Qwen3.5-4B_Q4_k_m.gguf --local-dir /root/autodl-tmp/models/gguf
 ```
 
 ## jev 模型链接（kev，100 字简介）
