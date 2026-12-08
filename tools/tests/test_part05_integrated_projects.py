@@ -76,9 +76,7 @@ def main() -> None:
         assert project["project_type"] == "integrated_delivery"
         assert project["primary_owner"] == "integrated_projects"
         assert project["target_contract"] == contract
-        assert project["notebook"] == str(
-            (PART / notebook_relative_path).relative_to(ROOT)
-        )
+        assert project["notebook"] == (PART / notebook_relative_path).relative_to(ROOT).as_posix()
     for relative_path, (semantic_id, stages) in EXPECTED.items():
         notebook_path = PART / relative_path
         notebook = json.loads(notebook_path.read_text(encoding="utf-8"))
@@ -121,7 +119,7 @@ def main() -> None:
             assert ast.literal_eval(stage_checks[0].comparators[0]) == set(stages)
         else:
             assert protocol.get("stages") == stages
-        assert projects[semantic_id]["notebook"] == str(notebook_path.relative_to(ROOT))
+        assert projects[semantic_id]["notebook"] == notebook_path.relative_to(ROOT).as_posix()
     print("Part 05 integrated project structure: ok")
 
 
