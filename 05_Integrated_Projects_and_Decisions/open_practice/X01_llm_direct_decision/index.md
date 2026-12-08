@@ -31,8 +31,10 @@
 ## 环境要求（一句命令）
 
 ```bash
-pip install pyyaml numpy pygame imageio imageio-ffmpeg llama-cpp-python torch transformers peft accelerate bitsandbytes
+pip install pyyaml numpy pygame imageio imageio-ffmpeg llama-cpp-python transformers peft accelerate bitsandbytes
 ```
+
+> ⚠️ **命令里故意不含 torch**：AutoDL / 魔搭等 GPU 镜像已自带与驱动匹配的 CUDA 版 torch。让 pip 重装或连带升级它（例如被 transformers 新版拉上去）会导致 torch 的 CUDA 版本超过实例驱动版本，GPU 直接不可用（实测：AutoDL 驱动 12.6 + torch 2.15 cu13.2 → `cuda.is_available()=False`）。仅本地裸机（Mac / 无镜像 Linux）才需要自行 `pip install torch`。
 
 **版本说明**（下表为两个真实环境验证过的版本；更低版本未验证，请以满足"最低版本"为准）：
 
@@ -43,7 +45,7 @@ pip install pyyaml numpy pygame imageio imageio-ffmpeg llama-cpp-python torch tr
 | pygame | 2.5 | 2.6.1 | **录像必需**，缺失则无任何 mp4 产出 |
 | imageio + imageio-ffmpeg | 2.31 / 0.4 | 2.38.0 / 0.6.0 | **录像必需**，同上 |
 | llama-cpp-python | 0.2.90 | 0.3.36 | SemIf 大脑；CUDA 加速需编译（见常见问题表） |
-| torch | 2.4 | 2.14.1（MPS）/ 2.13（CUDA） | AutoDL 镜像一般自带 |
+| torch | 2.4 | 2.14.1（MPS）/ 2.13（CUDA） | **GPU 镜像已自带，勿让 pip 动它**（见常见问题表） |
 | transformers | 4.56 | 5.18.0 | 需支持 Qwen3.5 GDN 架构，**勿用过旧版本** |
 | peft | 0.13 | 0.20.0（训练）/ 0.21.2（推理） | 训练环境实测 0.20.0 |
 | accelerate | 1.0 | 1.15.0 | 训练节需要 |
@@ -149,6 +151,7 @@ HF_ENDPOINT=https://hf-mirror.com huggingface-cli download \
 | Mac 上全部章节跑完后进程退出时报 `GGML_ASSERT([rsets->data count] == 0)` | llama.cpp Metal 后端退出清理阶段的已知 bug（上游 issue #17869），发生在结果产出之后，**无害可忽略** |
 | `sh -c '$VAR'` 变量不展开 | 单引号内变量不继承，训练参数一律全内联写死，避免脚本变量传递 |
 | Run All 跑完但 `replays/` 里没有任何 mp4 | fresh 环境未装 pygame/imageio，相关章节被自动跳过；`pip install pygame imageio imageio-ffmpeg` 后重跑 |
+| 装完依赖后 `torch.cuda.is_available()` 变 False / 报 `torchvision requires torch==X` | 镜像自带 torch 被 transformers 新版连带升级，CUDA 版本超过驱动版本。修复：重置系统（最快），或 `pip install torch==<镜像原版本> torchvision==<对应版本>` + `pip install "transformers==4.56.*"`。预防：安装命令里不要含 torch |
 
 ---
 
