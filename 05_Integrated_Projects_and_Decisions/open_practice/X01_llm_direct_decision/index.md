@@ -63,7 +63,7 @@ pip install pygame imageio imageio-ffmpeg llama-cpp-python
 pip install pyyaml numpy pygame imageio imageio-ffmpeg
 ```
 
-`vllm` 仅用于可选的 E3 推理优化章节（已验证 0.31；会强制替换 torch 为 CUDA 版全家桶，约 3GB），**默认不装**，对应章节自动跳过。
+`vllm` 仅用于可选的第 9 节 E3 prefix cache 推理优化实验（它是推理引擎，**训练用的是 PyTorch + PEFT，与 vllm 无关**；已验证 0.31；会强制替换 torch 为 CUDA 版全家桶，约 3GB），**默认不装**，对应章节自动跳过。
 
 > ⚠️ **务必先装依赖再 Run All**：notebook 对缺失依赖的处理是"打印跳过、继续执行"，fresh 环境直接 Run All 会跑完但**一个录像都产不出**。第 0 节自检会以醒目警告提示缺失的核心依赖。
 
@@ -107,7 +107,7 @@ HF_ENDPOINT=https://hf-mirror.com huggingface-cli download \
 |:---|:---|
 | 基线与候选 | 基线：random、规则专家、SemIf（零样本提示）；候选：kev（QLoRA NF4 微调 Qwen3.5-4B，step2000） |
 | 工作负载与数据 | 决策负载：~300 token 状态 → 8 动作概率，5Hz；训练数据由第 7 节规则专家自采集（36k 样本 jsonl），seed 可复现 |
-| 运行环境 | 推理：llama.cpp（GGUF Q4）或 transformers（bf16，MPS/CUDA/CPU 自适应）；训练：24GB 显存，QLoRA NF4 |
+| 运行环境 | 推理：llama.cpp（GGUF Q4，SemIf）或 transformers（bf16，kev，MPS/CUDA/CPU 自适应）；训练：PyTorch + PEFT，QLoRA NF4，24GB 显存。**vllm 不参与训练**，仅用于第 9 节 E3 prefix cache 推理优化实验（可选） |
 | 质量/正确性门槛 | kev 评估胜率：vs random ≥ 90%、vs 规则 dvd ≥ 90%（演示默认各 3 局）；实测 30 局 100% / 96.7% |
 | 资源预算 | 训练约 6.6h（24GB 卡，bs8+ckpt）；推理 GGUF Q4 约 3GB 内存 |
 
