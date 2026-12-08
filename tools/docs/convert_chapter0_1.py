@@ -164,7 +164,7 @@ def main():
     print(f"✅ 转换完成: {converted_count} 个 Notebook")
 
     md_count = 0
-    for md_path in sorted(glob.glob("*/*.md")):
+    for md_path in sorted(path.replace("\\", "/") for path in glob.glob("*/*.md")):
         if md_path.startswith("docs/") or md_path.startswith("scripts/"):
             continue
         if not (
