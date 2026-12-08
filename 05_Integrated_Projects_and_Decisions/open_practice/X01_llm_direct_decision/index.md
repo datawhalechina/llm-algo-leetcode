@@ -31,10 +31,10 @@
 ## 环境要求（一句命令）
 
 ```bash
-pip install pyyaml numpy pygame imageio imageio-ffmpeg llama-cpp-python "transformers>=4.56,<5" peft accelerate bitsandbytes
+pip install pyyaml numpy pygame imageio imageio-ffmpeg llama-cpp-python "transformers>=4.56,<5" peft accelerate bitsandbytes modelscope
 ```
 
-> ⚠️ **命令里有两个版本考虑**：① 不含 torch——AutoDL / 魔搭等 GPU 镜像已自带与驱动匹配的 CUDA 版 torch，让 pip 动它会导致 CUDA 版本超过驱动（实测：AutoDL 驱动 12.6 + torch 2.15 cu13.2 → `cuda.is_available()=False`）；② transformers 限制 `<5`——5.x 要求新版 torch，会**连带升级**镜像自带的 torch，只在命令里去掉 torch 是防不住的。本地裸机（Mac / 无镜像 Linux）可自行安装 torch，也可放开 transformers 上限。
+> ⚠️ **命令里有两个版本考虑**：① 不含 torch——AutoDL / 魔搭等 GPU 镜像已自带与驱动匹配的 CUDA 版 torch，让 pip 动它会导致 CUDA 版本超过驱动（实测：AutoDL 驱动 12.6 + torch 2.15 cu13.2 → `cuda.is_available()=False`）；② transformers 限制 `<5`——5.x 要求新版 torch，会**连带升级**镜像自带的 torch，只在命令里去掉 torch 是防不住的。本地裸机（Mac / 无镜像 Linux）可自行安装 torch，也可放开 transformers 上限。`modelscope` 用于下载模型权重（第二步要用）。
 
 **版本说明**（下表为两个真实环境验证过的版本；更低版本未验证，请以满足"最低版本"为准）：
 
@@ -152,6 +152,7 @@ HF_ENDPOINT=https://hf-mirror.com huggingface-cli download \
 | `sh -c '$VAR'` 变量不展开 | 单引号内变量不继承，训练参数一律全内联写死，避免脚本变量传递 |
 | Run All 跑完但 `replays/` 里没有任何 mp4 | fresh 环境未装 pygame/imageio，相关章节被自动跳过；`pip install pygame imageio imageio-ffmpeg` 后重跑 |
 | 装完依赖后 `torch.cuda.is_available()` 变 False / 报 `torchvision requires torch==X` | 镜像自带 torch 被 transformers 新版连带升级，CUDA 版本超过驱动版本。修复：重置系统（最快），或 `pip install torch==<镜像原版本> torchvision==<对应版本>` + `pip install "transformers==4.56.*"`。预防：安装命令里不要含 torch |
+| `modelscope: command not found` | 没装 modelscope CLI：`pip install modelscope`（新版安装命令已包含） |
 
 ---
 
