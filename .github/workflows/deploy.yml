@@ -1,4 +1,4 @@
-name: Deploy VitePress site to Pages
+name: Deploy VitePress site to EdgeOne
 
 on:
   push:
@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -28,8 +26,6 @@ jobs:
           node-version: 20
           cache: npm
           cache-dependency-path: package-lock.json
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
       - name: Install dependencies
         run: npm ci
       - name: Check SVG layout regressions
@@ -39,19 +35,86 @@ jobs:
         env:
           NODE_OPTIONS: --max-old-space-size=8192
         run: npm run docs:build
+      # 把构建好的静态文件存下来，传给下一个部署任务
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
+          name: dist
           path: docs/.vitepress/dist
 
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     needs: build
     runs-on: ubuntu-latest
-    name: Deploy
+    name: Deploy to EdgeOne
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: ./dist
+          
+      - name: Deploy to EdgeOne
+        # 这里直接读取管理员在组织层面配置的 Token
+        env:
+          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
+        run: |
+          # 这里调用 EdgeOne 的 CLI 工具进行部署
+          # 如果管理员给了你具体的部署命令，请把下面这行替换掉
+          npx edgeone-cli deploy ./dist --project-name hugging-infra --token $EDGEONE_API_TOKEN
+# name: Deploy VitePress site to Pages
+
+# on:
+#   push:
+#     branches: [main, master]
+#   workflow_dispatch:
+
+# permissions:
+#   contents: read
+#   pages: write
+#   id-token: write
+
+# concurrency:
+#   group: pages
+#   cancel-in-progress: false
+
+# jobs:
+#   build:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Checkout
+#         uses: actions/checkout@v4
+#         with:
+#           fetch-depth: 0
+#       - name: Setup Node
+#         uses: actions/setup-node@v4
+#         with:
+#           node-version: 20
+#           cache: npm
+#           cache-dependency-path: package-lock.json
+#       - name: Setup Pages
+#         uses: actions/configure-pages@v4
+#       - name: Install dependencies
+#         run: npm ci
+#       - name: Check SVG layout regressions
+#         working-directory: ./
+#         run: python tools/check_svg_layout.py
+#       - name: Build with VitePress
+#         env:
+#           NODE_OPTIONS: --max-old-space-size=8192
+#         run: npm run docs:build
+#       - name: Upload artifact
+#         uses: actions/upload-pages-artifact@v3
+#         with:
+#           path: docs/.vitepress/dist
+
+#   deploy:
+#     environment:
+#       name: github-pages
+#       url: ${{ steps.deployment.outputs.page_url }}
+#     needs: build
+#     runs-on: ubuntu-latest
+#     name: Deploy
+#     steps:
+#       - name: Deploy to GitHub Pages
+#         id: deployment
+#         uses: actions/deploy-pages@v4
