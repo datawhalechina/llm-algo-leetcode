@@ -31,10 +31,9 @@ jobs:
         with:
           node-version: 20
           cache: npm
-          cache-dependency-path: docs/package-lock.json
+          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
-        working-directory: ./docs
         run: npm ci
 
       - name: Sanitize branch name
@@ -49,7 +48,6 @@ jobs:
         run: python tools/check_svg_layout.py
 
       - name: Build with VitePress
-        working-directory: ./docs
         env:
           NODE_OPTIONS: --max-old-space-size=8192
         run: npm run docs:build

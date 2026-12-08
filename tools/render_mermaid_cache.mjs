@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = path.resolve(fileURLToPath(new URL('..', import.meta.url)))
 const DOCS = path.join(ROOT, 'docs')
 const OUTPUT = path.join(DOCS, '.vitepress', 'cache', 'mermaid-cache.json')
-const MERMAID_DIST = path.join(DOCS, 'node_modules', 'mermaid', 'dist')
+const MERMAID_DIST = path.join(ROOT, 'node_modules', 'mermaid', 'dist')
 const CHROME = process.env.CHROME_BIN || 'google-chrome'
 
 const MERMAID_FENCE = /^```mermaid\s*$/
