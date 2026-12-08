@@ -27,13 +27,36 @@
 pip install pyyaml numpy pygame imageio imageio-ffmpeg llama-cpp-python torch transformers peft accelerate bitsandbytes
 ```
 
+**版本说明**（下表为两个真实环境验证过的版本；更低版本未验证，请以满足"最低版本"为准）：
+
+| 包 | 最低版本 | 已验证版本 | 说明 |
+|:---|:---|:---|:---|
+| pyyaml | 6.0 | 6.0.3 | 配置加载，缺失会直接报错退出 |
+| numpy | 1.26 | 2.5.3 | — |
+| pygame | 2.5 | 2.6.1 | **录像必需**，缺失则无任何 mp4 产出 |
+| imageio + imageio-ffmpeg | 2.31 / 0.4 | 2.38.0 / 0.6.0 | **录像必需**，同上 |
+| llama-cpp-python | 0.2.90 | 0.3.36 | SemIf 大脑；CUDA 加速需编译（见常见问题表） |
+| torch | 2.4 | 2.14.1（MPS）/ 2.13（CUDA） | AutoDL 镜像一般自带 |
+| transformers | 4.56 | 5.18.0 | 需支持 Qwen3.5 GDN 架构，**勿用过旧版本** |
+| peft | 0.13 | 0.20.0（训练）/ 0.21.2（推理） | 训练环境实测 0.20.0 |
+| accelerate | 1.0 | 1.15.0 | 训练节需要 |
+| bitsandbytes | 0.43 | — | 仅 CUDA 训练节需要（NF4）；Mac/CPU 跳过 |
+
 已按仓库指南装过 **`PT-SFT-CUDA`**（`llm_pt_sft_cu128`）环境的同学**直接复用即可**，只需补装演示依赖：
 
 ```bash
 pip install pygame imageio imageio-ffmpeg llama-cpp-python
 ```
 
-`vllm` 仅用于可选的 E3 推理优化章节，体积约 3GB 且会替换 torch 版本，**默认不装**，对应章节自动跳过。
+**只想快速验证能出对战录屏**（不需要任何模型）的最小安装：
+
+```bash
+pip install pyyaml numpy pygame imageio imageio-ffmpeg
+```
+
+`vllm` 仅用于可选的 E3 推理优化章节（已验证 0.31；会强制替换 torch 为 CUDA 版全家桶，约 3GB），**默认不装**，对应章节自动跳过。
+
+> ⚠️ **务必先装依赖再 Run All**：notebook 对缺失依赖的处理是"打印跳过、继续执行"，fresh 环境直接 Run All 会跑完但**一个录像都产不出**。第 0 节自检会以醒目警告提示缺失的核心依赖。
 
 ## 快速开始（一键运行）
 
@@ -115,6 +138,7 @@ HF_ENDPOINT=https://hf-mirror.com huggingface-cli download \
 | Mac 首次 import torch 卡几分钟 | Gatekeeper 全量扫描大 wheel 所致，属正常现象，等即可 |
 | Mac 上全部章节跑完后进程退出时报 `GGML_ASSERT([rsets->data count] == 0)` | llama.cpp Metal 后端退出清理阶段的已知 bug（上游 issue #17869），发生在结果产出之后，**无害可忽略** |
 | `sh -c '$VAR'` 变量不展开 | 单引号内变量不继承，训练参数一律全内联写死，避免脚本变量传递 |
+| Run All 跑完但 `replays/` 里没有任何 mp4 | fresh 环境未装 pygame/imageio，相关章节被自动跳过；`pip install pygame imageio imageio-ffmpeg` 后重跑 |
 
 ## 扩展方向（出口宽：三个专题 + 场景扩展）
 
