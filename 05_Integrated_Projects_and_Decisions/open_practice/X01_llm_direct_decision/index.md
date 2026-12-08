@@ -10,8 +10,8 @@
 
 开始前建议具备（链接为本仓库对应章节）：
 
-- [Part 01 硬件、数学与系统](../../01_Hardware_Math_and_Systems/)：显存账本概念（参数量 / 激活 / 梯度各占多少）
-- [Part 02 PyTorch 基础](../../02_PyTorch_Algorithms/)：张量、autograd、训练循环基本结构
+- [Part 01 硬件、数学与系统](../../../01_Hardware_Math_and_Systems/)：显存账本概念（参数量 / 激活 / 梯度各占多少）
+- [Part 02 PyTorch 基础](../../../02_PyTorch_Algorithms/)：张量、autograd、训练循环基本结构
 - 后训练基本概念：SFT / LoRA / QLoRA 的区别（见 [后训练专题](../../../topic_discussion/post_training_optimization/quickstart.md)）
 - 推理基本概念：prefill / decode、KV cache（见 [显存与推理优化专题](../../../topic_discussion/memory_performance_tuning/intro.md)）
 
