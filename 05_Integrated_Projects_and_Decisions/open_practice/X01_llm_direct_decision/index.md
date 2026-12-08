@@ -31,10 +31,10 @@
 ## 环境要求（一句命令）
 
 ```bash
-pip install pyyaml numpy pygame imageio imageio-ffmpeg llama-cpp-python transformers peft accelerate bitsandbytes
+pip install pyyaml numpy pygame imageio imageio-ffmpeg llama-cpp-python "transformers>=4.56,<5" peft accelerate bitsandbytes
 ```
 
-> ⚠️ **命令里故意不含 torch**：AutoDL / 魔搭等 GPU 镜像已自带与驱动匹配的 CUDA 版 torch。让 pip 重装或连带升级它（例如被 transformers 新版拉上去）会导致 torch 的 CUDA 版本超过实例驱动版本，GPU 直接不可用（实测：AutoDL 驱动 12.6 + torch 2.15 cu13.2 → `cuda.is_available()=False`）。仅本地裸机（Mac / 无镜像 Linux）才需要自行 `pip install torch`。
+> ⚠️ **命令里有两个版本考虑**：① 不含 torch——AutoDL / 魔搭等 GPU 镜像已自带与驱动匹配的 CUDA 版 torch，让 pip 动它会导致 CUDA 版本超过驱动（实测：AutoDL 驱动 12.6 + torch 2.15 cu13.2 → `cuda.is_available()=False`）；② transformers 限制 `<5`——5.x 要求新版 torch，会**连带升级**镜像自带的 torch，只在命令里去掉 torch 是防不住的。本地裸机（Mac / 无镜像 Linux）可自行安装 torch，也可放开 transformers 上限。
 
 **版本说明**（下表为两个真实环境验证过的版本；更低版本未验证，请以满足"最低版本"为准）：
 
@@ -46,7 +46,7 @@ pip install pyyaml numpy pygame imageio imageio-ffmpeg llama-cpp-python transfor
 | imageio + imageio-ffmpeg | 2.31 / 0.4 | 2.38.0 / 0.6.0 | **录像必需**，同上 |
 | llama-cpp-python | 0.2.90 | 0.3.36 | SemIf 大脑；CUDA 加速需编译（见常见问题表） |
 | torch | 2.4 | 2.14.1（MPS）/ 2.13（CUDA） | **GPU 镜像已自带，勿让 pip 动它**（见常见问题表） |
-| transformers | 4.56 | 5.18.0 | 需支持 Qwen3.5 GDN 架构，**勿用过旧版本** |
+| transformers | 4.56 | 5.18.0 | 需支持 Qwen3.5 GDN 架构；**GPU 镜像环境请用 `>=4.56,<5`**（5.x 会连带升级 torch） |
 | peft | 0.13 | 0.20.0（训练）/ 0.21.2（推理） | 训练环境实测 0.20.0 |
 | accelerate | 1.0 | 1.15.0 | 训练节需要 |
 | bitsandbytes | 0.43 | — | 仅 CUDA 训练节需要（NF4）；Mac/CPU 跳过 |
