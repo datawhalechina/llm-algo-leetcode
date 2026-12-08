@@ -31,10 +31,18 @@
 ## 环境要求（一句命令）
 
 ```bash
+# GPU 机器（AutoDL / 魔搭等）
+pip install pyyaml numpy pygame imageio imageio-ffmpeg "transformers>=4.56,<5" peft accelerate bitsandbytes modelscope
+CMAKE_ARGS="-DGGML_CUDA=on" pip install llama-cpp-python --no-cache-dir   # 必须带 CUDA 编译，约 10-20 min
+
+# 纯 CPU / Mac
 pip install pyyaml numpy pygame imageio imageio-ffmpeg llama-cpp-python "transformers>=4.56,<5" peft accelerate bitsandbytes modelscope
 ```
 
-> ⚠️ **命令里有两个版本考虑**：① 不含 torch——AutoDL / 魔搭等 GPU 镜像已自带与驱动匹配的 CUDA 版 torch，让 pip 动它会导致 CUDA 版本超过驱动（实测：AutoDL 驱动 12.6 + torch 2.15 cu13.2 → `cuda.is_available()=False`）；② transformers 限制 `<5`——5.x 要求新版 torch，会**连带升级**镜像自带的 torch，只在命令里去掉 torch 是防不住的。本地裸机（Mac / 无镜像 Linux）可自行安装 torch，也可放开 transformers 上限。`modelscope` 用于下载模型权重（第二步要用）。
+> ⚠️ **三个版本/编译考虑**：
+> ① **不含 torch**——AutoDL / 魔搭等 GPU 镜像已自带与驱动匹配的 CUDA 版 torch，让 pip 动它会导致 CUDA 版本超过驱动（实测：AutoDL 驱动 12.6 + torch 2.15 cu13.2 → `cuda.is_available()=False`）；
+> ② **transformers 限制 `<5`**——5.x 要求新版 torch，会**连带升级**镜像自带的 torch，只在命令里去掉 torch 是防不住的；
+> ③ **GPU 机器上 llama-cpp-python 必须带 `GGML_CUDA=on` 编译**——默认 pip 安装是 CPU 版，SemIf 决策会慢到不可用（实测 210s/决策，CUDA 版 1-3s）。`modelscope` 用于下载模型权重（第二步要用）。
 
 **版本说明**（下表为两个真实环境验证过的版本；更低版本未验证，请以满足"最低版本"为准）：
 
@@ -44,7 +52,7 @@ pip install pyyaml numpy pygame imageio imageio-ffmpeg llama-cpp-python "transfo
 | numpy | 1.26 | 2.5.3 | — |
 | pygame | 2.5 | 2.6.1 | **录像必需**，缺失则无任何 mp4 产出 |
 | imageio + imageio-ffmpeg | 2.31 / 0.4 | 2.38.0 / 0.6.0 | **录像必需**，同上 |
-| llama-cpp-python | 0.2.90 | 0.3.36 | SemIf 大脑；CUDA 加速需编译（见常见问题表） |
+| llama-cpp-python | 0.2.90 | 0.3.36（CPU）/ 0.3.38（CUDA 编译） | SemIf 大脑；**GPU 机器必须 `GGML_CUDA=on` 编译**，CPU 版慢到不可用 |
 | torch | 2.4 | 2.14.1（MPS）/ 2.13（CUDA） | **GPU 镜像已自带，勿让 pip 动它**（见常见问题表） |
 | transformers | 4.56 | 5.18.0 | 需支持 Qwen3.5 GDN 架构；**GPU 镜像环境请用 `>=4.56,<5`**（5.x 会连带升级 torch） |
 | peft | 0.13 | 0.20.0（训练）/ 0.21.2（推理） | 训练环境实测 0.20.0 |
@@ -142,7 +150,8 @@ HF_ENDPOINT=https://hf-mirror.com huggingface-cli download \
 | pip 下载慢或镜像 404 | 终端先 `export PIP_INDEX_URL=https://pypi.org/simple PIP_DEFAULT_TIMEOUT=120 PIP_RETRIES=8`，或换国内镜像 |
 | GitHub clone 卡住 / 502 | 走加速前缀：`git clone https://ghfast.top/https://github.com/...` |
 | HuggingFace 下载失败 | 换镜像：`HF_ENDPOINT=https://hf-mirror.com`，或改用 modelscope |
-| llama-cpp-python CUDA 编译失败 | 退回 CPU 版直接 `pip install llama-cpp-python`（SemIf 节仍可用，仅速度慢） |
+| SemIf 决策延迟 >100s（正常应 1-3s） | 装成了 CPU 版 llama-cpp-python。GPU 机器必须：`CMAKE_ARGS="-DGGML_CUDA=on" pip install llama-cpp-python --no-cache-dir`（先 `pip uninstall -y llama-cpp-python`）。CPU 版在共享 vCPU 上实测 210s/决策，3 局评估要跑十几小时 |
+| llama-cpp-python CUDA 编译失败 | 退回 CPU 版直接 `pip install llama-cpp-python`（SemIf 节可用但极慢，建议把 `demo.eval_matches` 调成 1 仅作冒烟） |
 | vllm 推理报 token 超 1024 | prompt padding 后超默认长度，把 `max_model_len` 调到 2048 |
 | 训练中途 OOM / 被掐断 | notebook 训练节已带 `--save-every 500` 快照机制，从最近 ckpt 恢复即可；历史切片回绕 bug 已修复（游标采样） |
 | 无显示器环境 pygame 报错 | notebook 已内置 `SDL_VIDEODRIVER=dummy`，请勿删除 |
