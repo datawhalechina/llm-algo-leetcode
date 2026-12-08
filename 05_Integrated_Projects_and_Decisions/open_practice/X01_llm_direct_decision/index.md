@@ -141,17 +141,6 @@ HF_ENDPOINT=https://hf-mirror.com huggingface-cli download \
 | `sh -c '$VAR'` 变量不展开 | 单引号内变量不继承，训练参数一律全内联写死，避免脚本变量传递 |
 | Run All 跑完但 `replays/` 里没有任何 mp4 | fresh 环境未装 pygame/imageio，相关章节被自动跳过；`pip install pygame imageio imageio-ffmpeg` 后重跑 |
 
-## 扩展方向（出口宽：三个专题 + 场景扩展）
+---
 
-**与模型架构放在一起 —— 强化学习扩展**：当前 kev 是模仿学习（SFT 规则专家），可升级为 GRPO/PPO 在线强化决策微调，并探索 Qwen3.5 GDN 混合架构在长决策序列上的表现（参考 [后训练专题 PT-RL-CUDA 环境](../../../topic_discussion/post_training_optimization/quickstart.md#pt-rl-cuda-quickstart)）。
-
-**与性能优化放在一起 —— 指标扩展**：本项目已产出 E1（三平台显存账本）、E3（prefix cache 吞吐/延迟）、E4（量化速度）账本，可继续扩展各类指标定义与提升手段：TTFT / TPOT、并发吞吐、AWQ/GPTQ vs GGUF（见 [显存与推理优化专题](../../../topic_discussion/memory_performance_tuning/intro.md) 与 [量化专题](../../../topic_discussion/quantization_compression/)）。
-
-**与后训练放在一起 —— 纯提高模型表现力**：温度校准（三档拟合 T 对比 ECE）、SFT 数据配比、DPO 偏好对齐胜率偏好（见 [后训练专题](../../../topic_discussion/post_training_optimization/quickstart.md)）。
-
-**场景扩展点**（可直接作为二期项目）：不同底模在相同场景下横向对比；相同底模训练的"拳击手"打不同敌人；针对每一类敌人专门后训练一个底模确保获胜；训练素材从搬运对战视频中抽帧 + 状态标注自动生成。
-
-## 设计文档与深入材料
-
-- 设计文档（DESIGN.md）、交接文档（HANDOFF.md，单一事实源）、完整实验矩阵与踩坑记录：见项目原始仓库 `docs/`
-- 本页所有实测数据均可由 `Jev_Guy_Jupyter_Project.ipynb` 复跑验证；结果账本写入 `benchmarks/results/X01_llm_direct_decision/`
+本页所有实测数据均可由 `Jev_Guy_Jupyter_Project.ipynb` 复跑验证；结果账本写入 `benchmarks/results/X01_llm_direct_decision/`。
