@@ -84,7 +84,7 @@
 | Part 02 | `python verify.py part2 --no-build` | 对应 helper/schema 测试 | 机制页和项目页：题目、测试、答案、实验契约 |
 | Part 03 | `python verify.py part3 --no-build` | Kernel 专项测试 | Triton 与 Kernel 正确性、编译和性能入口 |
 | Part 04 | `python verify.py part4 --no-build` | 系统专项测试 | CUDA、通信、调度与系统实验入口 |
-| 全仓 | `python verify.py all --no-build` | `cd docs && npm run docs:build` | 合并前或生成链变化后使用 |
+| 全仓 | `python verify.py all --no-build` | `npm run docs:build` | 合并前或生成链变化后使用 |
 
 Part 00–01 不使用 Part 02 的题目—测试—答案抽取规则；Part 02/03 也不能只用“所有代码 Cell 顺序执行”替代专项验证。
 
@@ -114,7 +114,7 @@ python tools/check_svg_layout.py
 git diff --check
 
 # 站点构建
-cd docs && npm run docs:build
+npm run docs:build
 ```
 
 ## 测试脚本索引

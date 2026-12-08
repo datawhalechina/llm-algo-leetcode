@@ -1,0 +1,18 @@
+{
+  "devDependencies": {
+    "markdown-it-mathjax3": "^4.3.2",
+    "vitepress": "^2.0.0-alpha.15"
+  },
+  "scripts": {
+    "docs:sync-homepage": "python tools/sync_docs_index.py",
+    "docs:mermaid-cache": "node tools/render_mermaid_cache.mjs",
+    "docs:dev": "python tools/sync_docs_index.py && vitepress dev docs",
+    "docs:build": "python tools/sync_docs_index.py && vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "dependencies": {
+    "@giscus/vue": "^3.1.1",
+    "mermaid": "^11.16.0",
+    "vitepress-plugin-image-viewer": "^1.1.6"
+  }
+}
