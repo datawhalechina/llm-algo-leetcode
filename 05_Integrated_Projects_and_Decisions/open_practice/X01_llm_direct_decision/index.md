@@ -17,6 +17,12 @@
 
 零基础也能 Run All 跑通演示，但要读懂"为什么 OOM / 为什么加速"需要上述基础。
 
+### 本项目站在谁的肩膀上（Jev / SemIf / kev）
+
+- **Jev**（TypeSafe AI，[官网公开评测](https://evals.typesafe.ai/)）：2026 年 9 月发布的**闭源** "System One" 决策模型。它不做聊天：给它一段状态（工单、日志、JSON……）和一组预定义问题，它直接返回结构化概率（choice / score / 是否），用 RLCD（Reinforcement Learning for Calibrated Decisions）训练让报出的概率贴近真实正确率。它定义了"决策模型"这个范式。
+- **SemIf**（[github.com/TheoLeeCJ/SemIf](https://github.com/TheoLeeCJ/SemIf)，MIT 协议）：Jev 接口范式的**开源复刻**——不训练，把冻结的 Qwen3.5-4B 拿来做单次前向传播，直接读各选项 token 的 logits 归一化成概率，0 个输出 token。21 个二元判断约 1 秒，比"生成 JSON 再解析"快约 5 倍，单张 3090 / Apple Silicon / 浏览器 WebGPU 均可跑。本项目的零样本大脑（SemIf 节）就是这一思路。
+- **kev**（[ModelScope: MilkveScope/kev-v1](https://modelscope.cn/models/MilkveScope/kev-v1)）：**本项目自行微调**的 4B 决策模型——在 Qwen3.5-4B 上以 QLoRA 微调 2000 步，专精 2D 格斗场景（详见下方「jev 模型链接」节）。它不是 Jev（闭源服务）也不是 SemIf 的原始冻结权重，而是在同一接口范式上、用自采集数据后训练得到的领域特化版本。
+
 ## 设备要求（两句话）
 
 **演示与推理**：纯 CPU 笔记本即可（GGUF Q4 约 3GB 内存），有 Apple Silicon（Metal）或任意 CUDA 卡更快。**训练复现（可选节）**：需单张 24GB 显存 CUDA 卡（A10/4090D 实测，QLoRA NF4 峰值 13.97GB），无卡可跳过训练节不影响整本执行。
@@ -85,6 +91,8 @@ HF_ENDPOINT=https://hf-mirror.com huggingface-cli download \
 ## jev 模型链接（kev，100 字简介）
 
 > **kev**（[ModelScope 模型页](https://modelscope.cn/models/MilkveScope/kev-v1)，81MB LoRA adapter）是在 Qwen3.5-4B 上以 QLoRA NF4 微调 2000 步得到的直出决策模型：输入 ~300 token 游戏状态，单次前向输出 8 动作概率。实测胜率 vs random 100%（30/30）、vs 规则大脑 dvd 96.7%（29胜1负），训练峰值显存 13.97GB，24GB 单卡约 6.6 小时可复现。
+
+> ⚠️ **归属声明**：本项目开源的 kev **不是** TypeSafe AI 的 Jev（闭源服务，未公开权重），也**不是** Jev 开源复刻实现（[SemIf](https://github.com/TheoLeeCJ/SemIf)）所使用的原始冻结权重——它是我们遵循同一"直出概率"接口范式，在 Qwen3.5-4B 上用自采集格斗数据自行 QLoRA 微调得到的模型。SemIf 在本项目中作为**零样本基线**（不训练的冻结模型方案）参与对比。
 
 ## 场景说明
 
