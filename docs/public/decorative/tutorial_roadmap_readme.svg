@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="880" viewBox="0 0 1600 880" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="770" viewBox="0 0 1600 770" role="img" aria-labelledby="title desc">
   <title id="title">模型之下 | hugging-infra 学习路线图</title>
-  <desc id="desc">Part 00–05 按课程层次组织内容。五条主学习路线按目标串联不同 Part 的小节。图中以推理优化为例，并保留能力形成、服务运行和效率提升三个工程视角。</desc>
+  <desc id="desc">Part 00–05 按课程层次组织内容。五条主学习路线按目标串联不同 Part 的小节，三条工程生命线分别聚焦能力形成、服务运行和效率提升。</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071426"/><stop offset="1" stop-color="#102847"/></linearGradient>
     <linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16345a"/><stop offset="1" stop-color="#102947"/></linearGradient>
@@ -15,9 +15,9 @@
       .item{font-size:20px;fill:#dbeafe}.note{font-size:19px;font-weight:600;fill:#e0f2fe}
     </style>
   </defs>
-  <rect width="1600" height="880" rx="24" fill="url(#bg)"/>
+  <rect width="1600" height="770" rx="24" fill="url(#bg)"/>
   <circle cx="1510" cy="50" r="210" fill="#2563eb" opacity=".07"/>
-  <circle cx="80" cy="900" r="210" fill="#14b8a6" opacity=".05"/>
+  <circle cx="80" cy="790" r="210" fill="#14b8a6" opacity=".05"/>
 
   <text x="55" y="58" class="cn title">模型之下 | hugging-infra</text>
   <text x="560" y="58" class="cn subtitle" style="font-size:27px">大模型训练、推理与优化原理</text>
@@ -40,16 +40,12 @@
     <g transform="translate(995 338)"><rect width="286" height="142" rx="17" fill="url(#card)" stroke="#34d399" stroke-width="2"/><rect width="7" height="142" rx="3" fill="#10b981"/><text x="22" y="40" class="cn routeName">性能优化</text><text x="22" y="65" class="en routeEn">PERFORMANCE</text><text x="22" y="98" class="cn routeDesc">00 · Profiling 入门</text><text x="22" y="126" class="cn routeDesc">02 / 05 · 基线与端到端复测</text></g>
     <g transform="translate(1310 338)"><rect width="240" height="142" rx="17" fill="url(#card)" stroke="#fbbf24" stroke-width="2"/><rect width="7" height="142" rx="3" fill="#f59e0b"/><text x="22" y="40" class="cn routeName">算子优化</text><text x="22" y="65" class="en routeEn">OPERATORS</text><text x="22" y="98" class="cn routeDesc">01 · GPU 与访存</text><text x="22" y="126" class="cn routeDesc">03 Triton · 04 CUDA</text></g>
   </g>
-  <rect x="50" y="510" width="1500" height="88" rx="16" fill="#12304b" stroke="#38bdf8" stroke-opacity=".65"/>
-  <text x="74" y="551" class="cn groupName">推理路线示例</text>
-  <text x="280" y="546" class="cn note">Part 02 · 解码、缓存与调度 → Part 05 · 推理服务验证</text>
-  <text x="280" y="575" class="cn item">需要估算缓存容量时，回补 Part 01 · KV Cache 与显存增长</text>
 
-  <text x="55" y="650" class="cn section">三条工程生命线 · 贯穿各 Part 与专题</text>
-  <text x="1550" y="650" class="cn item" text-anchor="end" style="font-size:23px">数据工程、量化与通信并行等专题可按需支撑各条路线</text>
+  <text x="55" y="540" class="cn section">三条工程生命线 · 贯穿各 Part 与专题</text>
+  <text x="1550" y="540" class="cn item" text-anchor="end" style="font-size:23px">数据工程、量化与通信并行等专题可按需支撑各条路线</text>
   <g filter="url(#shadow)">
-    <g transform="translate(50 673)"><rect width="470" height="142" rx="16" fill="#0d243e" stroke="#38bdf8" stroke-opacity=".8"/><text x="22" y="40" class="cn groupName">能力生命线</text><text x="22" y="82" class="cn item">数据工程 · 架构 · 训练与后训练</text><text x="22" y="112" class="cn item">从数据与模型到能力形成和更新</text></g>
-    <g transform="translate(565 673)"><rect width="470" height="142" rx="16" fill="#0d243e" stroke="#34d399" stroke-opacity=".8"/><text x="22" y="40" class="cn groupName">服务生命线</text><text x="22" y="82" class="cn item">推理 · 部署与异构 · Agent 基础设施</text><text x="22" y="112" class="cn item">让模型能力进入实际系统</text></g>
-    <g transform="translate(1080 673)"><rect width="470" height="142" rx="16" fill="#0d243e" stroke="#f472b6" stroke-opacity=".8"/><text x="22" y="40" class="cn groupName">效率生命线</text><text x="22" y="82" class="cn item">性能优化 · 量化 · 通信并行 · 算子</text><text x="22" y="112" class="cn item">贯穿能力形成、训练与服务运行</text></g>
+    <g transform="translate(50 563)"><rect width="470" height="142" rx="16" fill="#0d243e" stroke="#38bdf8" stroke-opacity=".8"/><text x="22" y="40" class="cn groupName">能力生命线</text><text x="22" y="82" class="cn item">数据工程 · 架构 · 训练与后训练</text><text x="22" y="112" class="cn item">从数据与模型到能力形成和更新</text></g>
+    <g transform="translate(565 563)"><rect width="470" height="142" rx="16" fill="#0d243e" stroke="#34d399" stroke-opacity=".8"/><text x="22" y="40" class="cn groupName">服务生命线</text><text x="22" y="82" class="cn item">推理 · 部署与异构 · Agent 基础设施</text><text x="22" y="112" class="cn item">让模型能力进入实际系统</text></g>
+    <g transform="translate(1080 563)"><rect width="470" height="142" rx="16" fill="#0d243e" stroke="#f472b6" stroke-opacity=".8"/><text x="22" y="40" class="cn groupName">效率生命线</text><text x="22" y="82" class="cn item">性能优化 · 量化 · 通信并行 · 算子</text><text x="22" y="112" class="cn item">贯穿能力形成、训练与服务运行</text></g>
   </g>
 </svg>
