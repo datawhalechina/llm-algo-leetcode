@@ -89,6 +89,7 @@ export default defineConfig({
   themeConfig: {
     logo: '/datawhale-logo.png',
     sidebarMenuLabel: '章节目录',
+    outline: { label: '本页目录' },
     nav: [
       { text: '按 Part 学习', link: '/#按-part-学习', activeMatch: '^/(?:0[0-5]_|learn/(?:part-|group-))' },
       { text: '按方向学习', link: '/learn/topics', activeMatch: '^/(?:topic_discussion/|learn/(?!part-|group-))' },
