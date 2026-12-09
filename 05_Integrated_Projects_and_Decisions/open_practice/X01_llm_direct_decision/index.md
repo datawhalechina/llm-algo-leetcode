@@ -40,8 +40,8 @@ pip install pyyaml numpy pygame imageio imageio-ffmpeg llama-cpp-python "transfo
 ```
 
 > ⚠️ **三个版本/编译考虑**：
-> ① **不含 torch**——AutoDL / 魔搭等 GPU 镜像已自带与驱动匹配的 CUDA 版 torch，让 pip 动它会导致 CUDA 版本超过驱动（实测：AutoDL 驱动 12.6 + torch 2.15 cu13.2 → `cuda.is_available()=False`）；
-> ② **transformers 限制 `<5`**——5.x 要求新版 torch，会**连带升级**镜像自带的 torch，只在命令里去掉 torch 是防不住的；
+> ① **GPU 机器在命令尾部追加 `"torch==<镜像自带版本>"`**（先 `python -c "import torch; print(torch.__version__)"` 查，如 `torch==2.5.1`）——pip 会回溯"已满足"的旧 torch 去满足其他包的约束（实测 accelerate 1.16 会顶掉 2.5.1），只不写 torch 挡不住；
+> ② **transformers 限制 `<5`**——5.x 要求新版 torch，同样会连带升级；
 > ③ **GPU 机器上 llama-cpp-python 必须带 `GGML_CUDA=on` 编译**——默认 pip 安装是 CPU 版，SemIf 决策会慢到不可用（实测 210s/决策，CUDA 版 1-3s）。`modelscope` 用于下载模型权重（第二步要用）。
 
 **版本说明**（下表为两个真实环境验证过的版本；更低版本未验证，请以满足"最低版本"为准）：
@@ -160,7 +160,7 @@ HF_ENDPOINT=https://hf-mirror.com huggingface-cli download \
 | Mac 上全部章节跑完后进程退出时报 `GGML_ASSERT([rsets->data count] == 0)` | llama.cpp Metal 后端退出清理阶段的已知 bug（上游 issue #17869），发生在结果产出之后，**无害可忽略** |
 | `sh -c '$VAR'` 变量不展开 | 单引号内变量不继承，训练参数一律全内联写死，避免脚本变量传递 |
 | Run All 跑完但 `replays/` 里没有任何 mp4 | fresh 环境未装 pygame/imageio，相关章节被自动跳过；`pip install pygame imageio imageio-ffmpeg` 后重跑 |
-| 装完依赖后 `torch.cuda.is_available()` 变 False / 报 `torchvision requires torch==X` | 镜像自带 torch 被 transformers 新版连带升级，CUDA 版本超过驱动版本。修复：重置系统（最快），或 `pip install torch==<镜像原版本> torchvision==<对应版本>` + `pip install "transformers==4.56.*"`。预防：安装命令里不要含 torch |
+| 装完依赖后 `torch.cuda.is_available()` 变 False / 报 `torchvision requires torch==X` | 镜像自带 torch 被连带升级，CUDA 版本超过驱动版本（实测元凶：accelerate 1.16 要求新 torch）。修复：重置系统（最快），或 `pip install torch==<镜像原版本> torchvision==<对应版本>` + `pip install "transformers==4.56.*"`。**预防：安装命令尾部加 `"torch==<镜像自带版本>"` 钉死**（pip 会回溯"已满足"的旧 torch，仅去掉 torch 字样挡不住） |
 | `modelscope: command not found` | 没装 modelscope CLI：`pip install modelscope`（新版安装命令已包含） |
 | 想跑第 9 节 E3（vllm）又怕搞坏环境 | 硬性约束：vllm 0.31（唯一支持 Qwen3.5 架构的版本）→ 强制 torch 2.13（cu13）→ 驱动需 ≥CUDA 13。**驱动 12.x 的旧镜像上装必坏**，让它 `[skip]` 即可；要跑就开 CUDA 12.8/13 新镜像的实例，`pip install vllm` 后验证 `torch.cuda.is_available()` 为 True |
 
