@@ -17,22 +17,20 @@
 
 ## 项目简介
 
-「模型之下」是一套以可运行 Notebook 为主的大模型教程。你可以边做练习边对照答案，从 PyTorch 的模型、训练和推理实践深入 Triton、CUDA 与系统优化，再通过 profiling 和 benchmark 验证优化对吞吐、延迟、显存和质量的影响。
-
-本项目原仓库名为 `llm-algo-leetcode`，早期中文名为「大模型算法实战教程」。
+「模型之下」讲解大模型如何训练、如何推理，以及计算、显存和通信如何影响性能。教程提供可运行的 Notebook、练习和参考答案，你可以从模型架构、训练、推理或算子问题切入，用实验验证自己的判断。
 
 ## 从哪开始
 
 ### 按 Part 学习
 
-Part 00–05 按课程层次组织，从编程和系统基础到综合项目。根据你已有的基础选一个起点。
-
-| 你现在的情况 | 第一步 |
-|:---|:---|
-| 刚开始用 Python 或 PyTorch | 从 [Part 00](./00_Prerequisites/intro.md) 按需补 Python、张量、自动求导和训练循环。 |
-| 会用 PyTorch，想动手理解大模型 | 从 [Part 02](./02_PyTorch_Algorithms/intro.md) 跑 Notebook，先选模型、训练或推理相关的一组。 |
-| 有编程基础，想理解 GPU、显存或多卡通信 | 从 [Part 01](./01_Hardware_Math_and_Systems/intro.md) 补硬件和系统基础。想实现 GPU 算子，可以接 [Part 03 Triton](./03_Triton_Kernels/intro.md)；想深入 CUDA 或系统优化，可以进 [Part 04](./04_CUDA_and_System_Optimization/intro.md)。 |
-| 有一个具体的模型、服务或性能问题，想做完整实验 | 从 [Part 05](./05_Integrated_Projects_and_Decisions/intro.md) 选项目，先核对前置知识、运行环境和验证目标。 |
+| Part | 什么时候进入 | 学什么 |
+|:---|:---|:---|
+| [00 · Python、PyTorch 与实验基础](./00_Prerequisites/intro.md) | 刚开始用 Python 或 PyTorch | 张量、自动求导、训练循环和调试 |
+| [01 · 硬件、数学与系统](./01_Hardware_Math_and_Systems/intro.md) | 想弄清 GPU、显存或多卡通信的限制 | 数值精度、GPU 内存层级、访存和通信 |
+| [02 · PyTorch 算法实战](./02_PyTorch_Algorithms/intro.md) | 会用 PyTorch，想动手理解大模型 | 用 Notebook 实现模型组件，验证训练、推理和量化机制 |
+| [03 · Triton 算子开发](./03_Triton_Kernels/intro.md) | 想自己实现和测量 GPU 算子 | 用 Triton 处理数据布局、算子融合和调优 |
+| [04 · CUDA C++ 与系统优化](./04_CUDA_and_System_Optimization/intro.md) | 想深入 CUDA 执行、显存管理或多卡训练 | CUDA 编程、运行时、性能分析和分布式训练系统 |
+| [05 · 综合项目与决策收口](./05_Integrated_Projects_and_Decisions/intro.md) | 有具体的模型、服务或性能问题，想做完整实验 | 在固定条件下验证效果、比较方案并作出决策 |
 
 ### 按方向学习
 
@@ -45,17 +43,6 @@ Part 00–05 按课程层次组织，从编程和系统基础到综合项目。�
 - [算子优化](./topic_discussion/operator_optimization/intro.md)：从算子和访存分析走到 Triton、CUDA 与端到端验证。
 
 量化、并行、数据工程、部署等方向见[完整专题总览](./topic_discussion/intro.md)。运行 Notebook 前可先看[使用指南](./docs/guide.md)。
-
-## 🌐 教程总览
-
-| Part | 学什么 |
-|:---|:---|
-| [00 · Python、PyTorch 与实验基础](./00_Prerequisites/intro.md) | Python、张量、自动求导、训练循环和调试 |
-| [01 · 硬件、数学与系统](./01_Hardware_Math_and_Systems/intro.md) | 数值精度、GPU、访存、通信和并行 |
-| [02 · PyTorch 算法实战](./02_PyTorch_Algorithms/intro.md) | 用 Notebook 验证模型、训练、推理和量化机制 |
-| [03 · Triton 算子开发](./03_Triton_Kernels/intro.md) | 编写 GPU 算子，测量访存与计算效率 |
-| [04 · CUDA C++ 与系统优化](./04_CUDA_and_System_Optimization/intro.md) | CUDA 编程、性能分析和分布式系统优化 |
-| [05 · 综合项目与决策收口](./05_Integrated_Projects_and_Decisions/intro.md) | 在明确的约束下做端到端验证、比较方案并作出决策 |
 
 ![模型之下学习路线图：Part 00–05、五条跨 Part 路线与三条工程生命线](./docs/public/decorative/tutorial_roadmap_readme.svg)
 
@@ -80,6 +67,8 @@ GPU、推理服务和多卡实验的安装与预检见[使用指南](./docs/guid
 - [使用指南](./docs/guide.md)——选择学习入口、运行环境和实验路径
 - [贡献指南](./docs/contributing.md)——参与内容、代码与测试贡献
 - [维护与发布手册](./docs/maintenance.md)——源码同步、统一验证、迁移与发布
+
+仓库曾用名为 `llm-algo-leetcode`，教程早期中文名为「大模型算法实战教程」。
 
 ## 👨‍💻 贡献者名单
 
@@ -120,20 +109,20 @@ GPU、推理服务和多卡实验的安装与预检见[使用指南](./docs/guid
 
 ## Project introduction
 
-hugging-infra is a hands-on LLM tutorial built around runnable notebooks with exercises and solutions. It goes from PyTorch model, training, and inference practice to Triton, CUDA, and systems optimization. Use profiling and benchmarks to measure how changes affect throughput, latency, memory use, and model quality.
+hugging-infra explains how large language models train and serve requests, and how computation, GPU memory, and communication shape performance. Use runnable notebooks, exercises, and solutions to explore a question about model architecture, training, inference, or kernels and test your reasoning with experiments.
 
 ## Where to start
 
 ### Learn by Part
 
-Parts 00–05 progress from programming and systems foundations to integrated projects. Pick a starting point based on what you already know.
-
-| Your background or goal | First step |
-|:---|:---|
-| New to Python or PyTorch | Use [Part 00](./00_Prerequisites/intro.md) to learn the Python, tensor, autograd, and training-loop basics you need. |
-| Comfortable with PyTorch and ready to work through LLM implementations | Pick a model, training, or inference notebook group in [Part 02](./02_PyTorch_Algorithms/intro.md). |
-| Programming experience and an interest in GPUs, memory, or distributed execution | Start with [Part 01](./01_Hardware_Math_and_Systems/intro.md). Choose [Part 03](./03_Triton_Kernels/intro.md) for Triton kernels or [Part 04](./04_CUDA_and_System_Optimization/intro.md) for CUDA and systems. |
-| A concrete model, serving, or performance problem | Pick an integrated project in [Part 05](./05_Integrated_Projects_and_Decisions/intro.md) and check its prerequisites, environment, and validation goal. |
+| Part | When to start here | What to learn |
+|:---|:---|:---|
+| [00 · Python, PyTorch, and experiment basics](./00_Prerequisites/intro.md) | You're new to Python or PyTorch | Tensors, autograd, training loops, and debugging |
+| [01 · Hardware, math, and systems](./01_Hardware_Math_and_Systems/intro.md) | You want to understand GPU, memory, or multi-GPU constraints | Numerical precision, the GPU memory hierarchy, memory access, and communication |
+| [02 · PyTorch algorithm practice](./02_PyTorch_Algorithms/intro.md) | You know PyTorch and want hands-on LLM practice | Implement model components and explore training, inference, and quantization in notebooks |
+| [03 · Triton kernel development](./03_Triton_Kernels/intro.md) | You want to implement and measure GPU kernels | Data layout, kernel fusion, and tuning in Triton |
+| [04 · CUDA C++ and systems optimization](./04_CUDA_and_System_Optimization/intro.md) | You want to study CUDA execution, GPU memory management, or multi-GPU training | CUDA programming, runtime behavior, profiling, and distributed training systems |
+| [05 · Integrated projects and decisions](./05_Integrated_Projects_and_Decisions/intro.md) | You have a concrete model, serving, or performance problem to test | Validate results, compare options, and make decisions under fixed conditions |
 
 ### Learn by topic
 
@@ -146,17 +135,6 @@ Each topic introduction connects relevant lessons, notebooks, and projects acros
 - [Operator optimization](./topic_discussion/operator_optimization/intro.md) moves from operator and memory-access analysis to Triton, CUDA, and end-to-end validation.
 
 See the [full topic overview](./topic_discussion/intro.md) for quantization, parallelism, data engineering, deployment, and other topics. Use the [guide](./docs/guide.md) before running notebooks.
-
-## 🌐 Tutorial Overview
-
-| Part | What to learn |
-|:---|:---|
-| [00 · Python, PyTorch, and experiment basics](./00_Prerequisites/intro.md) | Python, tensors, autograd, training loops, and debugging |
-| [01 · Hardware, math, and systems](./01_Hardware_Math_and_Systems/intro.md) | Numerical precision, GPUs, memory access, communication, and parallelism |
-| [02 · PyTorch algorithm practice](./02_PyTorch_Algorithms/intro.md) | Explore model, training, inference, and quantization mechanisms in notebooks |
-| [03 · Triton kernel development](./03_Triton_Kernels/intro.md) | Write GPU kernels and measure memory and compute efficiency |
-| [04 · CUDA C++ and systems optimization](./04_CUDA_and_System_Optimization/intro.md) | CUDA programming, performance analysis, and distributed systems |
-| [05 · Integrated projects and decisions](./05_Integrated_Projects_and_Decisions/intro.md) | Validate end to end, compare options, and make project decisions within stated constraints |
 
 ## 🚀 Quick Start
 
@@ -179,6 +157,8 @@ See the [usage guide](./docs/guide.md#3-运行专题实验) for GPU, serving, an
 - [Usage Guide](./docs/guide.md) — learning entry points, runtime environments, and experiment paths
 - [Contribution Guide](./docs/contributing.md) — contributing content, code, and tests
 - [Maintenance and Release Manual](./docs/maintenance.md) — source synchronization, verification, migration, and release
+
+The repository was formerly named `llm-algo-leetcode`, and the tutorial's original Chinese title was 「大模型算法实战教程」.
 
 ## 👨‍💻 Contributors
 
