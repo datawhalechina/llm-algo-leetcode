@@ -32,14 +32,9 @@ const renderMermaidSvg = (content: string) => {
 const isEdgeOne = process.env.EDGEONE === '1'
 const baseConfig = isEdgeOne ? '/' : '/hugging-infra/'
 
-function withScopedSidebars(sitewide: DefaultTheme.SidebarItem[]): DefaultTheme.SidebarMulti {
-  const inference = sitewide.flatMap(item => item.items ?? []).find(item =>
-    item.items?.some(child => child.link === '/learn/inference-optimization'),
-  )
-  if (!inference?.items) throw new Error('Inference navigation is missing')
-
+function createSidebars(sections: DefaultTheme.SidebarItem[]): DefaultTheme.SidebarMulti {
   const courseSidebars = Object.fromEntries(parts.map(part => {
-    const section = sitewide.find(item =>
+    const section = sections.find(item =>
       item.items?.some(child => child.link === `/learn/${partRoute(part.number)}`),
     )
     if (!section?.items) throw new Error(`Part ${part.number} navigation is missing`)
@@ -49,16 +44,10 @@ function withScopedSidebars(sitewide: DefaultTheme.SidebarItem[]): DefaultTheme.
   return {
     ...courseSidebars,
     ...projectSidebars,
-    '/topic_discussion/inference_optimization/': [{ text: '推理优化', items: inference.items }],
     ...scopedTopicSidebars,
-    '/contributing.md': [],
-    '/gpu_environment_assets.md': [],
-    '/maintenance.md': [],
-    '/math_compatibility.md': [],
-    '/part02_result_assets.md': [],
-    '/project-overview.md': [],
-    '/terminology.md': [],
-    '/': sitewide,
+    '/topic_discussion/intro.md': [
+      { text: '查看新版专题总览', link: '/learn/topics' },
+    ],
   }
 }
 
@@ -103,161 +92,7 @@ export default defineConfig({
       { text: '按 Part 学习', link: '/#按-part-学习', activeMatch: '^/(?:0[0-5]_|learn/(?:part-|group-))' },
       { text: '按方向学习', link: '/learn/topics', activeMatch: '^/(?:topic_discussion/|learn/(?!part-|group-))' },
     ],
-    sidebar: withScopedSidebars([
-      {
-        text: '介绍',
-        items: [
-          { text: '项目概览', link: '/project-overview' },
-          { text: '使用指南', link: '/guide' },
-          { text: '贡献指南', link: '/contributing' },
-          { text: '维护与发布手册', link: '/maintenance' }
-        ]
-      },
-      {
-        text: '专题讨论',
-        items: [
-          { text: '专题总览', link: '/learn/topics' },
-          { text: '完整专题导读', link: '/topic_discussion/intro' },
-          {
-            text: '主学习路线：模型架构与训练',
-            collapsed: true,
-            items: [
-              { text: '学习首页', link: '/learn/model-architecture-and-training' },
-              { text: '专题导读与 Task0–6', link: '/topic_discussion/model_architecture_and_training/intro' },
-              { text: '从模型结构到一次训练更新', link: '/topic_discussion/model_architecture_and_training/walkthrough' }
-            ]
-          },
-          {
-            text: '主学习路线：后训练优化',
-            collapsed: true,
-            items: [
-              { text: '学习首页', link: '/learn/post-training-optimization' },
-              { text: '专题导读与 Task0–6', link: '/topic_discussion/post_training_optimization/intro' },
-              { text: '01. SFT 数据、监督位置与长样本处理', link: '/topic_discussion/post_training_optimization/01_sft_data_and_loss' },
-              { text: '02. LoRA、PEFT 与训练对象', link: '/topic_discussion/post_training_optimization/02_lora_peft_design' },
-              { text: '03. 训练控制与低资源 SFT', link: '/topic_discussion/post_training_optimization/03_training_control' },
-              { text: '04. SFT 基线、升级条件与训练交付', link: '/topic_discussion/post_training_optimization/04_end_to_end_experiment' },
-              { text: '05. DPO、KTO 与离线反馈优化', link: '/topic_discussion/post_training_optimization/05_dpo_and_preference_optimization' },
-              { text: '06. 奖励信号、PPO 与 RLHF', link: '/topic_discussion/post_training_optimization/06_rlhf_and_ppo_system_cost' },
-              { text: '07. GRPO、RLOO 与组内奖励', link: '/topic_discussion/post_training_optimization/07_grpo_and_groupwise_alignment' },
-              { text: '08. 轨迹生命周期与环境交互', link: '/topic_discussion/post_training_optimization/08_trajectory_lifecycle_and_environment_interaction' },
-              { text: '09. 在线训练交付与执行系统', link: '/topic_discussion/post_training_optimization/09_rl_execution_system_and_efficiency' },
-              { text: '10. 独立评测、能力回归与采用决策', link: '/topic_discussion/post_training_optimization/10_evaluation_and_adoption_decision' },
-              { text: '问题链与图册', link: '/topic_discussion/post_training_optimization/walkthrough' },
-              { text: '判断手册', link: '/topic_discussion/post_training_optimization/casebook' },
-              { text: '术语表', link: '/topic_discussion/post_training_optimization/glossary' },
-              { text: '公式索引', link: '/topic_discussion/post_training_optimization/formula_reference' },
-              { text: '环境 Quickstart', link: '/topic_discussion/post_training_optimization/quickstart' },
-              { text: '实验资产', link: '/topic_discussion/post_training_optimization/experiment_assets' }
-            ]
-          },
-          {
-            text: '主学习路线：推理优化',
-            collapsed: true,
-            items: [
-              { text: '学习首页', link: '/learn/inference-optimization' },
-              { text: '完整专题导读', link: '/topic_discussion/inference_optimization/intro' },
-              { text: '01. 请求链路与指标', link: '/topic_discussion/inference_optimization/01_request_path_and_metrics' },
-              { text: '02. 模型前向与计算执行', link: '/topic_discussion/inference_optimization/02_prefill_and_attention_kernel' },
-              { text: '03. 解码策略', link: '/topic_discussion/inference_optimization/03_decoding_strategies' },
-              { text: '04. KV Cache 表示、管理与复用', link: '/topic_discussion/inference_optimization/04_kv_cache_lifecycle_and_reuse' },
-              { text: '05. 服务预算、连续批处理与阶段调度', link: '/topic_discussion/inference_optimization/05_serving_scheduling_and_pd' },
-              { text: '06. 量化推理与部署', link: '/topic_discussion/inference_optimization/06_quantized_inference_and_deployment' },
-              { text: '07. 端到端基准与决策', link: '/topic_discussion/inference_optimization/07_benchmark_and_decision' },
-              { text: '08. 分布式推理与并行扩展', link: '/topic_discussion/inference_optimization/08_distributed_inference_and_parallelism' },
-              {
-                text: '教学引擎实践',
-                collapsed: true,
-                items: [
-                  { text: 'nano-vLLM 请求跟踪', link: '/topic_discussion/inference_optimization/nano_vllm_request_walkthrough' },
-                  { text: 'Mini-SGLang 缓存与执行', link: '/topic_discussion/inference_optimization/mini_sglang_cache_scheduling' }
-                ]
-              },
-              {
-                text: '参考资料',
-                collapsed: true,
-                items: [
-                  { text: '问题链与图册', link: '/topic_discussion/inference_optimization/walkthrough' },
-                  { text: '判断手册', link: '/topic_discussion/inference_optimization/casebook' },
-                  { text: '术语表', link: '/topic_discussion/inference_optimization/glossary' },
-                  { text: '实验环境与预检', link: '/topic_discussion/inference_optimization/quickstart' },
-                  { text: '实验资产', link: '/topic_discussion/inference_optimization/experiment_assets' }
-                ]
-              }
-            ]
-          },
-          {
-            text: '主学习路线：性能优化',
-            collapsed: true,
-            items: [
-              { text: '学习首页', link: '/learn/performance-optimization' },
-              { text: '专题导读与 Task0–6', link: '/topic_discussion/performance_optimization/intro' },
-              { text: '测量与诊断方法', link: '/topic_discussion/performance_optimization/methods/intro' },
-              { text: '01. 明确优化目标与比较条件', link: '/topic_discussion/performance_optimization/01_performance_problem_and_benchmark' },
-              { text: '02. 资源约束与候选代价', link: '/topic_discussion/performance_optimization/02_observability_and_profiling' },
-              { text: '03. 训练输入、状态与资源账本', link: '/topic_discussion/performance_optimization/03_training_memory_ledger' },
-              { text: '04. 推理延迟、吞吐与状态容量', link: '/topic_discussion/performance_optimization/04_inference_memory_and_kv_cache' },
-              { text: '05. 跨路径：计算、通信与 I/O', link: '/topic_discussion/performance_optimization/05_compute_communication_and_io' },
-              { text: '06. 单候选执行与准入', link: '/topic_discussion/performance_optimization/06_cost_model_and_production_decision' },
-              { text: '07. 策略组合与瓶颈转移', link: '/topic_discussion/performance_optimization/07_end_to_end_performance_engineering' },
-              { text: '问题链与图册', link: '/topic_discussion/performance_optimization/walkthrough' },
-              { text: '判断手册', link: '/topic_discussion/performance_optimization/casebook' },
-              { text: '术语表', link: '/topic_discussion/performance_optimization/glossary' },
-              { text: '公式索引', link: '/topic_discussion/performance_optimization/formula_reference' },
-              { text: '环境 Quickstart', link: '/topic_discussion/performance_optimization/quickstart' },
-              { text: '实验资产', link: '/topic_discussion/performance_optimization/experiment_assets' }
-            ]
-          },
-          {
-            text: '主学习路线：算子优化',
-            collapsed: true,
-            items: [
-              { text: '学习首页', link: '/learn/operator-optimization' },
-              { text: '专题导读与 Task0–6', link: '/topic_discussion/operator_optimization/intro' },
-              { text: '01. 优化对象与比较基线', link: '/topic_discussion/operator_optimization/01_optimization_targets_and_baselines' },
-              { text: '02. 图编译、融合与执行候选', link: '/topic_discussion/operator_optimization/02_graph_compilation_and_fusion' },
-              { text: '03. 计算内核语义与访存', link: '/topic_discussion/operator_optimization/03_kernel_semantics_and_memory' },
-              { text: '04. 矩阵计算与推理状态的数据路径', link: '/topic_discussion/operator_optimization/04_attention_and_inference_data_paths' },
-              { text: '05. 测量归因与自动调优', link: '/topic_discussion/operator_optimization/05_measurement_profiling_and_autotuning' },
-              { text: '06. 传输、提交与显存生命周期', link: '/topic_discussion/operator_optimization/06_cuda_execution_and_runtime_constraints' },
-              { text: '07. 集成、基准与采用判断', link: '/topic_discussion/operator_optimization/07_integration_benchmarking_and_adoption' },
-              { text: '问题链与图册', link: '/topic_discussion/operator_optimization/walkthrough' },
-              { text: '判断手册', link: '/topic_discussion/operator_optimization/casebook' },
-              { text: '术语表', link: '/topic_discussion/operator_optimization/glossary' },
-              { text: '公式索引', link: '/topic_discussion/operator_optimization/formula_reference' },
-              { text: '环境 Quickstart', link: '/topic_discussion/operator_optimization/quickstart' },
-              { text: '实验资产', link: '/topic_discussion/operator_optimization/experiment_assets' }
-            ]
-          },
-          {
-            text: '横向工程专题',
-            collapsed: true,
-            items: [
-              { text: '量化与压缩', link: '/learn/quantization-compression' },
-              { text: '通信与并行', link: '/learn/communication-parallelism' },
-              { text: '数据工程', link: '/learn/data-engineering' },
-              { text: '模型部署与异构执行', link: '/learn/deployment-heterogeneous' }
-            ]
-          },
-          {
-            text: '领域专题',
-            collapsed: true,
-            items: [
-              { text: 'Agent 基础设施', link: '/learn/agent' },
-              { text: '多模态与视觉推理', link: '/learn/multimodal' }
-            ]
-          },
-          {
-            text: '基础支撑专题',
-            collapsed: true,
-            items: [
-              { text: '模型架构演进', link: '/learn/llm-architecture-evolution' },
-              { text: '反向传播与训练机制', link: '/learn/backpropagation-training-mechanism' }
-            ]
-          }
-        ]
-      },
-      { text: '组队学习', link: '/team_study/intro' },
+    sidebar: createSidebars([
       {
         text: '第零部分：前置知识',
         items: [

@@ -52,6 +52,40 @@ const labResources: readonly Lesson[] = [
 const trainingMechanism = '/topic_discussion/backpropagation_training_mechanism/'
 
 export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
+  '/topic_discussion/inference_optimization/': [{
+    text: '推理优化',
+    items: [
+      { text: '学习首页', link: '/learn/inference-optimization' },
+      { text: '完整专题导读', link: '/topic_discussion/inference_optimization/intro' },
+      { text: '01. 请求链路与指标', link: '/topic_discussion/inference_optimization/01_request_path_and_metrics' },
+      { text: '02. 模型前向与计算执行', link: '/topic_discussion/inference_optimization/02_prefill_and_attention_kernel' },
+      { text: '03. 解码策略', link: '/topic_discussion/inference_optimization/03_decoding_strategies' },
+      { text: '04. KV Cache 表示、管理与复用', link: '/topic_discussion/inference_optimization/04_kv_cache_lifecycle_and_reuse' },
+      { text: '05. 服务预算、连续批处理与阶段调度', link: '/topic_discussion/inference_optimization/05_serving_scheduling_and_pd' },
+      { text: '06. 量化推理与部署', link: '/topic_discussion/inference_optimization/06_quantized_inference_and_deployment' },
+      { text: '07. 端到端基准与决策', link: '/topic_discussion/inference_optimization/07_benchmark_and_decision' },
+      { text: '08. 分布式推理与并行扩展', link: '/topic_discussion/inference_optimization/08_distributed_inference_and_parallelism' },
+      {
+        text: '教学引擎实践',
+        collapsed: true,
+        items: [
+          { text: 'nano-vLLM 请求跟踪', link: '/topic_discussion/inference_optimization/nano_vllm_request_walkthrough' },
+          { text: 'Mini-SGLang 缓存与执行', link: '/topic_discussion/inference_optimization/mini_sglang_cache_scheduling' }
+        ]
+      },
+      {
+        text: '参考资料',
+        collapsed: true,
+        items: [
+          { text: '问题链与图册', link: '/topic_discussion/inference_optimization/walkthrough' },
+          { text: '判断手册', link: '/topic_discussion/inference_optimization/casebook' },
+          { text: '术语表', link: '/topic_discussion/inference_optimization/glossary' },
+          { text: '实验环境与预检', link: '/topic_discussion/inference_optimization/quickstart' },
+          { text: '实验资产', link: '/topic_discussion/inference_optimization/experiment_assets' }
+        ]
+      }
+    ],
+  }],
   [architecturePath]: taskSidebar(
     'llm_architecture_evolution',
     '模型架构演进',
