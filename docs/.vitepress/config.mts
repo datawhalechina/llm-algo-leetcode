@@ -1,6 +1,8 @@
 import { defineConfig } from 'vitepress'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { groupRoute, partRoute, parts } from './course-landing-data'
 
 const mermaidCachePath = new URL('./cache/mermaid-cache.json', import.meta.url)
 const mermaidCache = existsSync(mermaidCachePath)
@@ -33,6 +35,18 @@ export default defineConfig({
   description: "大模型训练、推理与优化原理",
   base: baseConfig,
   ignoreDeadLinks: true,
+  buildEnd({ outDir }) {
+    const coursePages = parts.flatMap(part => [
+      partRoute(part.number),
+      ...part.groups.map(group => groupRoute(group.id)),
+    ])
+    const missing = coursePages
+      .map(slug => `learn/${slug}.html`)
+      .filter(page => !existsSync(join(outDir, page)))
+    if (missing.length) {
+      throw new Error(`Missing generated course pages: ${missing.join(', ')}`)
+    }
+  },
   markdown: {
     math: true,
     config(md) {

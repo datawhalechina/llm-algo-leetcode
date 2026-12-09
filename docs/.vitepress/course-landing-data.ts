@@ -1,5 +1,8 @@
 // Curated entry points for Part and group landing pages.
 // A lesson pair contains its display label and its Markdown filename without the extension.
+export const partRoute = (number: string) => `part-${number}`
+export const groupRoute = (id: string) => `group-${id.toLowerCase().replace('_', '-')}`
+
 interface Group {
   id: string
   title: string
