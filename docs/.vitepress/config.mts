@@ -77,6 +77,7 @@ export default defineConfig({
             text: '主学习路线：模型架构与训练',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/model-architecture-and-training' },
               { text: '专题导读与 Task0–6', link: '/topic_discussion/model_architecture_and_training/intro' },
               { text: '从模型结构到一次训练更新', link: '/topic_discussion/model_architecture_and_training/walkthrough' }
             ]
@@ -85,6 +86,7 @@ export default defineConfig({
             text: '主学习路线：后训练优化',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/post-training-optimization' },
               { text: '专题导读与 Task0–6', link: '/topic_discussion/post_training_optimization/intro' },
               { text: '01. SFT 数据、监督位置与长样本处理', link: '/topic_discussion/post_training_optimization/01_sft_data_and_loss' },
               { text: '02. LoRA、PEFT 与训练对象', link: '/topic_discussion/post_training_optimization/02_lora_peft_design' },
@@ -137,6 +139,7 @@ export default defineConfig({
             text: '主学习路线：性能优化',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/performance-optimization' },
               { text: '专题导读与 Task0–6', link: '/topic_discussion/performance_optimization/intro' },
               { text: '测量与诊断方法', link: '/topic_discussion/performance_optimization/methods/intro' },
               { text: '01. 明确优化目标与比较条件', link: '/topic_discussion/performance_optimization/01_performance_problem_and_benchmark' },
@@ -158,6 +161,7 @@ export default defineConfig({
             text: '主学习路线：算子优化',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/operator-optimization' },
               { text: '专题导读与 Task0–6', link: '/topic_discussion/operator_optimization/intro' },
               { text: '01. 优化对象与比较基线', link: '/topic_discussion/operator_optimization/01_optimization_targets_and_baselines' },
               { text: '02. 图编译、融合与执行候选', link: '/topic_discussion/operator_optimization/02_graph_compilation_and_fusion' },
@@ -178,26 +182,26 @@ export default defineConfig({
             text: '横向工程专题',
             collapsed: true,
             items: [
-              { text: '量化与压缩', link: '/topic_discussion/quantization_compression/intro' },
-              { text: '通信与并行', link: '/topic_discussion/communication_parallelism/intro' },
-              { text: '数据工程', link: '/topic_discussion/data_engineering/intro' },
-              { text: '模型部署与异构执行', link: '/topic_discussion/deployment_heterogeneous/intro' }
+              { text: '量化与压缩', link: '/learn/quantization-compression' },
+              { text: '通信与并行', link: '/learn/communication-parallelism' },
+              { text: '数据工程', link: '/learn/data-engineering' },
+              { text: '模型部署与异构执行', link: '/learn/deployment-heterogeneous' }
             ]
           },
           {
             text: '领域专题',
             collapsed: true,
             items: [
-              { text: 'Agent 基础设施', link: '/topic_discussion/agent/intro' },
-              { text: '多模态与视觉推理', link: '/topic_discussion/multimodal/intro' }
+              { text: 'Agent 基础设施', link: '/learn/agent' },
+              { text: '多模态与视觉推理', link: '/learn/multimodal' }
             ]
           },
           {
             text: '基础支撑专题',
             collapsed: true,
             items: [
-              { text: '模型架构演进', link: '/topic_discussion/llm_architecture_evolution/intro' },
-              { text: '反向传播与训练机制', link: '/topic_discussion/backpropagation_training_mechanism/intro' }
+              { text: '模型架构演进', link: '/learn/llm-architecture-evolution' },
+              { text: '反向传播与训练机制', link: '/learn/backpropagation-training-mechanism' }
             ]
           }
         ]

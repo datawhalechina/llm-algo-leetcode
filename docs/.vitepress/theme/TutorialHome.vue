@@ -18,11 +18,11 @@ const parts = [
 ]
 
 const topics = [
-  { title: '模型架构与训练', description: '理解 Transformer 的前向计算、反向传播和参数更新。', href: '/topic_discussion/model_architecture_and_training/intro.html' },
-  { title: '后训练优化', description: '学习 SFT、LoRA、偏好对齐与评测。', href: '/topic_discussion/post_training_optimization/intro.html' },
+  { title: '模型架构与训练', description: '理解 Transformer 的前向计算、反向传播和参数更新。', href: '/learn/model-architecture-and-training.html' },
+  { title: '后训练优化', description: '学习 SFT、LoRA、偏好对齐与评测。', href: '/learn/post-training-optimization.html' },
   { title: '推理优化', description: '理解解码、KV Cache、批处理和服务调度。', href: '/learn/inference-optimization.html' },
-  { title: '性能优化', description: '建立测量基线，定位延迟、吞吐和显存瓶颈。', href: '/topic_discussion/performance_optimization/intro.html' },
-  { title: '算子优化', description: '从算子和访存分析走到 Triton、CUDA 与端到端验证。', href: '/topic_discussion/operator_optimization/intro.html' },
+  { title: '性能优化', description: '建立测量基线，定位延迟、吞吐和显存瓶颈。', href: '/learn/performance-optimization.html' },
+  { title: '算子优化', description: '从算子和访存分析走到 Triton、CUDA 与端到端验证。', href: '/learn/operator-optimization.html' },
 ]
 
 const roadmap = withBase('/decorative/tutorial_roadmap_hero_v6.svg')
