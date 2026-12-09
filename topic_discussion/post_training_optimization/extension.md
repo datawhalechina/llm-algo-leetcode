@@ -169,7 +169,7 @@ $$
 $$
 L^{\rm CLIP}(\theta)=\mathbb E_t\left[
 \min\left(r_t(\theta)\hat A_t,
-\operatorname{clip}(r_t(\theta),1-\epsilon,1+\epsilon)\hat A_t\right)
+\mathrm{clip}(r_t(\theta),1-\epsilon,1+\epsilon)\hat A_t\right)
 \right].
 $$
 
@@ -219,7 +219,7 @@ $$
 \left[\sum_{t=1}^{|y|}\log\pi_\theta(y_t\mid x,y_{<t})\right].
 $$
 
-其中 $x$ 是输入，$y$ 是示范回答。实际训练中，通常通过 labels mask 只对需要学习的回答 Token 计算 Loss；Prompt、Padding 和多轮对话中各消息的 Mask 规则由数据模板及训练实现决定。
+其中 $x$ 是输入， $y$ 是示范回答。实际训练中，通常通过 labels mask 只对需要学习的回答 Token 计算 Loss；Prompt、Padding 和多轮对话中各消息的 Mask 规则由数据模板及训练实现决定。
 
 SFT 的核心作用是让模型模仿高质量示范，学习任务格式、回答风格、指令遵循和示范中呈现的解题行为。它是许多后训练流程的基础，但模型拟合示范数据并不等于掌握了示范之外的所有策略。
 
@@ -309,7 +309,7 @@ P(y_w\succ y_l\mid x)=
 \sigma\big(r_\phi(x,y_w)-r_\phi(x,y_l)\big),
 $$
 
-其中 $y_w$ 是偏好回答，$y_l$ 是非偏好回答，$r_\phi$ 是 Reward Model。
+其中 $y_w$ 是偏好回答， $y_l$ 是非偏好回答， $r_\phi$ 是 Reward Model。
 
 RLHF 的关键价值是把难以直接写成规则的回答质量转化为可学习的偏好奖励。其局限是 Reward Model 只是人类偏好的代理：模型可能在训练分布外预测不准，策略也可能利用奖励模型的漏洞获得高分，即 Reward Hacking。
 
@@ -332,7 +332,7 @@ $$
 \end{aligned}
 $$
 
-其中 $y_w$ 是偏好回答，$y_l$ 是非偏好回答，$\pi_{\rm ref}$ 是参考策略，$\beta$ 控制偏好目标相对于参考策略的约束强度。
+其中 $y_w$ 是偏好回答， $y_l$ 是非偏好回答， $\pi_{\rm ref}$ 是参考策略， $\beta$ 控制偏好目标相对于参考策略的约束强度。
 
 DPO 改变的是偏好优化的训练路径：标准 DPO 不需要单独训练 Reward Model，也不需要像 PPO-RLHF 那样执行在线策略采样和奖励优化；它直接利用离线偏好对更新策略。
 
@@ -469,7 +469,7 @@ RLOO 与 GRPO 的共同点是：都使用同一提示下的多条回答构造相
 对同一个输入 $q$，采样 $G$ 个输出 $o_1,\ldots,o_G$，获得奖励 $r_1,\ldots,r_G$。一种常见的组内标准化优势形式为：
 
 $$
-\hat A_i=\frac{r_i-\operatorname{mean}(r_1,\ldots,r_G)}{\operatorname{std}(r_1,\ldots,r_G)}.
+\hat A_i=\frac{r_i-\mathrm{mean}(r_1,\ldots,r_G)}{\mathrm{std}(r_1,\ldots,r_G)}.
 $$
 
 GRPO 再结合策略概率比、裁剪目标和 KL 正则项更新策略。具体实现可能在奖励组合、标准差处理、Loss Reduction 和 KL 项上有所不同，复现时必须以论文或代码版本为准。
