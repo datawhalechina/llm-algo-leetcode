@@ -1,25 +1,12 @@
-<h1 align="center">llm-algo-leetcode | 大模型算法与系统教程</h1>
-<p align="center">
-  Runnable notebooks for LLM algorithms and systems.<br>
-  面向大模型算法与系统的可运行 Notebook 教程。
-</p>
+<h1 align="center">模型之下 | hugging-infra</h1>
+<p align="center"><strong>大模型训练、推理与优化原理</strong></p>
+<p align="center">模型表现背后，训练怎么发生、推理如何运行、性能为什么受限、显存如何优化。</p>
 <p align="center">曾用名：大模型算法实战教程</p>
 
 <p align="center">
-  <strong>主学习路线 / Core Routes</strong><br>
-  <a href="./topic_discussion/model_architecture_and_training/intro.html">模型架构与训练 / Architecture &amp; Training</a> ·
-  <a href="./topic_discussion/post_training_optimization/intro.html">后训练优化 / Post-Training</a> ·
-  <a href="./topic_discussion/inference_optimization/intro.html">推理优化 / Inference</a> ·
-  <a href="./topic_discussion/performance_optimization/intro.html">性能优化 / Performance</a> ·
-  <a href="./topic_discussion/operator_optimization/intro.html">算子优化 / Operator</a>
-</p>
-
-<p align="center">
-  <strong>专题导航 / Topic Navigation</strong><br>
-  <a href="./topic_discussion/intro.html#基础支撑专题">基础与诊断 / Foundations</a> ·
-  <a href="./topic_discussion/intro.html#横向工程专题">横向工程 / Cross-Cutting</a> ·
-  <a href="./topic_discussion/intro.html#领域专题">领域专题 / Domains</a> ·
-  <a href="./topic_discussion/intro.html">全部专题 / All Topics</a>
+  <a href="https://datawhalechina.github.io/hugging-infra/">在线阅读 / Read Online</a> ·
+  <a href="#从哪开始">从哪开始</a> ·
+  <a href="./topic_discussion/intro.html">专题总览 / Topics</a>
 </p>
 
 
@@ -28,6 +15,25 @@
 ---
 
 # 中文版
+
+## 从哪开始
+
+| 你现在的情况 | 第一步 |
+|:---|:---|
+| 刚开始用 Python 或 PyTorch | 从 [Part 00](./00_Prerequisites/intro.md) 按需补 Python、张量、自动求导和训练循环。 |
+| 会用 PyTorch，想动手理解大模型 | 从 [Part 02](./02_PyTorch_Algorithms/intro.md) 跑 Notebook，先选模型、训练或推理相关的一组。 |
+| 有编程基础，想理解 GPU、显存或多卡通信 | 从 [Part 01](./01_Hardware_Math_and_Systems/intro.md) 补硬件和系统基础。想实现 GPU 算子，可以接 [Part 03 Triton](./03_Triton_Kernels/intro.md)；想深入 CUDA 或系统优化，可以进 [Part 04](./04_CUDA_and_System_Optimization/intro.md)。 |
+| 有一个具体的模型、服务或性能问题，想做完整实验 | 从 [Part 05](./05_Integrated_Projects_and_Decisions/intro.md) 选项目，先核对前置知识、运行环境和验证目标。 |
+
+## 学什么方向
+
+- [模型架构与训练](./topic_discussion/model_architecture_and_training/intro.md)：理解 Transformer 的前向计算、反向传播和参数更新。
+- [后训练优化](./topic_discussion/post_training_optimization/intro.md)：学习 SFT、LoRA、偏好对齐与评测。
+- [推理优化](./topic_discussion/inference_optimization/intro.md)：理解解码、KV Cache、批处理和服务调度。
+- [性能优化](./topic_discussion/performance_optimization/intro.md)：建立测量基线，定位延迟、吞吐和显存瓶颈。
+- [算子优化](./topic_discussion/operator_optimization/intro.md)：从算子和访存分析走到 Triton、CUDA 与端到端验证。
+
+量化、并行、数据工程、部署等方向见[完整专题总览](./topic_discussion/intro.md)。运行 Notebook 前可先看[使用指南](./guide.md)。
 
 ## 🎯 项目简介
 
@@ -42,19 +48,11 @@
 3. **算法到系统贯通**：沿着 `PyTorch → Triton → CUDA` 逐步下探，连接模型实现、算子优化、显存管理、通信与系统性能。
 4. **用证据做项目判断**：通过 benchmark、profiling、真实 GPU 和 inference backend 实验，对吞吐、延迟、显存、质量和成本进行比较。
 
-### 👥 适合对象
-
-- **大模型算法学习者**：希望通过 PyTorch Notebook 理解 Transformer、训练、微调、推理和模型压缩。
-- **性能与系统学习者**：希望进一步学习显存、Profiling、通信、Triton、CUDA 和 GPU 优化。
-- **项目实践者**：希望通过 benchmark、真实 GPU 和 inference backend 实验，建立可复现、可比较的工程判断。
-
 ## 🌐 教程总览
 
-教程提供两种阅读方式：按 `Part 00 -> Part 04` 逐层推进，或从模型架构与训练、后训练优化、推理优化、性能优化和算子优化五条主学习路线进入，再按问题回补基础与横向专题。五条路线的排列表示从模型结构、能力形成到服务运行、性能诊断和底层实现的对象层次，不是严格的前置依赖。推荐先从 [`Part 02`](./02_PyTorch_Algorithms/intro.md) 建立算法实践感，再按需要回补 `Part 00` / `Part 01`，最后进入 `Part 03` / `Part 04`；完成相关主线后，可进入 `Part 05` 的综合项目，把机制、实验和架构决策收敛为可交付方案。
+Part 00–01 提供编程和系统基础，Part 02 用 PyTorch 验证机制，Part 03–04 深入算子与系统实现，Part 05 用综合项目做交付和决策。可以按编号顺读，也可以从目标专题切入，遇到知识缺口再回查对应的 Part。
 
-[topic_discussion](./topic_discussion/intro.md) 用于组织跨 Part 的专题路线。页面顶部提供常用专题入口，下面的资产总览和专题总览分别说明主线结构与专题覆盖范围。
-
-![llm-algo-leetcode 教程主图：Part 00–05、跨 Part 主路线与按需回补专题](./public/decorative/tutorial_roadmap_hero_v5.svg)
+![hugging-infra 教程主图：Part 00–05、跨 Part 主路线与按需回补专题](./public/decorative/tutorial_roadmap_hero_v5.svg)
 
 
 <details>
@@ -127,11 +125,11 @@
 | 运行单卡训练、量化或 GPU 实验 | CUDA PyTorch + 对应能力 profile | [模型、执行栈与环境资产](./gpu_environment_assets.md) |
 | 运行 Serving 或多卡项目 | 独立 backend / distributed 环境，并先执行预检 | [使用指南](./guide.md)与[模型、执行栈与环境资产](./gpu_environment_assets.md) |
 
-在线阅读请访问 [教程站点](https://datawhalechina.github.io/hugging-infra/)。本地运行 CPU 练习可使用：
+本地运行 CPU 练习：
 
 ```bash
-git clone https://github.com/datawhalechina/llm-algo-leetcode.git
-cd llm-algo-leetcode
+git clone https://github.com/datawhalechina/hugging-infra.git
+cd hugging-infra
 python tools/install_environment_profile.py \
   --profile BASE-CPU \
   --env-name llm_algo_cpu
@@ -162,6 +160,25 @@ CUDA、Serving、多卡、CNB 和云端平台不在 README 复制安装矩阵；
 
 # English Version
 
+## Where to start
+
+| Your background or goal | First step |
+|:---|:---|
+| New to Python or PyTorch | Use [Part 00](./00_Prerequisites/intro.md) to learn the Python, tensor, autograd, and training-loop basics you need. |
+| Comfortable with PyTorch and ready to work through LLM implementations | Pick a model, training, or inference notebook group in [Part 02](./02_PyTorch_Algorithms/intro.md). |
+| Programming experience and an interest in GPUs, memory, or distributed execution | Start with [Part 01](./01_Hardware_Math_and_Systems/intro.md). Choose [Part 03](./03_Triton_Kernels/intro.md) for Triton kernels or [Part 04](./04_CUDA_and_System_Optimization/intro.md) for CUDA and systems. |
+| A concrete model, serving, or performance problem | Pick an integrated project in [Part 05](./05_Integrated_Projects_and_Decisions/intro.md) and check its prerequisites, environment, and validation goal. |
+
+## What to study
+
+- [Model architecture and training](./topic_discussion/model_architecture_and_training/intro.md) traces forward computation, backpropagation, and parameter updates in Transformers.
+- [Post-training optimization](./topic_discussion/post_training_optimization/intro.md) covers SFT, LoRA, preference alignment, and evaluation.
+- [Inference optimization](./topic_discussion/inference_optimization/intro.md) covers decoding, KV cache, batching, and serving schedules.
+- [Performance optimization](./topic_discussion/performance_optimization/intro.md) covers measurement and diagnosis of latency, throughput, and memory bottlenecks.
+- [Operator optimization](./topic_discussion/operator_optimization/intro.md) moves from operator and memory-access analysis to Triton, CUDA, and end-to-end validation.
+
+See the [full topic overview](./topic_discussion/intro.md) for quantization, parallelism, data engineering, deployment, and other topics. Use the [guide](./guide.md) before running notebooks.
+
 ## 📄 License Notice
 
 All `.ipynb` files in this repository are mixed-content notebooks: Markdown cells (tutorial text, formulas, and figure captions) are licensed under CC BY 4.0, while Code cells (executable implementations) are licensed under Apache-2.0. Please comply with the corresponding license by cell type when using, redistributing, or adapting this repository. See [`LICENSE`](./LICENSE) for text and [`LICENSE-CODE`](./LICENSE-CODE) for code.
@@ -179,20 +196,11 @@ The tutorial is organized around runnable implementations, experimental validati
 3. **From algorithms to systems**: Follow the `PyTorch → Triton → CUDA` path across model implementation, kernel optimization, memory, communication, and system performance.
 4. **Evidence-based projects**: Use benchmarks, profiling, real GPU runs, and inference backends to compare throughput, latency, memory, quality, and cost.
 
-### 👥 Suitable For
-
-- **LLM Algorithm Learners**: Use PyTorch notebooks to understand Transformers, training, fine-tuning, inference, and model compression.
-- **Performance and Systems Learners**: Study memory, profiling, communication, Triton, CUDA, and GPU optimization.
-- **Project Practitioners**: Build reproducible engineering judgment through benchmarks, real GPU runs, and inference backends.
-
-
 ## 🌐 Tutorial Overview
 
-This tutorial offers two ways to read: follow the `Part 00 -> Part 04` progression, or enter through one of five main routes—model architecture and training, post-training optimization, inference optimization, performance optimization, and operator optimization—then backfill foundation and cross-cutting topics as needed. Their left-to-right order describes a progression of objects from model structure and capability formation to serving, diagnosis, and low-level implementation; it is not a strict prerequisite chain. We recommend starting with [`Part 02`](./02_PyTorch_Algorithms/intro.md) to build implementation intuition, then backfilling `Part 00` / `Part 01` before moving to `Part 03` / `Part 04`; after completing the relevant routes, use `Part 05` integrated projects to turn mechanisms, experiments, and architecture choices into a deliverable plan.
+Parts 00–01 cover programming and systems foundations, Part 02 uses PyTorch to test core mechanisms, Parts 03–04 cover operator and system implementations, and Part 05 applies them to integrated projects and decisions. Follow the numbered Parts in order or start with a topic and revisit the relevant Part when you need more background.
 
-[topic_discussion](./topic_discussion/intro.md) organizes cross-Part topic paths. The top of the page provides common topic entries; the asset and topic overviews below describe the main structure and topic coverage.
-
-![llm-algo-leetcode tutorial map: Parts 00–05, cross-Part routes, and supporting topics](./public/decorative/tutorial_roadmap_hero_v5.svg)
+![hugging-infra tutorial map: Parts 00–05, cross-Part routes, and supporting topics](./public/decorative/tutorial_roadmap_hero_v5.svg)
 
 <details>
 <summary>📚 View the complete asset overview</summary>
@@ -262,11 +270,11 @@ We recommend starting with [`Part 02`](./02_PyTorch_Algorithms/intro.md) to buil
 | Run single-GPU training, quantization, or GPU experiments | CUDA PyTorch + the required capability profile | [Model, execution stack, and environment assets](./gpu_environment_assets.md) |
 | Run Serving or multi-GPU projects | An isolated backend / distributed environment with preflight checks | [Usage guide](./guide.md) and [runtime assets](./gpu_environment_assets.md) |
 
-Read online at the [tutorial site](https://datawhalechina.github.io/hugging-infra/). To run CPU exercises locally:
+To run CPU exercises locally:
 
 ```bash
-git clone https://github.com/datawhalechina/llm-algo-leetcode.git
-cd llm-algo-leetcode
+git clone https://github.com/datawhalechina/hugging-infra.git
+cd hugging-infra
 python tools/install_environment_profile.py \
   --profile BASE-CPU \
   --env-name llm_algo_cpu
