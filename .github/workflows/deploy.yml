@@ -32,6 +32,7 @@ jobs:
       # 保留 8GB 内存限制，防止构建 400 多节教程时崩溃
       - name: Build project
         env:
+          EDGEONE: 1
           NODE_OPTIONS: --max-old-space-size=8192
         run: npm run docs:build
 
