@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { groupRoute, partRoute, parts } from './course-landing-data'
+import { projectSidebars } from './project-sidebars'
 import { scopedTopicSidebars } from './topic-sidebars'
 
 const mermaidCachePath = new URL('./cache/mermaid-cache.json', import.meta.url)
@@ -32,23 +33,31 @@ const isEdgeOne = process.env.EDGEONE === '1'
 const baseConfig = isEdgeOne ? '/' : '/hugging-infra/'
 
 function withScopedSidebars(sitewide: DefaultTheme.SidebarItem[]): DefaultTheme.SidebarMulti {
-  const partItems = (number: string) => {
-    const section = sitewide.find(item =>
-      item.items?.some(child => child.link === `/learn/${partRoute(number)}`),
-    )
-    if (!section?.items) throw new Error(`Part ${number} navigation is missing`)
-    return section.items
-  }
   const inference = sitewide.flatMap(item => item.items ?? []).find(item =>
     item.items?.some(child => child.link === '/learn/inference-optimization'),
   )
   if (!inference?.items) throw new Error('Inference navigation is missing')
 
+  const courseSidebars = Object.fromEntries(parts.map(part => {
+    const section = sitewide.find(item =>
+      item.items?.some(child => child.link === `/learn/${partRoute(part.number)}`),
+    )
+    if (!section?.items) throw new Error(`Part ${part.number} navigation is missing`)
+    return [`/${part.folder}/`, [{ text: `Part ${part.number} · ${part.title}`, items: section.items }]]
+  }))
+
   return {
-    '/00_Prerequisites/': [{ text: 'Part 00 · Python、PyTorch 与实验基础', items: partItems('00') }],
-    '/02_PyTorch_Algorithms/': [{ text: 'Part 02 · PyTorch 算法实战', items: partItems('02') }],
+    ...courseSidebars,
+    ...projectSidebars,
     '/topic_discussion/inference_optimization/': [{ text: '推理优化', items: inference.items }],
     ...scopedTopicSidebars,
+    '/contributing.md': [],
+    '/gpu_environment_assets.md': [],
+    '/maintenance.md': [],
+    '/math_compatibility.md': [],
+    '/part02_result_assets.md': [],
+    '/project-overview.md': [],
+    '/terminology.md': [],
     '/': sitewide,
   }
 }
