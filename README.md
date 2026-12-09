@@ -57,7 +57,7 @@ Part 00–05 按课程层次组织，从编程和系统基础到综合项目。�
 | [04 · CUDA C++ 与系统优化](./04_CUDA_and_System_Optimization/intro.md) | CUDA 编程、性能分析和分布式系统优化 |
 | [05 · 综合项目与决策收口](./05_Integrated_Projects_and_Decisions/intro.md) | 在明确的约束下做端到端验证、比较方案并作出决策 |
 
-![学习路线图：按 Part 或按方向学习，以 KV Cache 的显存增长为跨 Part 示例](./docs/public/decorative/tutorial_roadmap_readme.svg)
+![模型之下学习路线图：Part 00–05、五条跨 Part 路线与三条工程生命线](./docs/public/decorative/tutorial_roadmap_readme.svg)
 
 ## 🚀 快速开始
 
