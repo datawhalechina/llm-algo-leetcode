@@ -30,7 +30,7 @@ defineProps<{ page: LearningPage }>()
     </nav>
 
     <header class="learning-hero">
-      <div>
+      <div class="learning-heading">
         <p class="learning-section">{{ page.section }}</p>
         <h1>{{ page.title }}</h1>
         <p class="learning-description">{{ page.description }}</p>
@@ -110,7 +110,12 @@ defineProps<{ page: LearningPage }>()
   border: 1px solid #2c4c43; border-radius: 22px;
 }
 .learning-section { margin: 0 0 9px; color: #9ddbc8; font: 650 14px/1.45 "DejaVu Sans Mono", "Noto Sans CJK SC", monospace; }
-.learning-hero h1 { margin: 0; font: 750 clamp(33px, 6vw, 64px)/1.16 "Noto Serif CJK SC", "Songti SC", serif; }
+.learning-heading { container-type: inline-size; }
+.learning-hero h1 {
+  margin: 0;
+  font: 750 clamp(24px, 10cqi, 58px)/1.16 "Noto Serif CJK SC", "Songti SC", serif;
+  text-wrap: balance;
+}
 .learning-description { max-width: 34em; margin: 12px 0 0; color: #c2d8ce; font-size: 15px; line-height: 1.72; }
 .first-step { padding: 15px 18px; border: 1px solid #547166; border-radius: 13px; background: #173a32; }
 .first-step h2 { margin: 0 0 8px; color: #c2d8ce; font-size: 14px; font-weight: 650; }
