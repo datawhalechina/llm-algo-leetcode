@@ -2,27 +2,27 @@
 import { withBase } from 'vitepress'
 
 const starts = [
-  { title: '刚开始用 Python 或 PyTorch', label: '从 Part 00 开始', href: '/00_Prerequisites/intro.html' },
+  { title: '刚开始用 Python 或 PyTorch', label: '从 Part 00 开始', href: '/learn/part-00.html' },
   { title: '会 PyTorch，想跑模型和训练代码', label: '从 Part 02 开始', href: '/learn/part-02.html' },
-  { title: '想理解 GPU、显存或多卡通信', label: '从 Part 01 开始', href: '/01_Hardware_Math_and_Systems/intro.html' },
+  { title: '想理解 GPU、显存或多卡通信', label: '从 Part 01 开始', href: '/learn/part-01.html' },
   { title: '有具体问题，想做完整实验', label: '从 Part 05 选项目', href: '/05_Integrated_Projects_and_Decisions/intro.html' },
 ]
 
 const parts = [
-  { number: '00', title: 'Python、PyTorch 与实验基础', description: '张量、自动求导、训练循环和调试。', href: '/00_Prerequisites/intro.html' },
-  { number: '01', title: '硬件、数学与系统', description: '数值精度、GPU、访存、通信和并行。', href: '/01_Hardware_Math_and_Systems/intro.html' },
+  { number: '00', title: 'Python、PyTorch 与实验基础', description: '张量、自动求导、训练循环和调试。', href: '/learn/part-00.html' },
+  { number: '01', title: '硬件、数学与系统', description: '数值精度、GPU、访存、通信和并行。', href: '/learn/part-01.html' },
   { number: '02', title: 'PyTorch 算法实战', description: '用 Notebook 验证模型、训练、推理和量化机制。', href: '/learn/part-02.html' },
-  { number: '03', title: 'Triton 算子开发', description: '编写 GPU 算子，测量访存与计算效率。', href: '/03_Triton_Kernels/intro.html' },
-  { number: '04', title: 'CUDA C++ 与系统优化', description: 'CUDA 编程、性能分析和分布式系统优化。', href: '/04_CUDA_and_System_Optimization/intro.html' },
+  { number: '03', title: 'Triton 算子开发', description: '编写 GPU 算子，测量访存与计算效率。', href: '/learn/part-03.html' },
+  { number: '04', title: 'CUDA C++ 与系统优化', description: 'CUDA 编程、性能分析和分布式系统优化。', href: '/learn/part-04.html' },
   { number: '05', title: '综合项目与决策', description: '在明确约束下做端到端验证并比较方案。', href: '/05_Integrated_Projects_and_Decisions/intro.html' },
 ]
 
 const topics = [
-  { title: '模型架构与训练', description: '理解 Transformer 的前向计算、反向传播和参数更新。', href: '/topic_discussion/model_architecture_and_training/intro.html' },
-  { title: '后训练优化', description: '学习 SFT、LoRA、偏好对齐与评测。', href: '/topic_discussion/post_training_optimization/intro.html' },
+  { title: '模型架构与训练', description: '理解 Transformer 的前向计算、反向传播和参数更新。', href: '/learn/model-architecture-and-training.html' },
+  { title: '后训练优化', description: '学习 SFT、LoRA、偏好对齐与评测。', href: '/learn/post-training-optimization.html' },
   { title: '推理优化', description: '理解解码、KV Cache、批处理和服务调度。', href: '/learn/inference-optimization.html' },
-  { title: '性能优化', description: '建立测量基线，定位延迟、吞吐和显存瓶颈。', href: '/topic_discussion/performance_optimization/intro.html' },
-  { title: '算子优化', description: '从算子和访存分析走到 Triton、CUDA 与端到端验证。', href: '/topic_discussion/operator_optimization/intro.html' },
+  { title: '性能优化', description: '建立测量基线，定位延迟、吞吐和显存瓶颈。', href: '/learn/performance-optimization.html' },
+  { title: '算子优化', description: '从算子和访存分析走到 Triton、CUDA 与端到端验证。', href: '/learn/operator-optimization.html' },
 ]
 
 const roadmap = withBase('/decorative/tutorial_roadmap_hero_v6.svg')
@@ -95,7 +95,7 @@ const roadmap = withBase('/decorative/tutorial_roadmap_hero_v6.svg')
             </a>
           </li>
         </ul>
-        <a class="text-link" :href="withBase('/topic_discussion/intro.html')">查看完整专题总览 <span aria-hidden="true">→</span></a>
+        <a class="text-link" :href="withBase('/learn/topics.html')">查看全部专题 <span aria-hidden="true">→</span></a>
       </section>
 
       <section class="home-section map-section" aria-labelledby="map-title">

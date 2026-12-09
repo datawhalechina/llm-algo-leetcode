@@ -51,12 +51,12 @@ export default defineConfig({
   themeConfig: {
     logo: '/datawhale-logo.png',
     nav: [
-      { text: '第零部分\n前置知识与环境准备', link: '/00_Prerequisites/intro' },
-      { text: '第一部分\n硬件与系统基础', link: '/01_Hardware_Math_and_Systems/intro' },
+      { text: '第零部分\n前置知识与环境准备', link: '/learn/part-00' },
+      { text: '第一部分\n硬件与系统基础', link: '/learn/part-01' },
       { text: '第二部分\nPyTorch 核心算法', link: '/learn/part-02' },
-      { text: '第三部分\nTriton 算子开发', link: '/03_Triton_Kernels/intro' },
-      { text: '第四部分\nCUDA C++ 与系统优化', link: '/04_CUDA_and_System_Optimization/intro' },
-      { text: '专题讨论', link: '/topic_discussion/intro' },
+      { text: '第三部分\nTriton 算子开发', link: '/learn/part-03' },
+      { text: '第四部分\nCUDA C++ 与系统优化', link: '/learn/part-04' },
+      { text: '专题讨论', link: '/learn/topics' },
       { text: '组队学习', link: '/team_study/intro' },
     ],
     sidebar: [
@@ -72,11 +72,13 @@ export default defineConfig({
       {
         text: '专题讨论',
         items: [
-          { text: '专题总览', link: '/topic_discussion/intro' },
+          { text: '专题总览', link: '/learn/topics' },
+          { text: '完整专题导读', link: '/topic_discussion/intro' },
           {
             text: '主学习路线：模型架构与训练',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/model-architecture-and-training' },
               { text: '专题导读与 Task0–6', link: '/topic_discussion/model_architecture_and_training/intro' },
               { text: '从模型结构到一次训练更新', link: '/topic_discussion/model_architecture_and_training/walkthrough' }
             ]
@@ -85,6 +87,7 @@ export default defineConfig({
             text: '主学习路线：后训练优化',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/post-training-optimization' },
               { text: '专题导读与 Task0–6', link: '/topic_discussion/post_training_optimization/intro' },
               { text: '01. SFT 数据、监督位置与长样本处理', link: '/topic_discussion/post_training_optimization/01_sft_data_and_loss' },
               { text: '02. LoRA、PEFT 与训练对象', link: '/topic_discussion/post_training_optimization/02_lora_peft_design' },
@@ -137,6 +140,7 @@ export default defineConfig({
             text: '主学习路线：性能优化',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/performance-optimization' },
               { text: '专题导读与 Task0–6', link: '/topic_discussion/performance_optimization/intro' },
               { text: '测量与诊断方法', link: '/topic_discussion/performance_optimization/methods/intro' },
               { text: '01. 明确优化目标与比较条件', link: '/topic_discussion/performance_optimization/01_performance_problem_and_benchmark' },
@@ -158,6 +162,7 @@ export default defineConfig({
             text: '主学习路线：算子优化',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/operator-optimization' },
               { text: '专题导读与 Task0–6', link: '/topic_discussion/operator_optimization/intro' },
               { text: '01. 优化对象与比较基线', link: '/topic_discussion/operator_optimization/01_optimization_targets_and_baselines' },
               { text: '02. 图编译、融合与执行候选', link: '/topic_discussion/operator_optimization/02_graph_compilation_and_fusion' },
@@ -178,26 +183,26 @@ export default defineConfig({
             text: '横向工程专题',
             collapsed: true,
             items: [
-              { text: '量化与压缩', link: '/topic_discussion/quantization_compression/intro' },
-              { text: '通信与并行', link: '/topic_discussion/communication_parallelism/intro' },
-              { text: '数据工程', link: '/topic_discussion/data_engineering/intro' },
-              { text: '模型部署与异构执行', link: '/topic_discussion/deployment_heterogeneous/intro' }
+              { text: '量化与压缩', link: '/learn/quantization-compression' },
+              { text: '通信与并行', link: '/learn/communication-parallelism' },
+              { text: '数据工程', link: '/learn/data-engineering' },
+              { text: '模型部署与异构执行', link: '/learn/deployment-heterogeneous' }
             ]
           },
           {
             text: '领域专题',
             collapsed: true,
             items: [
-              { text: 'Agent 基础设施', link: '/topic_discussion/agent/intro' },
-              { text: '多模态与视觉推理', link: '/topic_discussion/multimodal/intro' }
+              { text: 'Agent 基础设施', link: '/learn/agent' },
+              { text: '多模态与视觉推理', link: '/learn/multimodal' }
             ]
           },
           {
             text: '基础支撑专题',
             collapsed: true,
             items: [
-              { text: '模型架构演进', link: '/topic_discussion/llm_architecture_evolution/intro' },
-              { text: '反向传播与训练机制', link: '/topic_discussion/backpropagation_training_mechanism/intro' }
+              { text: '模型架构演进', link: '/learn/llm-architecture-evolution' },
+              { text: '反向传播与训练机制', link: '/learn/backpropagation-training-mechanism' }
             ]
           }
         ]
@@ -206,11 +211,13 @@ export default defineConfig({
       {
         text: '第零部分：前置知识',
         items: [
+          { text: '学习首页', link: '/learn/part-00' },
           { text: '部分导读', link: '/00_Prerequisites/intro' },
           {
             text: '0A 基础语言与数据表示',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-0a' },
               { text: '组内导读', link: '/00_Prerequisites/0A' },
               { text: '01. Python 基础与数据表示', link: '/00_Prerequisites/01_Python_Essentials_for_LLM' },
               { text: '02. NumPy 与 Einsum', link: '/00_Prerequisites/02_NumPy_and_Einsum' },
@@ -222,6 +229,7 @@ export default defineConfig({
             text: '0B PyTorch 张量与自动求导',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-0b' },
               { text: '组内导读', link: '/00_Prerequisites/0B' },
               { text: '05. PyTorch 张量基础操作', link: '/00_Prerequisites/05_PyTorch_Tensor_Fundamentals' },
               { text: '06. PyTorch 张量布局与索引', link: '/00_Prerequisites/06_PyTorch_Tensor_Layout_and_Indexing' },
@@ -233,6 +241,7 @@ export default defineConfig({
             text: '0C PyTorch 模型构建',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-0c' },
               { text: '组内导读', link: '/00_Prerequisites/0C' },
               { text: '09. PyTorch nn.Module 基础', link: '/00_Prerequisites/09_PyTorch_nn_Module_Basics' },
               { text: '10. PyTorch 状态管理与持久化', link: '/00_Prerequisites/10_PyTorch_State_dict_and_Persistence' },
@@ -244,6 +253,7 @@ export default defineConfig({
             text: '0D Transformer Block 数据流与组件基础',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-0d' },
               { text: '组内导读', link: '/00_Prerequisites/0D' },
               { text: '13. Transformer Block 数据流与残差通路', link: '/00_Prerequisites/13_Transformer_Block_Dataflow_and_Residual_Stream' },
               { text: '14. 激活函数', link: '/00_Prerequisites/14_Activation_Functions' },
@@ -255,6 +265,7 @@ export default defineConfig({
             text: '0E 运行诊断与实验基础',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-0e' },
               { text: '组内导读', link: '/00_Prerequisites/0E' },
               { text: '17. PyTorch 性能分析基础', link: '/00_Prerequisites/17_PyTorch_Profiling_Basics' },
               { text: '18. 显存分析与优化', link: '/00_Prerequisites/18_Memory_Profiling_and_Optimization' },
@@ -267,11 +278,13 @@ export default defineConfig({
       {
         text: '第一部分：硬件与系统基础',
         items: [
+          { text: '学习首页', link: '/learn/part-01' },
           { text: '部分导读', link: '/01_Hardware_Math_and_Systems/intro' },
           {
             text: '1A 数值与规模',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-1a' },
               { text: '组内导读', link: '/01_Hardware_Math_and_Systems/1A' },
               { text: '01. 大模型的数据格式与混合精度', link: '/01_Hardware_Math_and_Systems/01_Data_Types_and_Precision' },
               { text: '02. 大模型参数量与 FLOPs', link: '/01_Hardware_Math_and_Systems/02_LLM_Params_and_FLOPs' },
@@ -283,6 +296,7 @@ export default defineConfig({
             text: '1B 单设备执行、内存与访存',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-1b' },
               { text: '组内导读', link: '/01_Hardware_Math_and_Systems/1B' },
               { text: '03. GPU 物理架构、内存层级与核心硬件单元', link: '/01_Hardware_Math_and_Systems/03_GPU_Architecture_and_Memory' },
               { text: '04. Attention 显存优化', link: '/01_Hardware_Math_and_Systems/04_Attention_Memory_Optimization' },
@@ -299,6 +313,7 @@ export default defineConfig({
             text: '1C 通信、并行与容错',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-1c' },
               { text: '组内导读', link: '/01_Hardware_Math_and_Systems/1C' },
               { text: '05. 通信拓扑', link: '/01_Hardware_Math_and_Systems/05_Communication_Topologies' },
               { text: '06. 显存计算与 ZeRO', link: '/01_Hardware_Math_and_Systems/06_VRAM_Calculation_and_ZeRO' },
@@ -312,6 +327,7 @@ export default defineConfig({
             text: '1D 执行模型、异步调度与算子映射',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-1d' },
               { text: '组内导读', link: '/01_Hardware_Math_and_Systems/1D' },
               { text: '07. CPU/GPU 异构调度', link: '/01_Hardware_Math_and_Systems/07_CPU_GPU_Heterogeneous_Scheduling' },
               { text: '08. CUDA/Triton 编程模型', link: '/01_Hardware_Math_and_Systems/08_Programming_Models_CUDA_Triton' },
@@ -326,6 +342,7 @@ export default defineConfig({
             text: '1E 编译与后端',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-1e' },
               { text: '组内导读', link: '/01_Hardware_Math_and_Systems/1E' },
               { text: '09. AI 编译器与图优化', link: '/01_Hardware_Math_and_Systems/09_AI_Compilers_and_Graph_Optimization' },
               { text: '19. 算子融合导论', link: '/01_Hardware_Math_and_Systems/19_Operator_Fusion_Introduction' },
@@ -337,6 +354,7 @@ export default defineConfig({
             text: '1F 硬件适配与系统约束',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-1f' },
               { text: '组内导读', link: '/01_Hardware_Math_and_Systems/1F' },
               { text: '10. 加速器选型与软件栈适配', link: '/01_Hardware_Math_and_Systems/10_Domestic_AI_Chips_Overview' },
               { text: '31. GPU 虚拟化与 MIG', link: '/01_Hardware_Math_and_Systems/31_GPU_Virtualization_and_MIG' },
@@ -355,6 +373,7 @@ export default defineConfig({
             text: '2.1 Decoder 组件与注意力',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-2-1' },
               { text: '组内导读', link: '/02_PyTorch_Algorithms/2_1' },
               { text: '00. PyTorch 热身', link: '/02_PyTorch_Algorithms/00_PyTorch_Warmup' },
               { text: '01. RMSNorm 教程', link: '/02_PyTorch_Algorithms/01_RMSNorm_Tutorial' },
@@ -367,6 +386,7 @@ export default defineConfig({
             text: '2.2 模型架构',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-2-2' },
               { text: '组内导读', link: '/02_PyTorch_Algorithms/2_2' },
               { text: '05. LLaMA3 Block 教程', link: '/02_PyTorch_Algorithms/05_LLaMA3_Block_Tutorial' },
               { text: '06. MoE 路由器', link: '/02_PyTorch_Algorithms/06_MoE_Router' },
@@ -382,6 +402,7 @@ export default defineConfig({
             text: '2.3 反向传播与训练控制',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-2-3' },
               { text: '组内导读', link: '/02_PyTorch_Algorithms/2_3' },
               { text: '09. 激活与损失反向传播', link: '/02_PyTorch_Algorithms/09_Activation_and_Loss_Backward' },
               { text: '10. Attention 反向传播与自定义 Autograd', link: '/02_PyTorch_Algorithms/10_Attention_Backward_and_Custom_Autograd' },
@@ -399,6 +420,7 @@ export default defineConfig({
             text: '2.4 监督微调与参数适配',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-2-4' },
               { text: '组内导读', link: '/02_PyTorch_Algorithms/2_4' },
               { text: '33. 后训练准入与阶段选择', link: '/02_PyTorch_Algorithms/33_Fine_Tuning_Readiness' },
               { text: '32. SFT 数据契约与泄漏审计', link: '/02_PyTorch_Algorithms/32_Data_Engineering_for_SFT' },
@@ -414,6 +436,7 @@ export default defineConfig({
             text: '2.5 偏好优化与对齐',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-2-5' },
               { text: '组内导读', link: '/02_PyTorch_Algorithms/2_5' },
               { text: '50. 偏好数据与对齐评测', link: '/02_PyTorch_Algorithms/50_Preference_Data_and_Evaluation' },
               { text: '奖励、价值与优势信号', link: '/02_PyTorch_Algorithms/PT-REWARD-SIGNAL_Reward_Model_Value_and_Advantage' },
@@ -433,6 +456,7 @@ export default defineConfig({
             text: '2.6 推理执行基础',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-2-6' },
               { text: '组内导读', link: '/02_PyTorch_Algorithms/2_6' },
               { text: '20. FlashAttention 模拟', link: '/02_PyTorch_Algorithms/20_FlashAttention_Sim' },
               { text: 'MoE 词元分组与专家执行', link: '/02_PyTorch_Algorithms/INF-MOE-EXECUTION_MoE_Inference_Dispatch_and_Expert_Execution' },
@@ -444,6 +468,7 @@ export default defineConfig({
             text: '2.7 推理策略与服务调度',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-2-7' },
               { text: '组内导读', link: '/02_PyTorch_Algorithms/2_7' },
               { text: '23. 投机解码', link: '/02_PyTorch_Algorithms/23_Speculative_Decoding' },
               { text: '24. Prefix Cache 匹配与复用', link: '/02_PyTorch_Algorithms/24_Prefix_Cache_Matching_and_Reuse' },
@@ -461,6 +486,7 @@ export default defineConfig({
             text: '2.8 量化与低比特适配',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-2-8' },
               { text: '组内导读', link: '/02_PyTorch_Algorithms/2_8' },
               { text: '25. W8A16 量化', link: '/02_PyTorch_Algorithms/25_Quantization_W8A16' },
               { text: '26. QLoRA 与 4-bit 量化', link: '/02_PyTorch_Algorithms/26_QLoRA_and_4bit_Quantization' },
@@ -475,6 +501,7 @@ export default defineConfig({
             text: '2.9 通信与并行',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-2-9' },
               { text: '组内导读', link: '/02_PyTorch_Algorithms/2_9' },
               { text: '27. ZeRO 优化器模拟', link: '/02_PyTorch_Algorithms/27_ZeRO_Optimizer_Sim' },
               { text: '28. Pipeline 并行微批次', link: '/02_PyTorch_Algorithms/28_Pipeline_Parallelism_MicroBatch' },
@@ -489,6 +516,7 @@ export default defineConfig({
             text: '2.10 项目验证与工程收口',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-2-10' },
               { text: '组内导读', link: '/02_PyTorch_Algorithms/2_10' },
               { text: '60. Decoder Block 稳定性基准', link: '/02_PyTorch_Algorithms/60_Decoder_Block_Stability_Benchmark' },
               { text: '61. 架构验证项目', link: '/02_PyTorch_Algorithms/61_Model_Architecture_Exploration' },
@@ -524,11 +552,13 @@ export default defineConfig({
       {
         text: '第三部分：Triton 算子开发',
         items: [
+          { text: '学习首页', link: '/learn/part-03' },
           { text: '部分导读', link: '/03_Triton_Kernels/intro' },
           {
             text: '3.1 编程模型与数据布局',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-3-1' },
               { text: '组内导读', link: '/03_Triton_Kernels/3_1' },
               { text: '01. Triton Vector Addition', link: '/03_Triton_Kernels/01_Triton_Vector_Addition' },
               { text: '02. Triton Layouts and Memory Access', link: '/03_Triton_Kernels/02_Triton_Layouts_and_Memory_Access' }
@@ -538,6 +568,7 @@ export default defineConfig({
             text: '3.2 常用算子与调优',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-3-2' },
               { text: '组内导读', link: '/03_Triton_Kernels/3_2' },
               { text: '03. Triton Fused SwiGLU', link: '/03_Triton_Kernels/03_Triton_Fused_SwiGLU' },
               { text: '04. Triton Fused RMSNorm', link: '/03_Triton_Kernels/04_Triton_Fused_RMSNorm' },
@@ -553,6 +584,7 @@ export default defineConfig({
             text: '3.3 Attention 与序列计算',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-3-3' },
               { text: '组内导读', link: '/03_Triton_Kernels/3_3' },
               { text: '10. Triton Fused RoPE', link: '/03_Triton_Kernels/10_Triton_Fused_RoPE' },
               { text: '11. Triton Flash Attention', link: '/03_Triton_Kernels/11_Triton_Flash_Attention' },
@@ -564,6 +596,7 @@ export default defineConfig({
             text: '3.4 量化与适配器内核',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-3-4' },
               { text: '组内导读', link: '/03_Triton_Kernels/3_4' },
               { text: '14. Triton Quantization', link: '/03_Triton_Kernels/14_Triton_Quantization' },
               { text: '15. Triton Multi-LoRA', link: '/03_Triton_Kernels/15_Triton_Multi_LoRA' },
@@ -574,6 +607,7 @@ export default defineConfig({
             text: '3.5 调试、编译与集成',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-3-5' },
               { text: '组内导读', link: '/03_Triton_Kernels/3_5' },
               { text: '21. Torch Compile Graph Capture and Reuse', link: '/03_Triton_Kernels/21_Torch_Compile_Graph_Reuse' },
               { text: '17. Triton Memory Model and Debug', link: '/03_Triton_Kernels/17_Triton_Memory_Model_and_Debug' },
@@ -587,11 +621,13 @@ export default defineConfig({
       {
         text: '第四部分：CUDA C++ 与系统优化',
         items: [
+          { text: '学习首页', link: '/learn/part-04' },
           { text: '部分导读', link: '/04_CUDA_and_System_Optimization/intro' },
           {
             text: '4.1 CUDA 执行、访存与资源',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-4-1' },
               { text: '组内导读', link: '/04_CUDA_and_System_Optimization/4_1' },
               { text: '01. CUDA Custom Kernel Intro', link: '/04_CUDA_and_System_Optimization/01_CUDA_Custom_Kernel_Intro' },
               { text: '02. CUDA Global Memory Coalescing', link: '/04_CUDA_and_System_Optimization/02_CUDA_Global_Memory_Coalescing' },
@@ -604,6 +640,7 @@ export default defineConfig({
             text: '4.2 分块计算与数据复用',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-4-2' },
               { text: '组内导读', link: '/04_CUDA_and_System_Optimization/4_2' },
               { text: '06. CUDA Shared Memory Optimization', link: '/04_CUDA_and_System_Optimization/06_CUDA_Shared_Memory_Optimization' },
               { text: '07. Tensor Core MMA Programming', link: '/04_CUDA_and_System_Optimization/07_Tensor_Core_MMA_Programming' },
@@ -615,6 +652,7 @@ export default defineConfig({
             text: '4.3 CUDA Runtime 与显存管理',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-4-3' },
               { text: '组内导读', link: '/04_CUDA_and_System_Optimization/4_3' },
               { text: '10. CUDA Streams and Transfer', link: '/04_CUDA_and_System_Optimization/10_PyTorch_CUDA_Streams_and_Transfer' },
               { text: '11. CUDA Graph and JIT', link: '/04_CUDA_and_System_Optimization/11_CUDA_Graph_and_JIT_Compile' },
@@ -625,6 +663,7 @@ export default defineConfig({
             text: '4.4 分布式训练系统',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-4-4' },
               { text: '组内导读', link: '/04_CUDA_and_System_Optimization/4_4' },
               { text: '13. Distributed Communication Primitives', link: '/04_CUDA_and_System_Optimization/13_Distributed_Communication_Primitives' },
               { text: '14. Ring-AllReduce Deep Dive', link: '/04_CUDA_and_System_Optimization/14_Ring_AllReduce_Deep_Dive' },
@@ -637,6 +676,7 @@ export default defineConfig({
             text: '4.5 实现方式与硬件选型',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/group-4-5' },
               { text: '组内导读', link: '/04_CUDA_and_System_Optimization/4_5' },
               { text: '18. CUDA vs Triton vs PyTorch', link: '/04_CUDA_and_System_Optimization/18_CUDA_vs_Triton_vs_PyTorch' },
               { text: '19. TCO and Hardware Selection', link: '/04_CUDA_and_System_Optimization/19_TCO_and_Hardware_Selection' }
