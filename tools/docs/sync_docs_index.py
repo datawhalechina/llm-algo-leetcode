@@ -7,6 +7,7 @@ it into docs/index.md with only link-path adjustments for the docs site.
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 
@@ -18,6 +19,7 @@ DOCS_INDEX = ROOT / "docs/index.md"
 def sync_docs_index() -> None:
     text = README.read_text(encoding="utf-8")
     text = text.replace("](./docs/", "](./")
+    text = re.sub(r"""(<a\s+href=["']\./[^"'#?]+)\.md(?=[#?"'])""", r"\1.html", text)
     text = text.replace(
         "](./project_test_scripts.md)",
         "](./maintenance.md#%E6%B5%8B%E8%AF%95%E8%84%9A%E6%9C%AC%E7%B4%A2%E5%BC%95)",

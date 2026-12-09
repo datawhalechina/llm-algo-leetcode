@@ -25,7 +25,7 @@ const renderMermaidSvg = (content: string) => {
 }
 
 const isEdgeOne = process.env.EDGEONE === '1'
-const baseConfig = isEdgeOne ? '/' : '/llm-algo-leetcode/'
+const baseConfig = isEdgeOne ? '/' : '/hugging-infra/'
 
 export default defineConfig({
   lang: 'zh-CN',

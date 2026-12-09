@@ -149,11 +149,21 @@ class DocsMigrationTests(unittest.TestCase):
             readme = root / "README.md"
             output = root / "docs/index.md"
             output.parent.mkdir()
-            readme.write_text("# Example\n\n[guide](./docs/guide.md)\n")
+            readme.write_text(
+                "# Example\n\n[guide](./docs/guide.md)\n"
+                '<a href="./topic/intro.md#overview">Overview</a>\n'
+                '<a href="https://example.com/intro.md">External</a>\n',
+                encoding="utf-8",
+            )
             with patch.object(new, "ROOT", root), patch.object(new, "README", readme), \
                     patch.object(new, "DOCS_INDEX", output), redirect_stdout(io.StringIO()):
                 self.assertEqual(old.main(), 0)
-            self.assertEqual(output.read_text(), "# Example\n\n[guide](./guide.md)\n")
+            self.assertEqual(
+                output.read_text(encoding="utf-8"),
+                "# Example\n\n[guide](./guide.md)\n"
+                '<a href="./topic/intro.html#overview">Overview</a>\n'
+                '<a href="https://example.com/intro.md">External</a>\n',
+            )
 
     def test_legacy_entrypoints_propagate_main_exit_codes(self):
         probe = (
