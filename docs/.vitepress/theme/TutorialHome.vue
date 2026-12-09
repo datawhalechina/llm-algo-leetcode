@@ -3,7 +3,7 @@ import { withBase } from 'vitepress'
 
 const starts = [
   { title: '刚开始用 Python 或 PyTorch', label: '从 Part 00 开始', href: '/00_Prerequisites/intro.html' },
-  { title: '会 PyTorch，想跑模型和训练代码', label: '从 Part 02 开始', href: '/02_PyTorch_Algorithms/intro.html' },
+  { title: '会 PyTorch，想跑模型和训练代码', label: '从 Part 02 开始', href: '/learn/part-02.html' },
   { title: '想理解 GPU、显存或多卡通信', label: '从 Part 01 开始', href: '/01_Hardware_Math_and_Systems/intro.html' },
   { title: '有具体问题，想做完整实验', label: '从 Part 05 选项目', href: '/05_Integrated_Projects_and_Decisions/intro.html' },
 ]
@@ -11,7 +11,7 @@ const starts = [
 const parts = [
   { number: '00', title: 'Python、PyTorch 与实验基础', description: '张量、自动求导、训练循环和调试。', href: '/00_Prerequisites/intro.html' },
   { number: '01', title: '硬件、数学与系统', description: '数值精度、GPU、访存、通信和并行。', href: '/01_Hardware_Math_and_Systems/intro.html' },
-  { number: '02', title: 'PyTorch 算法实战', description: '用 Notebook 验证模型、训练、推理和量化机制。', href: '/02_PyTorch_Algorithms/intro.html' },
+  { number: '02', title: 'PyTorch 算法实战', description: '用 Notebook 验证模型、训练、推理和量化机制。', href: '/learn/part-02.html' },
   { number: '03', title: 'Triton 算子开发', description: '编写 GPU 算子，测量访存与计算效率。', href: '/03_Triton_Kernels/intro.html' },
   { number: '04', title: 'CUDA C++ 与系统优化', description: 'CUDA 编程、性能分析和分布式系统优化。', href: '/04_CUDA_and_System_Optimization/intro.html' },
   { number: '05', title: '综合项目与决策', description: '在明确约束下做端到端验证并比较方案。', href: '/05_Integrated_Projects_and_Decisions/intro.html' },

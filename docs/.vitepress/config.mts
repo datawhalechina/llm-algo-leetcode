@@ -53,7 +53,7 @@ export default defineConfig({
     nav: [
       { text: '第零部分\n前置知识与环境准备', link: '/00_Prerequisites/intro' },
       { text: '第一部分\n硬件与系统基础', link: '/01_Hardware_Math_and_Systems/intro' },
-      { text: '第二部分\nPyTorch 核心算法', link: '/02_PyTorch_Algorithms/intro' },
+      { text: '第二部分\nPyTorch 核心算法', link: '/learn/part-02' },
       { text: '第三部分\nTriton 算子开发', link: '/03_Triton_Kernels/intro' },
       { text: '第四部分\nCUDA C++ 与系统优化', link: '/04_CUDA_and_System_Optimization/intro' },
       { text: '专题讨论', link: '/topic_discussion/intro' },
@@ -348,6 +348,7 @@ export default defineConfig({
       {
         text: '第二部分：PyTorch 核心算法',
         items: [
+          { text: '学习首页', link: '/learn/part-02' },
           { text: '部分导读', link: '/02_PyTorch_Algorithms/intro' },
           {
             text: '2.1 Decoder 组件与注意力',
