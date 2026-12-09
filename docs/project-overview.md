@@ -33,23 +33,21 @@
 
 ### 按方向学习
 
-每条路线的导读会把 Part 00–05 中相关的小节、Notebook 和项目串起来。从导读推荐的小节开始，遇到知识缺口再回到对应的 Part。
+按你想解决的问题选一条路线。每条导读会串起相关的 Part 小节、Notebook 和项目，并给出推荐起点。量化、并行、数据工程和部署等方向见[完整专题总览](./topic_discussion/intro.md)。
 
-| 方向 | 学什么 |
-|:---|:---|
-| [模型架构与训练](./topic_discussion/model_architecture_and_training/intro.md) | 理解 Transformer 的前向计算、反向传播和参数更新 |
-| [后训练优化](./topic_discussion/post_training_optimization/intro.md) | 学习 SFT、LoRA、偏好对齐与评测 |
-| [推理优化](./topic_discussion/inference_optimization/intro.md) | 理解解码、KV Cache、批处理和服务调度 |
-| [性能优化](./topic_discussion/performance_optimization/intro.md) | 建立测量基线，定位延迟、吞吐和显存瓶颈 |
-| [算子优化](./topic_discussion/operator_optimization/intro.md) | 从算子和访存分析走到 Triton、CUDA 与端到端验证 |
-
-量化、并行、数据工程、部署等方向见[完整专题总览](./topic_discussion/intro.md)。运行 Notebook 前可先看[使用指南](./guide.md)。
+| 方向 | 什么时候进入 | 学什么 |
+|:---|:---|:---|
+| [模型架构与训练](./topic_discussion/model_architecture_and_training/intro.md) | 想弄清模型如何产生预测、损失如何变成梯度 | 跟踪解码器的前向计算，核对梯度、参数更新和训练状态 |
+| [后训练优化](./topic_discussion/post_training_optimization/intro.md) | 想改善已有模型在目标任务上的表现 | 选择监督、偏好或奖励信号，按需用 LoRA 控制参数更新范围，再做独立评测 |
+| [推理优化](./topic_discussion/inference_optimization/intro.md) | 想弄清生成为什么慢、缓存为什么增长或请求为什么排队 | 追踪预填充和逐词元解码，理解 KV Cache 的分配与复用、连续批处理与请求调度 |
+| [性能优化](./topic_discussion/performance_optimization/intro.md) | 已观察到延迟、吞吐或显存问题，想确认瓶颈 | 在固定负载下建立基线，从执行轨迹和显存记录定位瓶颈，对改动前后做配对复测 |
+| [算子优化](./topic_discussion/operator_optimization/intro.md) | 已定位到某个算子或一段计算，想验证改写收益 | 从布局与访存分析入手，比较图融合和 Triton／CUDA 实现，核对数值正确性和完整调用收益 |
 
 ![模型之下学习路线图：Part 00–05、五条跨 Part 路线与三条工程生命线](./public/decorative/tutorial_roadmap_readme.svg)
 
 ## 🚀 快速开始
 
-本地运行 CPU 练习：
+运行 Notebook 前可先看[使用指南](./guide.md)。在本地启动 CPU 练习：
 
 ```bash
 git clone https://github.com/datawhalechina/hugging-infra.git
@@ -127,21 +125,19 @@ hugging-infra explains how large language models train and serve requests, and h
 
 ### Learn by topic
 
-Each topic introduction connects relevant lessons, notebooks, and projects across Parts 00–05. Start with the recommended lesson and revisit the relevant Part when you need more background.
+Choose a topic based on the problem you want to solve. Each guide links relevant lessons, notebooks, and projects across Parts 00–05 and recommends a starting point. See the [full topic overview](./topic_discussion/intro.md) for quantization, parallelism, data engineering, deployment, and other topics.
 
-| Topic | What to learn |
-|:---|:---|
-| [Model architecture and training](./topic_discussion/model_architecture_and_training/intro.md) | Trace forward computation, backpropagation, and parameter updates in Transformers |
-| [Post-training optimization](./topic_discussion/post_training_optimization/intro.md) | Explore SFT, LoRA, preference alignment, and evaluation |
-| [Inference optimization](./topic_discussion/inference_optimization/intro.md) | Understand decoding, KV cache, batching, and serving schedules |
-| [Performance optimization](./topic_discussion/performance_optimization/intro.md) | Establish a measurement baseline and diagnose latency, throughput, and memory bottlenecks |
-| [Operator optimization](./topic_discussion/operator_optimization/intro.md) | Analyze operators and memory access, then validate Triton and CUDA implementations end to end |
-
-See the [full topic overview](./topic_discussion/intro.md) for quantization, parallelism, data engineering, deployment, and other topics. Use the [guide](./guide.md) before running notebooks.
+| Topic | When to start here | What to learn |
+|:---|:---|:---|
+| [Model architecture and training](./topic_discussion/model_architecture_and_training/intro.md) | You want to understand how a model makes predictions and how its loss produces gradients | Trace the decoder's forward pass and check gradients, parameter updates, and training state |
+| [Post-training optimization](./topic_discussion/post_training_optimization/intro.md) | You want an existing model to perform better on a target task | Choose supervision, preferences, or rewards as training signals, use LoRA where appropriate to limit parameter updates, and evaluate results independently |
+| [Inference optimization](./topic_discussion/inference_optimization/intro.md) | You want to understand slow generation, growing caches, or request queues | Trace prefill and token-by-token decoding, then study KV cache allocation and reuse, continuous batching, and request scheduling |
+| [Performance optimization](./topic_discussion/performance_optimization/intro.md) | You have noticed a latency, throughput, or memory problem and want to confirm the bottleneck | Establish a baseline with a fixed workload, diagnose bottlenecks from traces and memory records, and run paired before-and-after benchmarks |
+| [Operator optimization](./topic_discussion/operator_optimization/intro.md) | You have identified an operator or computation to optimize and want to measure the benefit | Analyze layout and memory access, compare graph fusion and Triton or CUDA implementations, and verify numerical correctness and gains for the full call |
 
 ## 🚀 Quick Start
 
-To run CPU exercises locally:
+See the [usage guide](./guide.md) before running notebooks. To start the CPU exercises locally:
 
 ```bash
 git clone https://github.com/datawhalechina/hugging-infra.git
