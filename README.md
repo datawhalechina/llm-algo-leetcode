@@ -4,7 +4,7 @@
 <p align="center">曾用名：大模型算法实战教程</p>
 
 <p align="center">
-  <a href="https://datawhalechina.github.io/hugging-infra/">在线阅读 / Read Online</a> ·
+  <!-- readme-only --> <a href="https://hugging-infra.datawhale.cc/">在线阅读 / Read Online</a> ·
   <a href="#从哪开始">从哪开始</a> ·
   <a href="./topic_discussion/intro.md">专题总览 / Topics</a>
 </p>
