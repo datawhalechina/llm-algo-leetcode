@@ -29,8 +29,8 @@ const baseConfig = isEdgeOne ? '/' : '/hugging-infra/'
 
 export default defineConfig({
   lang: 'zh-CN',
-  title: "大模型算法与系统教程",
-  description: "面向大模型算法与系统的可运行 Notebook 教程",
+  title: "模型之下",
+  description: "大模型训练、推理与优化原理",
   base: baseConfig,
   ignoreDeadLinks: true,
   markdown: {
@@ -63,7 +63,7 @@ export default defineConfig({
       {
         text: '介绍',
         items: [
-          { text: '项目概览', link: '/' },
+          { text: '项目概览', link: '/project-overview' },
           { text: '使用指南', link: '/guide' },
           { text: '贡献指南', link: '/contributing' },
           { text: '维护与发布手册', link: '/maintenance' }
@@ -644,10 +644,10 @@ export default defineConfig({
       }
     ],
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/datawhalechina/llm-algo-leetcode' }
+      { icon: 'github', link: 'https://github.com/datawhalechina/hugging-infra' }
     ],
     editLink: {
-      pattern: 'https://github.com/datawhalechina/llm-algo-leetcode/blob/main/docs/:path'
+      pattern: 'https://github.com/datawhalechina/hugging-infra/blob/main/docs/:path'
     },
     footer: {
       message: 'Released under the MIT License.',

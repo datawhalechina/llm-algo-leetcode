@@ -30,7 +30,7 @@ def iter_markdown_files(scope: str) -> Iterable[Path]:
             DOC_ROOT / "00_Prerequisites",
             DOC_ROOT / "01_Hardware_Math_and_Systems",
         ]
-        extras = [DOC_ROOT / "index.md", DOC_ROOT / "guide.md"]
+        extras = [DOC_ROOT / "index.md", DOC_ROOT / "project-overview.md", DOC_ROOT / "guide.md"]
     elif scope == "source":
         roots = [
             ROOT / "00_Prerequisites",
