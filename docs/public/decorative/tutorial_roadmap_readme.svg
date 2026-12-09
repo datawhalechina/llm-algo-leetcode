@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" role="img" aria-labelledby="title desc">
+  <title id="title">模型之下学习路线图</title>
+  <desc id="desc">按 Part 从编程基础学到综合项目，也可以按五个方向跨 Part 学习。以 KV Cache 显存增长为例，从 Part 01 第 11 节的容量估算进入 Part 02 第 37 节的缓存块分配与回收。工程实践贯穿能力、服务和效率三个方面。</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#071426"/>
+      <stop offset="1" stop-color="#102847"/>
+    </linearGradient>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #f8fafc; }
+      .title { font-size: 48px; font-weight: 750; }
+      .subtitle { font-size: 32px; fill: #bae6fd; }
+      .section { font-size: 34px; font-weight: 700; fill: #7dd3fc; }
+      .label { font-size: 38px; font-weight: 700; }
+      .number { font-size: 28px; font-weight: 700; fill: #b9d8ff; }
+      .part { fill: #132b49; stroke: #416586; stroke-width: 2; }
+      .topic { fill: #152f4e; stroke: #48729a; stroke-width: 2; }
+      .selected { fill: #193c60; stroke: #7dd3fc; stroke-width: 3; }
+      .example { fill: #102940; stroke: #365d7e; stroke-width: 2; }
+      .step { font-size: 34px; font-weight: 700; }
+      .life { font-size: 32px; font-weight: 650; fill: #e0efff; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="960" rx="24" fill="url(#background)"/>
+  <text x="50" y="75" class="title">模型之下 | hugging-infra</text>
+  <text x="635" y="75" class="subtitle">大模型训练、推理与优化原理</text>
+
+  <g aria-label="按 Part 学习">
+    <text x="50" y="137" class="section">按 Part 学习</text>
+    <g transform="translate(50 161)">
+      <rect width="476" height="78" rx="14" class="part"/>
+      <text x="24" y="51" class="number">00</text>
+      <text x="89" y="52" class="label">编程与实验基础</text>
+    </g>
+    <g transform="translate(562 161)">
+      <rect width="476" height="78" rx="14" class="part"/>
+      <text x="24" y="51" class="number">01</text>
+      <text x="89" y="52" class="label">硬件与系统基础</text>
+    </g>
+    <g transform="translate(1074 161)">
+      <rect width="476" height="78" rx="14" class="part"/>
+      <text x="24" y="51" class="number">02</text>
+      <text x="89" y="52" class="label">PyTorch 算法实战</text>
+    </g>
+    <g transform="translate(50 255)">
+      <rect width="476" height="78" rx="14" class="part"/>
+      <text x="24" y="51" class="number">03</text>
+      <text x="89" y="52" class="label">Triton 算子开发</text>
+    </g>
+    <g transform="translate(562 255)">
+      <rect width="476" height="78" rx="14" class="part"/>
+      <text x="24" y="51" class="number">04</text>
+      <text x="89" y="52" class="label">CUDA 与系统优化</text>
+    </g>
+    <g transform="translate(1074 255)">
+      <rect width="476" height="78" rx="14" class="part"/>
+      <text x="24" y="51" class="number">05</text>
+      <text x="89" y="52" class="label">综合项目与决策</text>
+    </g>
+  </g>
+
+  <g aria-label="按方向学习">
+    <text x="50" y="397" class="section">按方向学习</text>
+    <g text-anchor="middle">
+      <rect x="50" y="421" width="476" height="64" rx="14" class="topic"/>
+      <text x="288" y="467" class="label">模型架构与训练</text>
+      <rect x="562" y="421" width="476" height="64" rx="14" class="topic"/>
+      <text x="800" y="467" class="label">后训练优化</text>
+      <rect x="1074" y="421" width="476" height="64" rx="14" class="topic"/>
+      <text x="1312" y="467" class="label">算子优化</text>
+      <rect x="50" y="500" width="476" height="64" rx="14" class="topic"/>
+      <text x="288" y="546" class="label">性能优化</text>
+      <rect x="562" y="500" width="988" height="64" rx="14" class="selected"/>
+      <text x="1056" y="546" class="label">推理优化</text>
+    </g>
+  </g>
+
+  <g aria-label="推理优化示例">
+    <path d="M1056 565 V590" fill="none" stroke="#7dd3fc" stroke-width="3"/>
+    <rect x="50" y="590" width="1500" height="173" rx="18" class="example"/>
+    <text x="80" y="640" class="section">KV Cache 为什么越生成越占显存？</text>
+
+    <rect x="80" y="666" width="652" height="70" rx="14" class="part"/>
+    <text x="103" y="712" class="number">Part 01 · 11</text>
+    <text x="290" y="713" class="step">估算缓存增长</text>
+    <path d="M756 701 H842 M830 689 L842 701 L830 713" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="868" y="666" width="652" height="70" rx="14" class="part"/>
+    <text x="891" y="712" class="number">Part 02 · 37</text>
+    <text x="1078" y="713" class="step">观察缓存块的分配与回收</text>
+  </g>
+
+  <g aria-label="三条工程生命线">
+    <text x="50" y="829" class="section">三条工程生命线</text>
+    <g class="life" text-anchor="middle">
+      <rect x="50" y="853" width="476" height="65" rx="14" class="part"/>
+      <text x="288" y="897">能力 · 从数据到训练</text>
+      <rect x="562" y="853" width="476" height="65" rx="14" class="part"/>
+      <text x="800" y="897">服务 · 从推理到部署</text>
+      <rect x="1074" y="853" width="476" height="65" rx="14" class="part"/>
+      <text x="1312" y="897">效率 · 从测量到优化</text>
+    </g>
+  </g>
+</svg>
