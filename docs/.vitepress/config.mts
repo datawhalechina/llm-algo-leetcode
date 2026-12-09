@@ -108,6 +108,7 @@ export default defineConfig({
             text: '主学习路线：推理优化',
             collapsed: true,
             items: [
+              { text: '学习首页', link: '/learn/inference-optimization' },
               { text: '专题导读与 Task0–6', link: '/topic_discussion/inference_optimization/intro' },
               { text: '01. 请求链路与指标', link: '/topic_discussion/inference_optimization/01_request_path_and_metrics' },
               { text: '02. 模型前向与计算执行', link: '/topic_discussion/inference_optimization/02_prefill_and_attention_kernel' },
