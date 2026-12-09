@@ -438,14 +438,32 @@ export default defineConfig({
             items: [
               { text: '学习首页', link: '/learn/group-2-2' },
               { text: '组内导读', link: '/02_PyTorch_Algorithms/2_2' },
-              { text: '05. LLaMA3 Block 教程', link: '/02_PyTorch_Algorithms/05_LLaMA3_Block_Tutorial' },
-              { text: '06. MoE 路由器', link: '/02_PyTorch_Algorithms/06_MoE_Router' },
-              { text: '07. MoE 负载均衡损失', link: '/02_PyTorch_Algorithms/07_MoE_Load_Balancing_Loss' },
-              { text: '08. 架构技巧', link: '/02_PyTorch_Algorithms/08_Architecture_Tricks' },
-              { text: '44. 局部、滑动窗口与稀疏注意力', link: '/02_PyTorch_Algorithms/44_Local_Sliding_and_Sparse_Attention' },
-              { text: '45. 线性注意力与递推状态', link: '/02_PyTorch_Algorithms/45_Linear_Attention_and_Recurrent_State' },
-              { text: 'ARCH-MLA. MLA 与紧凑 KV 表示', link: '/02_PyTorch_Algorithms/ARCH-MLA_Multihead_Latent_Attention' },
-              { text: 'ARCH-HYBRID. Attention、SSM 与混合记忆', link: '/02_PyTorch_Algorithms/ARCH-HYBRID-MEMORY_Attention_SSM_Hybrid' }
+              {
+                text: '模型块与配置',
+                collapsed: true,
+                items: [
+                  { text: '05. LLaMA3 Block 教程', link: '/02_PyTorch_Algorithms/05_LLaMA3_Block_Tutorial' },
+                  { text: '08. 架构技巧', link: '/02_PyTorch_Algorithms/08_Architecture_Tricks' }
+                ]
+              },
+              {
+                text: 'MoE 路由与容量',
+                collapsed: true,
+                items: [
+                  { text: '06. MoE 路由器', link: '/02_PyTorch_Algorithms/06_MoE_Router' },
+                  { text: '07. MoE 负载均衡损失', link: '/02_PyTorch_Algorithms/07_MoE_Load_Balancing_Loss' }
+                ]
+              },
+              {
+                text: '注意力访问与长序列记忆',
+                collapsed: true,
+                items: [
+                  { text: '44. 局部、滑动窗口与稀疏注意力', link: '/02_PyTorch_Algorithms/44_Local_Sliding_and_Sparse_Attention' },
+                  { text: 'ARCH-MLA. MLA 与紧凑 KV 表示', link: '/02_PyTorch_Algorithms/ARCH-MLA_Multihead_Latent_Attention' },
+                  { text: '45. 线性注意力与递推状态', link: '/02_PyTorch_Algorithms/45_Linear_Attention_and_Recurrent_State' },
+                  { text: 'ARCH-HYBRID. Attention、SSM 与混合记忆', link: '/02_PyTorch_Algorithms/ARCH-HYBRID-MEMORY_Attention_SSM_Hybrid' }
+                ]
+              }
             ]
           },
           {
@@ -454,16 +472,34 @@ export default defineConfig({
             items: [
               { text: '学习首页', link: '/learn/group-2-3' },
               { text: '组内导读', link: '/02_PyTorch_Algorithms/2_3' },
-              { text: '09. 激活与损失反向传播', link: '/02_PyTorch_Algorithms/09_Activation_and_Loss_Backward' },
-              { text: '10. Attention 反向传播与自定义 Autograd', link: '/02_PyTorch_Algorithms/10_Attention_Backward_and_Custom_Autograd' },
-              { text: '11. 梯度累积', link: '/02_PyTorch_Algorithms/11_Gradient_Accumulation' },
-              { text: '混合精度反向传播与梯度安全', link: '/02_PyTorch_Algorithms/TRAIN-MIXED-PRECISION-BACKWARD_Mixed_Precision_Backward' },
-              { text: '12. 优化器更新与学习率调度', link: '/02_PyTorch_Algorithms/12_Optimizer_Updates_and_Learning_Rate_Scheduling' },
-              { text: '55. 训练更新动力学', link: '/02_PyTorch_Algorithms/55_Training_Update_Dynamics' },
-              { text: '19. 激活检查点', link: '/02_PyTorch_Algorithms/19_Activation_Checkpointing' },
-              { text: '42. 激活卸载', link: '/02_PyTorch_Algorithms/42_Activation_Offload' },
-              { text: '43. 统一训练内存账本', link: '/02_PyTorch_Algorithms/43_Unified_Training_Memory_Ledger' },
-              { text: '56. 持续预训练与能力保留', link: '/02_PyTorch_Algorithms/56_Continual_Pretraining_and_Retention' }
+              {
+                text: '局部反向与梯度',
+                collapsed: true,
+                items: [
+                  { text: '09. 激活与损失反向传播', link: '/02_PyTorch_Algorithms/09_Activation_and_Loss_Backward' },
+                  { text: '10. Attention 反向传播与自定义 Autograd', link: '/02_PyTorch_Algorithms/10_Attention_Backward_and_Custom_Autograd' }
+                ]
+              },
+              {
+                text: '有效更新与训练控制',
+                collapsed: true,
+                items: [
+                  { text: '11. 梯度累积', link: '/02_PyTorch_Algorithms/11_Gradient_Accumulation' },
+                  { text: '混合精度反向传播与梯度安全', link: '/02_PyTorch_Algorithms/TRAIN-MIXED-PRECISION-BACKWARD_Mixed_Precision_Backward' },
+                  { text: '12. 优化器更新与学习率调度', link: '/02_PyTorch_Algorithms/12_Optimizer_Updates_and_Learning_Rate_Scheduling' },
+                  { text: '55. 训练更新动力学', link: '/02_PyTorch_Algorithms/55_Training_Update_Dynamics' },
+                  { text: '56. 持续预训练与能力保留', link: '/02_PyTorch_Algorithms/56_Continual_Pretraining_and_Retention' }
+                ]
+              },
+              {
+                text: '训练显存与状态',
+                collapsed: true,
+                items: [
+                  { text: '19. 激活检查点', link: '/02_PyTorch_Algorithms/19_Activation_Checkpointing' },
+                  { text: '42. 激活卸载', link: '/02_PyTorch_Algorithms/42_Activation_Offload' },
+                  { text: '43. 统一训练内存账本', link: '/02_PyTorch_Algorithms/43_Unified_Training_Memory_Ledger' }
+                ]
+              }
             ]
           },
           {
@@ -472,14 +508,26 @@ export default defineConfig({
             items: [
               { text: '学习首页', link: '/learn/group-2-4' },
               { text: '组内导读', link: '/02_PyTorch_Algorithms/2_4' },
-              { text: '33. 后训练准入与阶段选择', link: '/02_PyTorch_Algorithms/33_Fine_Tuning_Readiness' },
-              { text: '32. SFT 数据契约与泄漏审计', link: '/02_PyTorch_Algorithms/32_Data_Engineering_for_SFT' },
-              { text: '合成指令生成与验证准入', link: '/02_PyTorch_Algorithms/PT-SYNTHETIC-DATA_Instruction_Generation_and_Verifier_Admission' },
-              { text: '13. SFT 监督边界与损失', link: '/02_PyTorch_Algorithms/13_SFT_Training_Loop' },
-              { text: '15. SFT 有效更新与训练闭环', link: '/02_PyTorch_Algorithms/15_End_to_End_Fine_Tuning_Experiment' },
-              { text: '14. 低秩适配教程', link: '/02_PyTorch_Algorithms/14_LoRA_Tutorial' },
-              { text: '30. 长上下文微调机制', link: '/02_PyTorch_Algorithms/30_Long_Context_Fine_Tuning' },
-              { text: '31. LoRA 变体缩放与预算', link: '/02_PyTorch_Algorithms/31_LoRA_Variants_Theory' }
+              {
+                text: '准入、数据与监督微调',
+                collapsed: true,
+                items: [
+                  { text: '33. 后训练准入与阶段选择', link: '/02_PyTorch_Algorithms/33_Fine_Tuning_Readiness' },
+                  { text: '32. SFT 数据契约与泄漏审计', link: '/02_PyTorch_Algorithms/32_Data_Engineering_for_SFT' },
+                  { text: '合成指令生成与验证准入', link: '/02_PyTorch_Algorithms/PT-SYNTHETIC-DATA_Instruction_Generation_and_Verifier_Admission' },
+                  { text: '13. SFT 监督边界与损失', link: '/02_PyTorch_Algorithms/13_SFT_Training_Loop' },
+                  { text: '15. SFT 有效更新与训练闭环', link: '/02_PyTorch_Algorithms/15_End_to_End_Fine_Tuning_Experiment' }
+                ]
+              },
+              {
+                text: '参数适配与训练预算',
+                collapsed: true,
+                items: [
+                  { text: '14. 低秩适配教程', link: '/02_PyTorch_Algorithms/14_LoRA_Tutorial' },
+                  { text: '30. 长上下文微调机制', link: '/02_PyTorch_Algorithms/30_Long_Context_Fine_Tuning' },
+                  { text: '31. LoRA 变体缩放与预算', link: '/02_PyTorch_Algorithms/31_LoRA_Variants_Theory' }
+                ]
+              }
             ]
           },
           {
@@ -488,18 +536,42 @@ export default defineConfig({
             items: [
               { text: '学习首页', link: '/learn/group-2-5' },
               { text: '组内导读', link: '/02_PyTorch_Algorithms/2_5' },
-              { text: '50. 偏好数据与对齐评测', link: '/02_PyTorch_Algorithms/50_Preference_Data_and_Evaluation' },
-              { text: '奖励、价值与优势信号', link: '/02_PyTorch_Algorithms/PT-REWARD-SIGNAL_Reward_Model_Value_and_Advantage' },
-              { text: '17. 直接偏好优化损失', link: '/02_PyTorch_Algorithms/17_DPO_Loss_Tutorial' },
-              { text: '二元反馈对齐', link: '/02_PyTorch_Algorithms/PT-KTO_Binary_Feedback_Alignment' },
-              { text: '奖励模型训练、校准与过度优化', link: '/02_PyTorch_Algorithms/PT-REWARD-MODEL_Reward_Model_Training_and_Calibration' },
-              { text: '16. RLHF / PPO 资源与状态', link: '/02_PyTorch_Algorithms/16_RLHF_PPO_Memory' },
-              { text: '18. 组相对策略优化与可验证奖励', link: '/02_PyTorch_Algorithms/18_GRPO_Loss_Tutorial' },
-              { text: '留一基线策略优化', link: '/02_PyTorch_Algorithms/PT-RLOO_Leave_One_Out_Policy_Optimization' },
-              { text: '轨迹与策略新鲜度', link: '/02_PyTorch_Algorithms/PT-ROLLOUT-LIFECYCLE_Rollout_and_Policy_Freshness' },
-              { text: '环境轨迹与奖励归因', link: '/02_PyTorch_Algorithms/PT-AGENTIC-RL_Environment_Trajectory_and_Credit_Assignment' },
-              { text: '采样、训练与奖励系统', link: '/02_PyTorch_Algorithms/PT-RL-SYSTEM_Rollout_Training_and_Reward_System' },
-              { text: '51. 在线 DPO', link: '/02_PyTorch_Algorithms/51_Online_DPO' }
+              {
+                text: '数据与奖励信号',
+                collapsed: true,
+                items: [
+                  { text: '50. 偏好数据与对齐评测', link: '/02_PyTorch_Algorithms/50_Preference_Data_and_Evaluation' },
+                  { text: '奖励、价值与优势信号', link: '/02_PyTorch_Algorithms/PT-REWARD-SIGNAL_Reward_Model_Value_and_Advantage' }
+                ]
+              },
+              {
+                text: '离线偏好优化',
+                collapsed: true,
+                items: [
+                  { text: '17. 直接偏好优化损失', link: '/02_PyTorch_Algorithms/17_DPO_Loss_Tutorial' },
+                  { text: '二元反馈对齐', link: '/02_PyTorch_Algorithms/PT-KTO_Binary_Feedback_Alignment' }
+                ]
+              },
+              {
+                text: '奖励模型与在线算法',
+                collapsed: true,
+                items: [
+                  { text: '奖励模型训练、校准与过度优化', link: '/02_PyTorch_Algorithms/PT-REWARD-MODEL_Reward_Model_Training_and_Calibration' },
+                  { text: '16. RLHF / PPO 资源与状态', link: '/02_PyTorch_Algorithms/16_RLHF_PPO_Memory' },
+                  { text: '18. 组相对策略优化与可验证奖励', link: '/02_PyTorch_Algorithms/18_GRPO_Loss_Tutorial' },
+                  { text: '留一基线策略优化', link: '/02_PyTorch_Algorithms/PT-RLOO_Leave_One_Out_Policy_Optimization' }
+                ]
+              },
+              {
+                text: '在线反馈、轨迹与执行',
+                collapsed: true,
+                items: [
+                  { text: '51. 在线 DPO', link: '/02_PyTorch_Algorithms/51_Online_DPO' },
+                  { text: '轨迹与策略新鲜度', link: '/02_PyTorch_Algorithms/PT-ROLLOUT-LIFECYCLE_Rollout_and_Policy_Freshness' },
+                  { text: '环境轨迹与奖励归因', link: '/02_PyTorch_Algorithms/PT-AGENTIC-RL_Environment_Trajectory_and_Credit_Assignment' },
+                  { text: '采样、训练与奖励系统', link: '/02_PyTorch_Algorithms/PT-RL-SYSTEM_Rollout_Training_and_Reward_System' }
+                ]
+              }
             ]
           },
           {
@@ -520,16 +592,34 @@ export default defineConfig({
             items: [
               { text: '学习首页', link: '/learn/group-2-7' },
               { text: '组内导读', link: '/02_PyTorch_Algorithms/2_7' },
-              { text: '23. 投机解码', link: '/02_PyTorch_Algorithms/23_Speculative_Decoding' },
-              { text: '24. Prefix Cache 匹配与复用', link: '/02_PyTorch_Algorithms/24_Prefix_Cache_Matching_and_Reuse' },
-              { text: '34. SGLang 基数注意力', link: '/02_PyTorch_Algorithms/34_SGLang_RadixAttention' },
-              { text: '35. Multi-Token Decoding', link: '/02_PyTorch_Algorithms/35_Multi_Token_Decoding' },
-              { text: '36. Decode Scheduling', link: '/02_PyTorch_Algorithms/36_Decode_Scheduling' },
-              { text: '37. KV Cache Lifecycle and Capacity Control', link: '/02_PyTorch_Algorithms/37_KV_Cache_Lifecycle_and_Capacity_Control' },
-              { text: 'Continuous Batching', link: '/02_PyTorch_Algorithms/INF-CONTINUOUS-BATCHING_Continuous_Batching' },
-              { text: 'Serving Overlap and State Handoff', link: '/02_PyTorch_Algorithms/INF-SERVING-OVERLAP_Serving_Overlap_and_State_Handoff' },
-              { text: '38. Prefill/Decode 调度', link: '/02_PyTorch_Algorithms/38_Prefill_Decode_Scheduling' },
-              { text: '39. 异构 PD 与服务分层', link: '/02_PyTorch_Algorithms/39_Hetero_PD_and_Serving_Tiers' }
+              {
+                text: '解码加速',
+                collapsed: true,
+                items: [
+                  { text: '23. 投机解码', link: '/02_PyTorch_Algorithms/23_Speculative_Decoding' },
+                  { text: '35. Multi-Token Decoding', link: '/02_PyTorch_Algorithms/35_Multi_Token_Decoding' }
+                ]
+              },
+              {
+                text: 'KV Cache 与前缀复用',
+                collapsed: true,
+                items: [
+                  { text: '37. KV Cache Lifecycle and Capacity Control', link: '/02_PyTorch_Algorithms/37_KV_Cache_Lifecycle_and_Capacity_Control' },
+                  { text: '24. Prefix Cache 匹配与复用', link: '/02_PyTorch_Algorithms/24_Prefix_Cache_Matching_and_Reuse' },
+                  { text: '34. SGLang 基数注意力', link: '/02_PyTorch_Algorithms/34_SGLang_RadixAttention' }
+                ]
+              },
+              {
+                text: '批处理与服务调度',
+                collapsed: true,
+                items: [
+                  { text: '36. Decode Scheduling', link: '/02_PyTorch_Algorithms/36_Decode_Scheduling' },
+                  { text: 'Continuous Batching', link: '/02_PyTorch_Algorithms/INF-CONTINUOUS-BATCHING_Continuous_Batching' },
+                  { text: '38. Prefill/Decode 调度', link: '/02_PyTorch_Algorithms/38_Prefill_Decode_Scheduling' },
+                  { text: 'Serving Overlap and State Handoff', link: '/02_PyTorch_Algorithms/INF-SERVING-OVERLAP_Serving_Overlap_and_State_Handoff' },
+                  { text: '39. 异构 PD 与服务分层', link: '/02_PyTorch_Algorithms/39_Hetero_PD_and_Serving_Tiers' }
+                ]
+              }
             ]
           },
           {
@@ -568,33 +658,71 @@ export default defineConfig({
             items: [
               { text: '学习首页', link: '/learn/group-2-10' },
               { text: '组内导读', link: '/02_PyTorch_Algorithms/2_10' },
-              { text: '60. Decoder Block 稳定性基准', link: '/02_PyTorch_Algorithms/60_Decoder_Block_Stability_Benchmark' },
-              { text: '61. 架构验证项目', link: '/02_PyTorch_Algorithms/61_Model_Architecture_Exploration' },
-              { text: '62. 指令微调项目', link: '/02_PyTorch_Algorithms/62_Instruction_Fine_Tuning_Project' },
-              { text: '63. LoRA 变体对比', link: '/02_PyTorch_Algorithms/63_LoRA_Variants_Benchmark' },
-              { text: '64. SFT 数据质量项目', link: '/02_PyTorch_Algorithms/64_SFT_Data_Quality_Project' },
-              { text: '65. QLoRA 选型项目', link: '/02_PyTorch_Algorithms/65_QLoRA_Selection_Project' },
-              { text: '66. 单卡推理测量基线', link: '/02_PyTorch_Algorithms/66_Inference_Performance_Comparison' },
-              { text: '67. 量化推理与部署项目', link: '/02_PyTorch_Algorithms/67_Quantized_Inference_and_Deployment' },
-              { text: '68. 推测解码基准', link: '/02_PyTorch_Algorithms/68_Speculative_Decoding_Benchmark' },
-              { text: '69. 前缀缓存基准', link: '/02_PyTorch_Algorithms/69_Prefix_Caching_Benchmark' },
-              { text: '70. 推理服务调度基准', link: '/02_PyTorch_Algorithms/70_Serving_Scheduler_Benchmark' },
-              { text: '71. MLA 与 KV Cache 结构基准', link: '/02_PyTorch_Algorithms/71_MLA_KV_Cache_Architecture_Benchmark' },
-              { text: '72. 单卡推理部署与 Backend 对比', link: '/02_PyTorch_Algorithms/72_Multi_Model_Deployment_Comparison' },
-              { text: '73. 训练性能分析', link: '/02_PyTorch_Algorithms/73_Training_Performance_Analysis' },
-              { text: '74. Profiling 驱动端到端优化', link: '/02_PyTorch_Algorithms/74_Profiling_Driven_End_to_End_Optimization' },
-              { text: '75. 优化器实现路径基准', link: '/02_PyTorch_Algorithms/75_Optimizer_Execution_Path_Benchmark' },
-              { text: '76. Activation / Checkpoint / Offload 对比项目', link: '/02_PyTorch_Algorithms/76_Activation_Checkpoint_Offload_Benchmark' },
-              { text: '77. 长序列记忆架构基准', link: '/02_PyTorch_Algorithms/77_Long_Sequence_Memory_Architecture_Benchmark' },
-              { text: '78. Attention 访问模式基准', link: '/02_PyTorch_Algorithms/78_Attention_Access_Pattern_Benchmark' },
-              { text: '79. 分布式并行基准', link: '/02_PyTorch_Algorithms/79_Distributed_Parallel_Benchmark' },
-              { text: '80. MoE 专家并行 benchmark', link: '/02_PyTorch_Algorithms/80_MoE_Expert_Parallel_Benchmark' },
-              { text: '81. 分布式推理逻辑验证', link: '/02_PyTorch_Algorithms/81_Distributed_Inference_Project' },
-              { text: '82. 量化产物评估项目', link: '/02_PyTorch_Algorithms/82_Quantization_Artifact_Evaluation_Project' },
-              { text: '83. 量化 Serving Profile 基准', link: '/02_PyTorch_Algorithms/83_Quantized_Serving_Profile_Benchmark' },
-              { text: '84. DPO 偏好优化项目', link: '/02_PyTorch_Algorithms/84_DPO_Preference_Project' },
-              { text: '85. GRPO 组内对齐项目', link: '/02_PyTorch_Algorithms/85_GRPO_Groupwise_Alignment_Project' },
-              { text: '86. 在线后训练生命周期与恢复', link: '/02_PyTorch_Algorithms/86_DPO_Online_Benchmark' }
+              {
+                text: '模型架构',
+                collapsed: true,
+                items: [
+                  { text: '60. Decoder Block 稳定性基准', link: '/02_PyTorch_Algorithms/60_Decoder_Block_Stability_Benchmark' },
+                  { text: '78. Attention 访问模式基准', link: '/02_PyTorch_Algorithms/78_Attention_Access_Pattern_Benchmark' },
+                  { text: '71. MLA 与 KV Cache 结构基准', link: '/02_PyTorch_Algorithms/71_MLA_KV_Cache_Architecture_Benchmark' },
+                  { text: '77. 长序列记忆架构基准', link: '/02_PyTorch_Algorithms/77_Long_Sequence_Memory_Architecture_Benchmark' },
+                  { text: '61. 架构验证项目', link: '/02_PyTorch_Algorithms/61_Model_Architecture_Exploration' }
+                ]
+              },
+              {
+                text: '后训练',
+                collapsed: true,
+                items: [
+                  { text: '64. SFT 数据质量项目', link: '/02_PyTorch_Algorithms/64_SFT_Data_Quality_Project' },
+                  { text: '63. LoRA 变体对比', link: '/02_PyTorch_Algorithms/63_LoRA_Variants_Benchmark' },
+                  { text: '65. QLoRA 选型项目', link: '/02_PyTorch_Algorithms/65_QLoRA_Selection_Project' },
+                  { text: '62. 指令微调项目', link: '/02_PyTorch_Algorithms/62_Instruction_Fine_Tuning_Project' },
+                  { text: '84. DPO 偏好优化项目', link: '/02_PyTorch_Algorithms/84_DPO_Preference_Project' },
+                  { text: '85. GRPO 组内对齐项目', link: '/02_PyTorch_Algorithms/85_GRPO_Groupwise_Alignment_Project' },
+                  { text: '86. 在线后训练生命周期与恢复', link: '/02_PyTorch_Algorithms/86_DPO_Online_Benchmark' }
+                ]
+              },
+              {
+                text: '推理',
+                collapsed: true,
+                items: [
+                  { text: '66. 单卡推理测量基线', link: '/02_PyTorch_Algorithms/66_Inference_Performance_Comparison' },
+                  { text: '68. 推测解码基准', link: '/02_PyTorch_Algorithms/68_Speculative_Decoding_Benchmark' },
+                  { text: '69. 前缀缓存基准', link: '/02_PyTorch_Algorithms/69_Prefix_Caching_Benchmark' },
+                  { text: '70. 推理服务调度基准', link: '/02_PyTorch_Algorithms/70_Serving_Scheduler_Benchmark' },
+                  { text: '72. 单卡推理部署与 Backend 对比', link: '/02_PyTorch_Algorithms/72_Multi_Model_Deployment_Comparison' }
+                ]
+              },
+              {
+                text: '性能',
+                collapsed: true,
+                items: [
+                  { text: '73. 训练性能分析', link: '/02_PyTorch_Algorithms/73_Training_Performance_Analysis' },
+                  { text: '75. 优化器实现路径基准', link: '/02_PyTorch_Algorithms/75_Optimizer_Execution_Path_Benchmark' },
+                  { text: '76. Activation / Checkpoint / Offload 对比项目', link: '/02_PyTorch_Algorithms/76_Activation_Checkpoint_Offload_Benchmark' },
+                  { text: '74. Profiling 驱动端到端优化', link: '/02_PyTorch_Algorithms/74_Profiling_Driven_End_to_End_Optimization' }
+                ]
+              },
+              {
+                text: '通信与并行',
+                collapsed: true,
+                items: [
+                  { text: '79. 分布式并行基准', link: '/02_PyTorch_Algorithms/79_Distributed_Parallel_Benchmark' },
+                  { text: '87. 模型内部并行基准', link: '/02_PyTorch_Algorithms/87_Model_Internal_Parallel_Benchmark' },
+                  { text: '80. MoE 专家并行 benchmark', link: '/02_PyTorch_Algorithms/80_MoE_Expert_Parallel_Benchmark' },
+                  { text: '81. 分布式推理逻辑验证', link: '/02_PyTorch_Algorithms/81_Distributed_Inference_Project' }
+                ]
+              },
+              {
+                text: '量化与压缩',
+                collapsed: true,
+                items: [
+                  { text: '82. 量化产物评估项目', link: '/02_PyTorch_Algorithms/82_Quantization_Artifact_Evaluation_Project' },
+                  { text: '67. 量化推理与部署项目', link: '/02_PyTorch_Algorithms/67_Quantized_Inference_and_Deployment' },
+                  { text: '83. 量化 Serving Profile 基准', link: '/02_PyTorch_Algorithms/83_Quantized_Serving_Profile_Benchmark' },
+                  { text: '88. 蒸馏学生交付项目', link: '/02_PyTorch_Algorithms/88_Distilled_Student_Delivery_Project' }
+                ]
+              }
             ]
           }
         ]
