@@ -1,13 +1,6 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
 
-const starts = [
-  { title: '刚开始用 Python 或 PyTorch', label: '从 Part 00 开始', href: '/learn/part-00.html' },
-  { title: '会 PyTorch，想跑模型和训练代码', label: '从 Part 02 开始', href: '/learn/part-02.html' },
-  { title: '想理解 GPU、显存或多卡通信', label: '从 Part 01 开始', href: '/learn/part-01.html' },
-  { title: '有具体问题，想做完整实验', label: '从 Part 05 选项目', href: '/05_Integrated_Projects_and_Decisions/intro.html' },
-]
-
 const parts = [
   { number: '00', title: 'Python、PyTorch 与实验基础', description: '张量、自动求导、训练循环和调试。', href: '/learn/part-00.html' },
   { number: '01', title: '硬件、数学与系统', description: '数值精度、GPU、访存、通信和并行。', href: '/learn/part-01.html' },
@@ -25,14 +18,14 @@ const topics = [
   { title: '算子优化', description: '从算子和访存分析走到 Triton、CUDA 与端到端验证。', href: '/learn/operator-optimization.html' },
 ]
 
-const roadmap = withBase('/decorative/tutorial_roadmap_hero_v6.svg')
+const roadmap = withBase('/decorative/tutorial_roadmap_hero_v7.svg')
 </script>
 
 <template>
   <main class="tutorial-home">
     <div class="home-shell">
       <section id="从哪开始" class="hero" aria-labelledby="home-title">
-        <div class="hero-copy">
+        <div>
           <p class="wordmark" lang="en">hugging-infra</p>
           <h1 id="home-title">模型之下</h1>
           <p class="hero-subtitle">大模型训练、推理与优化原理</p>
@@ -47,18 +40,6 @@ const roadmap = withBase('/decorative/tutorial_roadmap_hero_v6.svg')
               <small lang="en">Learn by Topic</small>
             </a>
           </nav>
-        </div>
-
-        <div class="start-panel">
-          <h2>从哪开始</h2>
-          <ul>
-            <li v-for="entry in starts" :key="entry.href">
-              <a :href="withBase(entry.href)">
-                <span class="start-question">{{ entry.title }}</span>
-                <span class="start-answer">{{ entry.label }} <span aria-hidden="true">→</span></span>
-              </a>
-            </li>
-          </ul>
         </div>
       </section>
 
@@ -104,7 +85,7 @@ const roadmap = withBase('/decorative/tutorial_roadmap_hero_v6.svg')
           <a class="text-link" :href="roadmap">查看大图 <span aria-hidden="true">↗</span></a>
         </div>
         <a class="map-image" :href="roadmap" aria-label="查看课程路线图原图">
-          <img :src="roadmap" alt="Part 00–05、五条跨 Part 路线和三条工程生命线" width="1600" height="880" loading="lazy" decoding="async">
+          <img :src="roadmap" alt="Part 00–05、五条跨 Part 路线和三条工程生命线" width="1600" height="770" loading="lazy" decoding="async">
         </a>
       </section>
 
@@ -141,18 +122,13 @@ const roadmap = withBase('/decorative/tutorial_roadmap_hero_v6.svg')
 }
 .home-shell { max-width: 1196px; margin: 0 auto; padding: clamp(22px, 4vw, 52px) clamp(16px, 4vw, 42px) 24px; }
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-  gap: clamp(20px, 4vw, 54px);
-  align-items: center;
-  padding: clamp(22px, 5vw, 60px);
+  padding: clamp(22px, 4.5vw, 52px);
   color: #f4f9ee;
   background: radial-gradient(ellipse at 92% 4%, #215348, transparent 64%), #102824;
   border: 1px solid #2c4c43;
   border-radius: 26px;
   scroll-margin-top: calc(var(--vp-nav-height) + 20px);
 }
-.hero-copy { min-width: 0; }
 .wordmark {
   margin: 0 0 15px;
   font: 600 14px/1.3 "IBM Plex Mono", "DejaVu Sans Mono", monospace;
@@ -165,7 +141,7 @@ const roadmap = withBase('/decorative/tutorial_roadmap_hero_v6.svg')
   letter-spacing: -.06em;
 }
 .hero-subtitle { margin: 16px 0 0; font-size: clamp(18px, 2.35vw, 28px); line-height: 1.4; font-weight: 700; }
-.hero-description { max-width: 29em; margin: 12px 0 0; color: #c2d8ce; font-size: 15px; line-height: 1.85; }
+.hero-description { max-width: 42em; margin: 12px 0 0; color: #c2d8ce; font-size: 15px; line-height: 1.85; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .hero-action {
   display: flex; flex-direction: column; gap: 1px; flex: 0 1 auto;
@@ -177,14 +153,7 @@ const roadmap = withBase('/decorative/tutorial_roadmap_hero_v6.svg')
 .hero-action-primary { color: #17352b; background: #b8e6cb; border-color: #b8e6cb; }
 .hero-action:hover { background: #294d44; }
 .hero-action-primary:hover { background: #d2f1dc; }
-.start-panel { padding: 17px 19px 7px; border: 1px solid #547166; border-radius: 15px; background: #173a32; }
-.start-panel h2 { margin: 0 0 6px; color: #ecf6ee; font-size: 19px; line-height: 1.35; font-weight: 750; }
-.start-panel ul, .part-grid, .topic-list { padding: 0; margin: 0; list-style: none; }
-.start-panel li + li { border-top: 1px solid #456458; }
-.start-panel a { display: flex; justify-content: space-between; align-items: center; gap: 9px; min-height: 43px; padding: 8px 0; font-size: 13px; line-height: 1.45; }
-.start-question { color: #e1eee5; }
-.start-answer { flex: none; color: #b8e6cb; font-weight: 650; }
-.start-panel a:hover .start-answer { text-decoration: underline; text-underline-offset: 4px; }
+.part-grid, .topic-list { padding: 0; margin: 0; list-style: none; }
 .home-section { margin-top: clamp(34px, 6vw, 76px); scroll-margin-top: calc(var(--vp-nav-height) + 20px); }
 .section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 16px; }
 .section-heading h2 { margin: 0; font: 750 clamp(23px, 3.2vw, 36px)/1.24 "Noto Serif CJK SC", "Songti SC", serif; }
@@ -216,10 +185,6 @@ const roadmap = withBase('/decorative/tutorial_roadmap_hero_v6.svg')
 .tutorial-home a:focus-visible { outline: 2px solid var(--home-accent); outline-offset: 3px; }
 .hero a:focus-visible { outline-color: #b8e6cb; }
 
-@media (max-width: 820px) {
-  .hero { grid-template-columns: 1fr; align-items: start; }
-  .start-panel { padding: 14px 15px 5px; }
-}
 @media (max-width: 600px) {
   .hero { border-radius: 18px; }
   .hero-description { font-size: 14px; }
@@ -230,8 +195,5 @@ const roadmap = withBase('/decorative/tutorial_roadmap_hero_v6.svg')
   .topic-link { grid-template-columns: 1fr auto; gap: 2px 10px; }
   .topic-link .entry-description { grid-row: 2; }
   .topic-link .entry-arrow { grid-area: 1 / 2 / span 2 / 3; }
-}
-@media (max-width: 370px) {
-  .start-panel a { align-items: flex-start; flex-direction: column; gap: 3px; }
 }
 </style>

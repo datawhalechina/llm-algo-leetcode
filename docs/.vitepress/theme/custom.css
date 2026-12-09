@@ -40,18 +40,39 @@
     order: -1;
     margin-left: 16px;
     margin-right: auto;
+    gap: 8px;
   }
 
-  .VPNavBarMenuLink:is(:hover, .active) {
+  .VPNavBarMenu .VPNavBarMenuLink {
+    min-height: 38px;
+    padding: 0 13px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
     color: var(--tutorial-nav-accent);
-    text-decoration: underline;
-    text-underline-offset: 5px;
+    background: var(--tutorial-sidebar-active);
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+
+  .VPNavBarMenu .VPNavBarMenuLink:is(:hover, .active) {
+    border-color: var(--tutorial-nav-accent);
   }
 
   .VPNavBarMenuLink:focus-visible {
     outline: 2px solid var(--tutorial-nav-accent);
     outline-offset: -5px;
     border-radius: 6px;
+  }
+}
+
+@media (max-width: 767px) {
+  .VPNavBar .VPNavBarHamburger {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    background: var(--tutorial-sidebar-active);
   }
 }
 
