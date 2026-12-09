@@ -92,6 +92,41 @@
   white-space: normal !important;
 }
 
+.VPSidebar .topic-sidebar-title {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--vp-c-text-1);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.VPSidebar .topic-task-label {
+  color: var(--vp-c-text-1);
+  font-weight: 650;
+}
+
+.VPSidebar .topic-task-number {
+  color: var(--vp-c-text-2);
+  font-weight: 450;
+  white-space: nowrap;
+}
+
+.VPSidebar .VPSidebarItem .text:has(.topic-task-label) {
+  white-space: normal !important;
+}
+
+.VPSidebarItem.is-active > .item .topic-task-label {
+  color: var(--tutorial-nav-accent);
+}
+
+.VPSidebarItem.level-1:not(:has(> .item .topic-task-label))
+  + .VPSidebarItem.level-1:has(> .item .topic-task-label),
+.VPSidebarItem.level-1:has(> .item .topic-task-label)
+  + .VPSidebarItem.level-1:not(:has(> .item .topic-task-label)) {
+  margin-top: 9px;
+}
+
 /* 正文排版自适应：不同屏幕下保持相对稳定的阅读尺度 */
 :root {
   --llm-doc-font-body: clamp(11.5px, 0.08vw + 10px, 13px);

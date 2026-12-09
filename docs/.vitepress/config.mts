@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { groupRoute, partRoute, parts } from './course-landing-data'
+import { scopedTopicSidebars } from './topic-sidebars'
 
 const mermaidCachePath = new URL('./cache/mermaid-cache.json', import.meta.url)
 const mermaidCache = existsSync(mermaidCachePath)
@@ -47,6 +48,7 @@ function withScopedSidebars(sitewide: DefaultTheme.SidebarItem[]): DefaultTheme.
     '/00_Prerequisites/': [{ text: 'Part 00 · Python、PyTorch 与实验基础', items: partItems('00') }],
     '/02_PyTorch_Algorithms/': [{ text: 'Part 02 · PyTorch 算法实战', items: partItems('02') }],
     '/topic_discussion/inference_optimization/': [{ text: '推理优化', items: inference.items }],
+    ...scopedTopicSidebars,
     '/': sitewide,
   }
 }
