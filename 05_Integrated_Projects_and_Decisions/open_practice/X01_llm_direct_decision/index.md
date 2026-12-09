@@ -162,6 +162,8 @@ HF_ENDPOINT=https://hf-mirror.com huggingface-cli download \
 | Run All 跑完但 `replays/` 里没有任何 mp4 | fresh 环境未装 pygame/imageio，相关章节被自动跳过；`pip install pygame imageio imageio-ffmpeg` 后重跑 |
 | 装完依赖后 `torch.cuda.is_available()` 变 False / 报 `torchvision requires torch==X` | 镜像自带 torch 被连带升级，CUDA 版本超过驱动版本（实测元凶：accelerate 1.16 要求新 torch）。修复：重置系统（最快），或 `pip install torch==<镜像原版本> torchvision==<对应版本>` + `pip install "transformers==4.56.*"`。**预防：安装命令尾部加 `"torch==<镜像自带版本>"` 钉死**（pip 会回溯"已满足"的旧 torch，仅去掉 torch 字样挡不住） |
 | `modelscope: command not found` | 没装 modelscope CLI：`pip install modelscope`（新版安装命令已包含） |
+| import torch 报 `undefined symbol: ncclCommWindowRegister`（终端正常、仅 notebook kernel 里报） | 系统目录存在旧版 NCCL，被 llama_cpp 抢先加载后 torch 被迫复用。修复三步：① `mv /usr/lib/x86_64-linux-gnu/libnccl.so.2.25.1{,.bak}`（真身挪走）；② `ln -sf <site-packages>/nvidia/nccl/lib/libnccl.so.2 /usr/lib/x86_64-linux-gnu/libnccl.so.2 && ldconfig`；③ **notebook 里 torch 必须先于 llama_cpp import**（本项目自检已按此排序） |
+| import llama_cpp 报 `GLIBCXX_3.4.30 not found` | conda 自带 libstdc++ 过旧，CUDA 版 libggml 需要 GCC12 符号。修复：`ln -sf /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /root/miniconda3/lib/libstdc++.so.6` 后重启 kernel（**勿用 `conda install libstdcxx-ng`**，会连带搞乱 NCCL 加载优先级） |
 | 想跑第 9 节 E3（vllm）又怕搞坏环境 | 硬性约束：vllm 0.31（唯一支持 Qwen3.5 架构的版本）→ 强制 torch 2.13（cu13）→ 驱动需 ≥CUDA 13。**驱动 12.x 的旧镜像上装必坏**，让它 `[skip]` 即可；要跑就开 CUDA 12.8/13 新镜像的实例，`pip install vllm` 后验证 `torch.cuda.is_available()` 为 True |
 
 ---
