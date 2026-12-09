@@ -20,24 +20,30 @@ const page = {
     "description": "先用同输入的参考实现核对输出，再看时间花在哪里。"
   },
   "intro": "/topic_discussion/operator_optimization/intro.html",
+  "nextTitle": "按瓶颈选择入口",
   "next": [
     {
-      "title": "看图编译与融合",
+      "title": "中间读写或启动次数多",
       "href": "/topic_discussion/operator_optimization/02_graph_compilation_and_fusion.html",
-      "description": "判断哪些中间结果或任务提交可以省掉。"
+      "description": "看图编译与融合怎样减少中间结果的读写和内核启动。"
     },
     {
-      "title": "分析内核与访存",
+      "title": "单个内核计算或访存受限",
       "href": "/topic_discussion/operator_optimization/03_kernel_semantics_and_memory.html",
-      "description": "从形状、访存和工作集定位计算内核的限制。"
+      "description": "从数据布局、访存和工作集入手，判断该改分块、归约还是访问方式。"
     },
     {
-      "title": "测量和调优",
+      "title": "不知道哪个配置更合适",
       "href": "/topic_discussion/operator_optimization/05_measurement_profiling_and_autotuning.html",
-      "description": "用可比输入和稳定计时筛选候选配置。"
+      "description": "用相同输入和稳定计时比较候选配置。"
     },
     {
-      "title": "复测完整调用",
+      "title": "传输、提交或显存管理有开销",
+      "href": "/topic_discussion/operator_optimization/06_cuda_execution_and_runtime_constraints.html",
+      "description": "沿主机到设备的调用路径核对等待和缓冲区何时可用。"
+    },
+    {
+      "title": "局部变快，完整调用收益不明",
       "href": "/topic_discussion/operator_optimization/07_integration_benchmarking_and_adoption.html",
       "description": "检验局部提速能否传递到目标负载。"
     }
@@ -50,13 +56,12 @@ const page = {
     {
       "title": "实验资产表",
       "href": "/topic_discussion/operator_optimization/experiment_assets.html"
+    },
+    {
+      "title": "完整 Task 0–6 路线图",
+      "href": "/topic_discussion/operator_optimization/operator_optimization_task_route.svg"
     }
-  ],
-  "map": {
-    "src": "/topic_discussion/operator_optimization/operator_optimization_overview.svg",
-    "alt": "算子优化学习地图",
-    "caption": "在共同基线下选择干预层，再用完整调用验证。"
-  }
+  ]
 }
 </script>
 
