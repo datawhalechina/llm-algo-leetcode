@@ -1,6 +1,9 @@
 import { defineConfig } from 'vitepress'
+import type { DefaultTheme } from 'vitepress/theme'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { groupRoute, partRoute, parts } from './course-landing-data'
 
 const mermaidCachePath = new URL('./cache/mermaid-cache.json', import.meta.url)
 const mermaidCache = existsSync(mermaidCachePath)
@@ -27,12 +30,42 @@ const renderMermaidSvg = (content: string) => {
 const isEdgeOne = process.env.EDGEONE === '1'
 const baseConfig = isEdgeOne ? '/' : '/hugging-infra/'
 
+function withPilotSidebars(sitewide: DefaultTheme.SidebarItem[]): DefaultTheme.SidebarMulti {
+  const pytorch = sitewide.find(item =>
+    item.items?.some(child => child.link === '/learn/part-02'),
+  )
+  const inference = sitewide.flatMap(item => item.items ?? []).find(item =>
+    item.items?.some(child => child.link === '/learn/inference-optimization'),
+  )
+  if (!pytorch?.items || !inference?.items) {
+    throw new Error('Part 02 or inference navigation is missing')
+  }
+
+  return {
+    '/02_PyTorch_Algorithms/': [{ text: 'Part 02 · PyTorch 算法实战', items: pytorch.items }],
+    '/topic_discussion/inference_optimization/': [{ text: '推理优化', items: inference.items }],
+    '/': sitewide,
+  }
+}
+
 export default defineConfig({
   lang: 'zh-CN',
   title: "模型之下",
   description: "大模型训练、推理与优化原理",
   base: baseConfig,
   ignoreDeadLinks: true,
+  buildEnd({ outDir }) {
+    const coursePages = parts.flatMap(part => [
+      partRoute(part.number),
+      ...part.groups.map(group => groupRoute(group.id)),
+    ])
+    const missing = coursePages
+      .map(slug => `learn/${slug}.html`)
+      .filter(page => !existsSync(join(outDir, page)))
+    if (missing.length) {
+      throw new Error(`Missing generated course pages: ${missing.join(', ')}`)
+    }
+  },
   markdown: {
     math: true,
     config(md) {
@@ -50,16 +83,12 @@ export default defineConfig({
   },
   themeConfig: {
     logo: '/datawhale-logo.png',
+    sidebarMenuLabel: '章节目录',
     nav: [
-      { text: '第零部分\n前置知识与环境准备', link: '/learn/part-00' },
-      { text: '第一部分\n硬件与系统基础', link: '/learn/part-01' },
-      { text: '第二部分\nPyTorch 核心算法', link: '/learn/part-02' },
-      { text: '第三部分\nTriton 算子开发', link: '/learn/part-03' },
-      { text: '第四部分\nCUDA C++ 与系统优化', link: '/learn/part-04' },
-      { text: '专题讨论', link: '/learn/topics' },
-      { text: '组队学习', link: '/team_study/intro' },
+      { text: '按 Part 学习', link: '/#按-part-学习', activeMatch: '^/(?:0[0-5]_|learn/(?:part-|group-))' },
+      { text: '按方向学习', link: '/learn/topics', activeMatch: '^/(?:topic_discussion/|learn/(?!part-|group-))' },
     ],
-    sidebar: [
+    sidebar: withPilotSidebars([
       {
         text: '介绍',
         items: [
@@ -112,7 +141,7 @@ export default defineConfig({
             collapsed: true,
             items: [
               { text: '学习首页', link: '/learn/inference-optimization' },
-              { text: '专题导读与 Task0–6', link: '/topic_discussion/inference_optimization/intro' },
+              { text: '完整专题导读', link: '/topic_discussion/inference_optimization/intro' },
               { text: '01. 请求链路与指标', link: '/topic_discussion/inference_optimization/01_request_path_and_metrics' },
               { text: '02. 模型前向与计算执行', link: '/topic_discussion/inference_optimization/02_prefill_and_attention_kernel' },
               { text: '03. 解码策略', link: '/topic_discussion/inference_optimization/03_decoding_strategies' },
@@ -129,11 +158,17 @@ export default defineConfig({
                   { text: 'Mini-SGLang 缓存与执行', link: '/topic_discussion/inference_optimization/mini_sglang_cache_scheduling' }
                 ]
               },
-              { text: '问题链与图册', link: '/topic_discussion/inference_optimization/walkthrough' },
-              { text: '判断手册', link: '/topic_discussion/inference_optimization/casebook' },
-              { text: '术语表', link: '/topic_discussion/inference_optimization/glossary' },
-              { text: '环境 Quickstart', link: '/topic_discussion/inference_optimization/quickstart' },
-              { text: '实验资产', link: '/topic_discussion/inference_optimization/experiment_assets' }
+              {
+                text: '参考资料',
+                collapsed: true,
+                items: [
+                  { text: '问题链与图册', link: '/topic_discussion/inference_optimization/walkthrough' },
+                  { text: '判断手册', link: '/topic_discussion/inference_optimization/casebook' },
+                  { text: '术语表', link: '/topic_discussion/inference_optimization/glossary' },
+                  { text: '实验环境与预检', link: '/topic_discussion/inference_optimization/quickstart' },
+                  { text: '实验资产', link: '/topic_discussion/inference_optimization/experiment_assets' }
+                ]
+              }
             ]
           },
           {
@@ -368,7 +403,7 @@ export default defineConfig({
         text: '第二部分：PyTorch 核心算法',
         items: [
           { text: '学习首页', link: '/learn/part-02' },
-          { text: '部分导读', link: '/02_PyTorch_Algorithms/intro' },
+          { text: '完整 Part 导读', link: '/02_PyTorch_Algorithms/intro' },
           {
             text: '2.1 Decoder 组件与注意力',
             collapsed: true,
@@ -684,7 +719,7 @@ export default defineConfig({
           }
         ]
       }
-    ],
+    ]),
     socialLinks: [
       { icon: 'github', link: 'https://github.com/datawhalechina/hugging-infra' }
     ],

@@ -1,5 +1,5 @@
 import { defineRoutes } from 'vitepress'
-import { parts } from '../.vitepress/course-landing-data'
+import { groupRoute, partRoute, parts } from '../.vitepress/course-landing-data'
 
 interface Entry {
   title: string
@@ -26,7 +26,6 @@ const operatorEnvironment = {
   title: 'GPU 与算子实验环境',
   href: '/topic_discussion/operator_optimization/quickstart.html',
 }
-const groupRoute = (id: string) => 'group-' + id.toLowerCase().replace('_', '-')
 
 function learningMap(folder: string, file: string | undefined, title: string, caption: string) {
   return file ? { src: `/${folder}/${file}`, alt: `${title}学习地图`, caption } : undefined
@@ -41,8 +40,8 @@ export default defineRoutes({
   paths() {
     return parts.flatMap((part) => {
       const section = `Part ${part.number}`
-      const partRoute = `part-${part.number}`
-      const parent = { title: section, href: `/learn/${partRoute}.html` }
+      const courseRoute = partRoute(part.number)
+      const parent = { title: section, href: `/learn/${courseRoute}.html` }
       const recommendedGroup = part.groups.find(group => group.id === part.firstGroup)
       if (!recommendedGroup) throw new Error(`Missing starting group for ${section}`)
       const resources = [cpuGuide]
@@ -51,7 +50,7 @@ export default defineRoutes({
       }
       if (part.number === '03' || part.number === '04') resources.push(operatorEnvironment)
 
-      const partPage = route(partRoute, {
+      const partPage = route(courseRoute, {
         section,
         title: part.title,
         description: part.description,

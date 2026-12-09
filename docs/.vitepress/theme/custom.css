@@ -23,14 +23,52 @@
   padding-right: 16px;
 }
 
-/* 顶部导航两行标题样式 */
-.VPNavBarMenuLink {
-  text-align: center;
-  white-space: pre-line;
+/* 顶部保留两个学习入口，移动端沿用 VitePress 菜单。 */
+:root {
+  --vp-nav-height: 60px;
+  --tutorial-nav-accent: #0e675d;
+  --tutorial-sidebar-active: #e7f2ec;
 }
 
-.VPNavBarMenu {
-  align-items: center;
+.dark {
+  --tutorial-nav-accent: #8cddc7;
+  --tutorial-sidebar-active: #203d36;
+}
+
+@media (min-width: 768px) {
+  .VPNavBarMenu {
+    order: -1;
+    margin-left: 16px;
+    margin-right: auto;
+  }
+
+  .VPNavBarMenuLink:is(:hover, .active) {
+    color: var(--tutorial-nav-accent);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  .VPNavBarMenuLink:focus-visible {
+    outline: 2px solid var(--tutorial-nav-accent);
+    outline-offset: -5px;
+    border-radius: 6px;
+  }
+}
+
+.VPSidebarItem.is-active > .item > .link {
+  background: var(--tutorial-sidebar-active);
+  border-inline-start: 2px solid var(--tutorial-nav-accent);
+  border-radius: 4px;
+  padding-inline: 8px;
+}
+
+.VPSidebarItem.is-active > .item > .indicator {
+  display: none;
+}
+
+.VPSidebar .VPSidebarItem.is-active > .item > .link > .text {
+  color: var(--tutorial-nav-accent);
+  white-space: normal !important;
 }
 
 /* 正文排版自适应：不同屏幕下保持相对稳定的阅读尺度 */
@@ -167,132 +205,6 @@
   border: 1px dashed color-mix(in srgb, var(--vp-c-divider) 72%, transparent);
   border-radius: 12px;
   background: color-mix(in srgb, var(--vp-c-bg-soft) 72%, transparent);
-}
-
-/* 导航栏标题过长时省略，避免挤压搜索框 */
-@media (min-width: 960px) {
-  .VPNavBar.has-sidebar .content {
-    padding-left: 16px !important;
-    padding-right: 16px !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .VPNavBarMenu {
-    order: 1;
-    flex: 0 0 787px;
-    min-width: 0;
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 4px;
-    align-items: stretch;
-    width: 787px;
-    max-width: 787px;
-    margin: 0 auto;
-    position: static;
-    transform: none;
-  }
-
-  .VPNavBarSearch {
-    order: 2;
-    margin-left: auto;
-    flex-grow: 0 !important;
-    flex-shrink: 0 !important;
-    margin-right: 12px;
-  }
-
-  .VPNavBarAppearance {
-    order: 3;
-    flex-shrink: 0;
-  }
-
-  .VPNavBarSocialLinks {
-    order: 4;
-    flex-shrink: 0;
-  }
-
-  .VPNavBarExtra {
-    order: 5;
-  }
-
-  .VPNavBarMenuLink {
-    position: relative;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    align-items: center !important;
-    height: var(--vp-nav-height) !important;
-    line-height: 1.1 !important;
-    width: 100%;
-    min-width: 0;
-    padding: 0 7px !important;
-    font-size: 11px !important;
-    overflow: hidden !important;
-    border: 1px solid transparent;
-    border-radius: 14px;
-    background: color-mix(in srgb, var(--vp-c-bg-soft) 58%, var(--vp-c-brand-soft) 42%);
-    transition:
-      background-color 0.18s ease,
-      border-color 0.18s ease,
-      box-shadow 0.18s ease,
-      transform 0.18s ease;
-  }
-
-  .VPNavBarMenuLink + .VPNavBarMenuLink {
-    margin-left: 0;
-  }
-
-  .VPNavBarMenuLink:hover {
-    background: color-mix(in srgb, var(--vp-c-bg-soft) 38%, var(--vp-c-brand-soft) 62%);
-    border-color: color-mix(in srgb, var(--vp-c-brand-2) 36%, transparent);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    transform: translateY(-1px);
-  }
-
-  .dark .VPNavBarMenuLink {
-    background: color-mix(in srgb, var(--vp-c-bg-soft) 60%, var(--vp-c-brand-soft) 40%);
-  }
-
-  .dark .VPNavBarMenuLink:hover {
-    background: color-mix(in srgb, var(--vp-c-bg-soft) 42%, var(--vp-c-brand-soft) 58%);
-    border-color: color-mix(in srgb, var(--vp-c-brand-2) 42%, transparent);
-  }
-
-  .VPNavBarMenuLink > span {
-    display: block !important;
-    line-height: 1.05 !important;
-    white-space: pre-line !important;
-    text-align: center !important;
-    word-break: keep-all;
-  }
-
-  .VPNavBarTitle {
-    flex: 0 0 auto;
-    width: 240px;
-    min-width: 240px;
-    max-width: 240px;
-    margin-right: 8px;
-    overflow: hidden;
-  }
-
-  .VPNavBarTitle .title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-size: 12px;
-  }
-
-  .VPNavBarTitle .logo {
-    flex: 0 0 auto;
-  }
-
-  .DocSearch-Button-Keys {
-    display: none !important;
-  }
 }
 
 @media (min-width: 1280px) {
