@@ -89,6 +89,8 @@ python tools/environment_preflight.py --profile <PROFILE_ID>
 
 结果应记录运行时快照、配置、状态、失败原因和证据等级。CPU 账本、模拟结果和 smoke test 不能替代真实 GPU、后端或多卡证据；公共字段和证据等级见 [Part 02 结果资产与证据契约](./part02_result_assets.md)。推理项目的安装与预检见[推理实验 Quickstart](./topic_discussion/inference_optimization/quickstart.md)，已登记结果与待验证项见[推理实验资产表](./topic_discussion/inference_optimization/experiment_assets.md)；具体运行阶段和参数以项目 Notebook 为准。
 
+![实验验证范围：从基础练习到综合项目](./public/readme/experiment_evidence_pyramid.svg)
+
 ## 常见问题
 
 | 现象 | 先检查 |

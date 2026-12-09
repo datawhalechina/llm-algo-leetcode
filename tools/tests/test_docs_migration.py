@@ -151,6 +151,7 @@ class DocsMigrationTests(unittest.TestCase):
             output.parent.mkdir()
             readme.write_text(
                 "# Example\n\n[guide](./docs/guide.md)\n"
+                '  <!-- readme-only --> <a href="https://example.com/">Read Online</a> ·\n'
                 '<a href="./topic/intro.md#overview">Overview</a>\n'
                 '<a href="https://example.com/intro.md">External</a>\n',
                 encoding="utf-8",

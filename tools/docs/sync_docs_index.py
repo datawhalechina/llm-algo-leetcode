@@ -2,7 +2,7 @@
 """Sync docs/index.md from README.md.
 
 README.md is the source of truth for the project overview. This script mirrors
-it into docs/index.md with only link-path adjustments for the docs site.
+it into docs/index.md with site link adjustments and skips README-only lines.
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ DOCS_INDEX = ROOT / "docs/index.md"
 
 def sync_docs_index() -> None:
     text = README.read_text(encoding="utf-8")
+    text = re.sub(r"(?m)^[ \t]*<!-- readme-only -->[^\n]*\n", "", text)
     text = text.replace("](./docs/", "](./")
     text = re.sub(r"""(<a\s+href=["']\./[^"'#?]+)\.md(?=[#?"'])""", r"\1.html", text)
     text = text.replace(
