@@ -6,6 +6,7 @@ on:
       - "feat/**"
       - "docs/**"
       - "fix/**"
+      - "hotfix/**"
       - "chore/**"
   workflow_dispatch:
 
