@@ -27,10 +27,12 @@
 :root {
   --vp-nav-height: 60px;
   --tutorial-nav-accent: #0e675d;
+  --tutorial-sidebar-active: #e7f2ec;
 }
 
 .dark {
   --tutorial-nav-accent: #8cddc7;
+  --tutorial-sidebar-active: #203d36;
 }
 
 @media (min-width: 768px) {
@@ -51,6 +53,22 @@
     outline-offset: -5px;
     border-radius: 6px;
   }
+}
+
+.VPSidebarItem.is-active > .item > .link {
+  background: var(--tutorial-sidebar-active);
+  border-inline-start: 2px solid var(--tutorial-nav-accent);
+  border-radius: 4px;
+  padding-inline: 8px;
+}
+
+.VPSidebarItem.is-active > .item > .indicator {
+  display: none;
+}
+
+.VPSidebar .VPSidebarItem.is-active > .item > .link > .text {
+  color: var(--tutorial-nav-accent);
+  white-space: normal !important;
 }
 
 /* 正文排版自适应：不同屏幕下保持相对稳定的阅读尺度 */
