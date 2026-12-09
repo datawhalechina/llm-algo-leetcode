@@ -144,10 +144,11 @@ class DocsMigrationTests(unittest.TestCase):
     def test_homepage_sync_uses_patched_paths_through_legacy_import(self):
         old = importlib.import_module("tools.sync_docs_index")
         new = importlib.import_module("tools.docs.sync_docs_index")
+        self.assertEqual(new.DOCS_INDEX.relative_to(ROOT), Path("docs/project-overview.md"))
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             readme = root / "README.md"
-            output = root / "docs/index.md"
+            output = root / "docs/project-overview.md"
             output.parent.mkdir()
             readme.write_text(
                 "# Example\n\n[guide](./docs/guide.md)\n"

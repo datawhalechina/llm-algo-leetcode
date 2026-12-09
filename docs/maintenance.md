@@ -59,7 +59,8 @@
 
 | 修改对象 | 同步入口 |
 |:---|:---|
-| 根目录 `README.md` | `python tools/sync_docs_index.py` |
+| 根目录 `README.md` | `npm run docs:sync-overview`，生成 `docs/project-overview.md` |
+| 网站首页结构 | 修改 `docs/index.md` 或 `docs/.vitepress/theme/TutorialHome.vue` |
 | Part 导读、组页、专题 Markdown | `python tools/sync_docs_navigation.py` |
 | 单个 Notebook 或正文文件 | `python tools/convert_notebook.py --file <source>` |
 | 一个源目录 | `python tools/convert_notebook.py --dir <source-dir>` |
@@ -123,7 +124,7 @@ npm run docs:build
 |:---|:---|:---|
 | 统一验证 | `verify.py` | 按 Part 组织转换、检查和测试 |
 | 转换 | `tools/convert_notebook.py` | 从源 Notebook / Markdown 生成正文镜像 |
-| 导航同步 | `tools/sync_docs_index.py`、`tools/sync_docs_navigation.py` | 同步首页、导读、组页和专题导航 |
+| 导航同步 | `tools/sync_docs_index.py`、`tools/sync_docs_navigation.py` | 同步项目概览、导读、组页和专题导航 |
 | 镜像与链接 | `tools/check_source_docs_mirror.py`、`tools/check_chapter_links.py`、`tools/check_docs_links.py` | 检查源/镜像与本地链接 |
 | Notebook 格式 | `tools/validate_notebook_format.py` | 检查 JSON、schema、cell ID 与 metadata |
 | Part 00–01 | `tools/test_chapter0_1_notebooks.py`、`tools/audit_chapter0_1_notebooks.py` | 顺序执行代码、结构审计与 warning 归档 |

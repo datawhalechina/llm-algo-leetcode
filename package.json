@@ -5,10 +5,11 @@
   },
   "scripts": {
     "build": "npm run docs:build",
-    "docs:sync-homepage": "node tools/docs/sync_docs_index.mjs",
+    "docs:sync-homepage": "npm run docs:sync-overview",
+    "docs:sync-overview": "node tools/docs/sync_docs_index.mjs",
     "docs:mermaid-cache": "node tools/render_mermaid_cache.mjs",
-    "docs:dev": "npm run docs:sync-homepage && vitepress dev docs",
-    "docs:build": "npm run docs:sync-homepage && vitepress build docs",
+    "docs:dev": "npm run docs:sync-overview && vitepress dev docs",
+    "docs:build": "npm run docs:sync-overview && vitepress build docs",
     "docs:preview": "vitepress preview docs"
   },
   "dependencies": {
