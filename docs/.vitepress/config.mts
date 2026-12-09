@@ -65,13 +65,8 @@ export default defineConfig({
   themeConfig: {
     logo: '/datawhale-logo.png',
     nav: [
-      { text: '第零部分\n前置知识与环境准备', link: '/learn/part-00' },
-      { text: '第一部分\n硬件与系统基础', link: '/learn/part-01' },
-      { text: '第二部分\nPyTorch 核心算法', link: '/learn/part-02' },
-      { text: '第三部分\nTriton 算子开发', link: '/learn/part-03' },
-      { text: '第四部分\nCUDA C++ 与系统优化', link: '/learn/part-04' },
-      { text: '专题讨论', link: '/learn/topics' },
-      { text: '组队学习', link: '/team_study/intro' },
+      { text: '按 Part 学习', link: '/#按-part-学习', activeMatch: '^/(?:0[0-5]_|learn/(?:part-|group-))' },
+      { text: '按方向学习', link: '/learn/topics', activeMatch: '^/(?:topic_discussion/|learn/(?!part-|group-))' },
     ],
     sidebar: [
       {
