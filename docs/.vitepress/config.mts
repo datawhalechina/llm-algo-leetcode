@@ -56,7 +56,7 @@ export default defineConfig({
       { text: '第二部分\nPyTorch 核心算法', link: '/learn/part-02' },
       { text: '第三部分\nTriton 算子开发', link: '/03_Triton_Kernels/intro' },
       { text: '第四部分\nCUDA C++ 与系统优化', link: '/04_CUDA_and_System_Optimization/intro' },
-      { text: '专题讨论', link: '/topic_discussion/intro' },
+      { text: '专题讨论', link: '/learn/topics' },
       { text: '组队学习', link: '/team_study/intro' },
     ],
     sidebar: [
@@ -72,7 +72,8 @@ export default defineConfig({
       {
         text: '专题讨论',
         items: [
-          { text: '专题总览', link: '/topic_discussion/intro' },
+          { text: '专题总览', link: '/learn/topics' },
+          { text: '完整专题导读', link: '/topic_discussion/intro' },
           {
             text: '主学习路线：模型架构与训练',
             collapsed: true,

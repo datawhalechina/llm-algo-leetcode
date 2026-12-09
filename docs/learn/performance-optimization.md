@@ -10,6 +10,7 @@ footer: false
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
 
 const page = {
+  "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "跨 Part 学习路线",
   "title": "性能优化",
   "description": "用可复现的负载定位时间、等待和显存瓶颈，并比较改动前后的完整结果。",

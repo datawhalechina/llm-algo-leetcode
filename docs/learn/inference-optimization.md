@@ -10,6 +10,7 @@ footer: false
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
 
 const page = {
+  parent: { title: '专题总览', href: '/learn/topics.html' },
   section: '跨 Part 学习路线',
   title: '推理优化',
   description: '从一次请求出发，定位模型计算、缓存和调度中的等待，再在固定负载下验证优化收益。',

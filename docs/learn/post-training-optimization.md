@@ -10,6 +10,7 @@ footer: false
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
 
 const page = {
+  "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "跨 Part 学习路线",
   "title": "后训练优化",
   "description": "从想改变的模型行为出发，选择监督、偏好或奖励信号，再用独立评测检验改动。",

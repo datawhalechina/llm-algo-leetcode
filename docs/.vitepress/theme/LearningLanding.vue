@@ -11,11 +11,15 @@ interface LearningPage {
   section: string
   title: string
   description: string
-  start: Entry
+  start?: Entry
   intro: string
-  next: Entry[]
+  introLabel?: string
+  parent?: Entry
+  next?: Entry[]
+  nextTitle?: string
+  sections?: { title: string; entries: Entry[] }[]
   resources: Entry[]
-  map: { src: string; alt: string; caption: string }
+  map?: { src: string; alt: string; caption: string }
 }
 
 defineProps<{ page: LearningPage }>()
@@ -26,39 +30,53 @@ defineProps<{ page: LearningPage }>()
     <nav class="learning-crumb" aria-label="当前位置">
       <a :href="withBase('/')">教程首页</a>
       <span aria-hidden="true">/</span>
+      <template v-if="page.parent">
+        <a :href="withBase(page.parent.href)">{{ page.parent.title }}</a>
+        <span aria-hidden="true">/</span>
+      </template>
       <span aria-current="page">{{ page.title }}</span>
     </nav>
 
-    <header class="learning-hero">
+    <header class="learning-hero" :class="{ 'directory-hero': !page.start }">
       <div class="learning-heading">
         <p class="learning-section">{{ page.section }}</p>
         <h1>{{ page.title }}</h1>
         <p class="learning-description">{{ page.description }}</p>
+        <a v-if="!page.start" class="intro-link" :href="withBase(page.intro)">
+          {{ page.introLabel ?? '查看完整导读' }} <span aria-hidden="true">↗</span>
+        </a>
       </div>
-      <div class="first-step">
+      <div v-if="page.start" class="first-step">
         <h2>第一步</h2>
         <a class="start-entry" :href="withBase(page.start.href)">
           {{ page.start.title }} <span aria-hidden="true">→</span>
         </a>
         <p>{{ page.start.description }}</p>
-        <a class="intro-link" :href="withBase(page.intro)">查看完整导读 <span aria-hidden="true">↗</span></a>
+        <a class="intro-link" :href="withBase(page.intro)">
+          {{ page.introLabel ?? '查看完整导读' }} <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </header>
 
-    <section class="landing-section" aria-labelledby="next-title">
-      <h2 id="next-title">接下来学什么</h2>
+    <section
+      v-for="(section, index) in page.sections ?? [{ title: page.nextTitle ?? '接下来学什么', entries: page.next ?? [] }]"
+      :key="section.title"
+      class="landing-section"
+      :aria-labelledby="'entries-title-' + index"
+    >
+      <h2 :id="'entries-title-' + index">{{ section.title }}</h2>
       <ul class="learning-entries">
-        <li v-for="entry in page.next" :key="entry.href">
-          <a :href="withBase(entry.href)">
+        <li v-for="entry in section.entries" :key="entry.href">
+          <a :href="withBase(entry.href)" :class="{ 'entry-with-description': entry.description }">
             <span class="entry-name">{{ entry.title }}</span>
-            <span class="entry-explanation">{{ entry.description }}</span>
+            <span v-if="entry.description" class="entry-explanation">{{ entry.description }}</span>
             <span class="entry-arrow" aria-hidden="true">→</span>
           </a>
         </li>
       </ul>
     </section>
 
-    <section class="landing-section" aria-labelledby="learning-map-title">
+    <section v-if="page.map" class="landing-section" aria-labelledby="learning-map-title">
       <div class="map-heading">
         <h2 id="learning-map-title">学习地图</h2>
         <a class="text-link" :href="withBase(page.map.src)">查看大图 <span aria-hidden="true">↗</span></a>
@@ -71,7 +89,7 @@ defineProps<{ page: LearningPage }>()
       </figure>
     </section>
 
-    <nav class="learning-resources" aria-label="运行与参考资料">
+    <nav v-if="page.resources.length" class="learning-resources" aria-label="运行与参考资料">
       <a v-for="entry in page.resources" :key="entry.href" :href="withBase(entry.href)">{{ entry.title }}</a>
     </nav>
   </main>
@@ -111,6 +129,8 @@ defineProps<{ page: LearningPage }>()
 }
 .learning-section { margin: 0 0 9px; color: #9ddbc8; font: 650 14px/1.45 "DejaVu Sans Mono", "Noto Sans CJK SC", monospace; }
 .learning-heading { container-type: inline-size; }
+.directory-hero { grid-template-columns: 1fr; }
+.directory-hero .intro-link { display: inline-block; margin-top: 12px; }
 .learning-hero h1 {
   margin: 0;
   font: 750 clamp(24px, 10cqi, 58px)/1.16 "Noto Serif CJK SC", "Songti SC", serif;
@@ -127,7 +147,8 @@ defineProps<{ page: LearningPage }>()
 .landing-section h2 { margin: 0 0 12px; font: 750 clamp(22px, 3.5vw, 31px)/1.3 "Noto Serif CJK SC", "Songti SC", serif; }
 .learning-entries { margin: 0; padding: 0; list-style: none; border: 1px solid var(--landing-border); border-radius: 12px; background: var(--landing-surface); }
 .learning-entries li + li { border-top: 1px solid var(--landing-border); }
-.learning-entries a { display: grid; grid-template-columns: minmax(12em, .75fr) minmax(0, 1.25fr) auto; align-items: baseline; gap: 12px; min-height: 52px; padding: 12px 14px; }
+.learning-entries a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 12px; min-height: 52px; padding: 12px 14px; }
+.learning-entries .entry-with-description { grid-template-columns: minmax(12em, .75fr) minmax(0, 1.25fr) auto; }
 .learning-entries a:hover { background: var(--landing-hover); }
 .entry-name { font-size: 15px; font-weight: 750; }
 .entry-explanation, figcaption { color: var(--landing-muted); font-size: 13px; line-height: 1.65; }
@@ -142,8 +163,8 @@ figcaption { margin-top: 8px; }
 .first-step a:focus-visible { outline-color: #b8e6cb; }
 @media (max-width: 700px) {
   .learning-hero { grid-template-columns: 1fr; border-radius: 16px; }
-  .learning-entries a { grid-template-columns: 1fr auto; gap: 3px 8px; }
+  .learning-entries .entry-with-description { grid-template-columns: 1fr auto; gap: 3px 8px; }
   .entry-explanation { grid-row: 2; }
-  .entry-arrow { grid-area: 1 / 2 / span 2 / 3; }
+  .entry-with-description .entry-arrow { grid-area: 1 / 2 / span 2 / 3; }
 }
 </style>

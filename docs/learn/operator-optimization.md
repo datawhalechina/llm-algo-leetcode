@@ -10,6 +10,7 @@ footer: false
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
 
 const page = {
+  "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "跨 Part 学习路线",
   "title": "算子优化",
   "description": "从算子的数值语义和运行轨迹出发，选择图融合、内核实现或运行时改动。",

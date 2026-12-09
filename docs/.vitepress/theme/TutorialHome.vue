@@ -95,7 +95,7 @@ const roadmap = withBase('/decorative/tutorial_roadmap_hero_v6.svg')
             </a>
           </li>
         </ul>
-        <a class="text-link" :href="withBase('/topic_discussion/intro.html')">查看完整专题总览 <span aria-hidden="true">→</span></a>
+        <a class="text-link" :href="withBase('/learn/topics.html')">查看全部专题 <span aria-hidden="true">→</span></a>
       </section>
 
       <section class="home-section map-section" aria-labelledby="map-title">

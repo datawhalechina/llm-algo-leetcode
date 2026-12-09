@@ -10,6 +10,7 @@ footer: false
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
 
 const page = {
+  "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "领域专题",
   "title": "Agent 基础设施",
   "description": "追踪模型调用、工具执行和上下文如何组成一个可观察、可评测的多步任务。",

@@ -10,6 +10,7 @@ footer: false
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
 
 const page = {
+  "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "横向工程专题",
   "title": "量化与压缩",
   "description": "判断哪些状态适合低精度表示，并核对误差、质量与实际执行路径。",

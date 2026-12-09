@@ -10,6 +10,7 @@ footer: false
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
 
 const page = {
+  "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "领域专题",
   "title": "多模态与视觉推理",
   "description": "从图像表示分别进入目标检测和视觉语言推理，并核对任务质量与执行成本。",

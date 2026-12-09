@@ -10,6 +10,7 @@ footer: false
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
 
 const page = {
+  "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "跨 Part 学习路线",
   "title": "模型架构与训练",
   "description": "从解码器前向出发，追踪预测怎样形成，以及损失怎样经过反向传播变成一次有效更新。",

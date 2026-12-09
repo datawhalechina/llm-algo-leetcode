@@ -10,6 +10,7 @@ footer: false
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
 
 const page = {
+  "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "横向工程专题",
   "title": "数据工程与模型评测",
   "description": "为训练、检索和评测建立可追溯的数据，再用独立任务判断模型表现。",

@@ -10,6 +10,7 @@ footer: false
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
 
 const page = {
+  "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "横向工程专题",
   "title": "通信与并行",
   "description": "理解模型、状态和请求怎么分到多个设备，并判断通信和等待的代价。",

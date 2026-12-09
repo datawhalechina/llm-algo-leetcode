@@ -10,6 +10,7 @@ footer: false
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
 
 const page = {
+  "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "基础支撑专题",
   "title": "模型架构演进",
   "description": "从仅解码器基线理解模型组件，再比较注意力、专家与记忆结构。",

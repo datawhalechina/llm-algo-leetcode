@@ -10,6 +10,7 @@ footer: false
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
 
 const page = {
+  "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "横向工程专题",
   "title": "模型部署与异构执行",
   "description": "把模型产物、目标设备和执行后端接成可复测、可回退的部署方案。",
