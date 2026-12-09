@@ -30,19 +30,22 @@ const renderMermaidSvg = (content: string) => {
 const isEdgeOne = process.env.EDGEONE === '1'
 const baseConfig = isEdgeOne ? '/' : '/hugging-infra/'
 
-function withPilotSidebars(sitewide: DefaultTheme.SidebarItem[]): DefaultTheme.SidebarMulti {
-  const pytorch = sitewide.find(item =>
-    item.items?.some(child => child.link === '/learn/part-02'),
-  )
+function withScopedSidebars(sitewide: DefaultTheme.SidebarItem[]): DefaultTheme.SidebarMulti {
+  const partItems = (number: string) => {
+    const section = sitewide.find(item =>
+      item.items?.some(child => child.link === `/learn/${partRoute(number)}`),
+    )
+    if (!section?.items) throw new Error(`Part ${number} navigation is missing`)
+    return section.items
+  }
   const inference = sitewide.flatMap(item => item.items ?? []).find(item =>
     item.items?.some(child => child.link === '/learn/inference-optimization'),
   )
-  if (!pytorch?.items || !inference?.items) {
-    throw new Error('Part 02 or inference navigation is missing')
-  }
+  if (!inference?.items) throw new Error('Inference navigation is missing')
 
   return {
-    '/02_PyTorch_Algorithms/': [{ text: 'Part 02 · PyTorch 算法实战', items: pytorch.items }],
+    '/00_Prerequisites/': [{ text: 'Part 00 · Python、PyTorch 与实验基础', items: partItems('00') }],
+    '/02_PyTorch_Algorithms/': [{ text: 'Part 02 · PyTorch 算法实战', items: partItems('02') }],
     '/topic_discussion/inference_optimization/': [{ text: '推理优化', items: inference.items }],
     '/': sitewide,
   }
@@ -88,7 +91,7 @@ export default defineConfig({
       { text: '按 Part 学习', link: '/#按-part-学习', activeMatch: '^/(?:0[0-5]_|learn/(?:part-|group-))' },
       { text: '按方向学习', link: '/learn/topics', activeMatch: '^/(?:topic_discussion/|learn/(?!part-|group-))' },
     ],
-    sidebar: withPilotSidebars([
+    sidebar: withScopedSidebars([
       {
         text: '介绍',
         items: [
