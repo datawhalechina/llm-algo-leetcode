@@ -35,11 +35,13 @@
 
 每条路线的导读会把 Part 00–05 中相关的小节、Notebook 和项目串起来。从导读推荐的小节开始，遇到知识缺口再回到对应的 Part。
 
-- [模型架构与训练](./topic_discussion/model_architecture_and_training/intro.md)：理解 Transformer 的前向计算、反向传播和参数更新。
-- [后训练优化](./topic_discussion/post_training_optimization/intro.md)：学习 SFT、LoRA、偏好对齐与评测。
-- [推理优化](./topic_discussion/inference_optimization/intro.md)：理解解码、KV Cache、批处理和服务调度。
-- [性能优化](./topic_discussion/performance_optimization/intro.md)：建立测量基线，定位延迟、吞吐和显存瓶颈。
-- [算子优化](./topic_discussion/operator_optimization/intro.md)：从算子和访存分析走到 Triton、CUDA 与端到端验证。
+| 方向 | 学什么 |
+|:---|:---|
+| [模型架构与训练](./topic_discussion/model_architecture_and_training/intro.md) | 理解 Transformer 的前向计算、反向传播和参数更新 |
+| [后训练优化](./topic_discussion/post_training_optimization/intro.md) | 学习 SFT、LoRA、偏好对齐与评测 |
+| [推理优化](./topic_discussion/inference_optimization/intro.md) | 理解解码、KV Cache、批处理和服务调度 |
+| [性能优化](./topic_discussion/performance_optimization/intro.md) | 建立测量基线，定位延迟、吞吐和显存瓶颈 |
+| [算子优化](./topic_discussion/operator_optimization/intro.md) | 从算子和访存分析走到 Triton、CUDA 与端到端验证 |
 
 量化、并行、数据工程、部署等方向见[完整专题总览](./topic_discussion/intro.md)。运行 Notebook 前可先看[使用指南](./guide.md)。
 
@@ -127,11 +129,13 @@ hugging-infra explains how large language models train and serve requests, and h
 
 Each topic introduction connects relevant lessons, notebooks, and projects across Parts 00–05. Start with the recommended lesson and revisit the relevant Part when you need more background.
 
-- [Model architecture and training](./topic_discussion/model_architecture_and_training/intro.md) traces forward computation, backpropagation, and parameter updates in Transformers.
-- [Post-training optimization](./topic_discussion/post_training_optimization/intro.md) covers SFT, LoRA, preference alignment, and evaluation.
-- [Inference optimization](./topic_discussion/inference_optimization/intro.md) covers decoding, KV cache, batching, and serving schedules.
-- [Performance optimization](./topic_discussion/performance_optimization/intro.md) covers measurement and diagnosis of latency, throughput, and memory bottlenecks.
-- [Operator optimization](./topic_discussion/operator_optimization/intro.md) moves from operator and memory-access analysis to Triton, CUDA, and end-to-end validation.
+| Topic | What to learn |
+|:---|:---|
+| [Model architecture and training](./topic_discussion/model_architecture_and_training/intro.md) | Trace forward computation, backpropagation, and parameter updates in Transformers |
+| [Post-training optimization](./topic_discussion/post_training_optimization/intro.md) | Explore SFT, LoRA, preference alignment, and evaluation |
+| [Inference optimization](./topic_discussion/inference_optimization/intro.md) | Understand decoding, KV cache, batching, and serving schedules |
+| [Performance optimization](./topic_discussion/performance_optimization/intro.md) | Establish a measurement baseline and diagnose latency, throughput, and memory bottlenecks |
+| [Operator optimization](./topic_discussion/operator_optimization/intro.md) | Analyze operators and memory access, then validate Triton and CUDA implementations end to end |
 
 See the [full topic overview](./topic_discussion/intro.md) for quantization, parallelism, data engineering, deployment, and other topics. Use the [guide](./guide.md) before running notebooks.
 
