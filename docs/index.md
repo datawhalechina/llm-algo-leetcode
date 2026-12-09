@@ -7,19 +7,19 @@
 
 <p align="center">
   <strong>主学习路线 / Core Routes</strong><br>
-  <a href="./topic_discussion/model_architecture_and_training/intro.md">模型架构与训练 / Architecture &amp; Training</a> ·
-  <a href="./topic_discussion/post_training_optimization/intro.md">后训练优化 / Post-Training</a> ·
-  <a href="./topic_discussion/inference_optimization/intro.md">推理优化 / Inference</a> ·
-  <a href="./topic_discussion/performance_optimization/intro.md">性能优化 / Performance</a> ·
-  <a href="./topic_discussion/operator_optimization/intro.md">算子优化 / Operator</a>
+  <a href="./topic_discussion/model_architecture_and_training/intro.html">模型架构与训练 / Architecture &amp; Training</a> ·
+  <a href="./topic_discussion/post_training_optimization/intro.html">后训练优化 / Post-Training</a> ·
+  <a href="./topic_discussion/inference_optimization/intro.html">推理优化 / Inference</a> ·
+  <a href="./topic_discussion/performance_optimization/intro.html">性能优化 / Performance</a> ·
+  <a href="./topic_discussion/operator_optimization/intro.html">算子优化 / Operator</a>
 </p>
 
 <p align="center">
   <strong>专题导航 / Topic Navigation</strong><br>
-  <a href="./topic_discussion/intro.md#基础与诊断入口">基础与诊断 / Foundations</a> ·
-  <a href="./topic_discussion/intro.md#横向工程专题">横向工程 / Cross-Cutting</a> ·
-  <a href="./topic_discussion/intro.md#领域专题">领域专题 / Domains</a> ·
-  <a href="./topic_discussion/intro.md">全部专题 / All Topics</a>
+  <a href="./topic_discussion/intro.html#基础支撑专题">基础与诊断 / Foundations</a> ·
+  <a href="./topic_discussion/intro.html#横向工程专题">横向工程 / Cross-Cutting</a> ·
+  <a href="./topic_discussion/intro.html#领域专题">领域专题 / Domains</a> ·
+  <a href="./topic_discussion/intro.html">全部专题 / All Topics</a>
 </p>
 
 
@@ -127,7 +127,7 @@
 | 运行单卡训练、量化或 GPU 实验 | CUDA PyTorch + 对应能力 profile | [模型、执行栈与环境资产](./gpu_environment_assets.md) |
 | 运行 Serving 或多卡项目 | 独立 backend / distributed 环境，并先执行预检 | [使用指南](./guide.md)与[模型、执行栈与环境资产](./gpu_environment_assets.md) |
 
-在线阅读请访问 [教程站点](https://datawhalechina.github.io/llm-algo-leetcode/)。本地运行 CPU 练习可使用：
+在线阅读请访问 [教程站点](https://datawhalechina.github.io/hugging-infra/)。本地运行 CPU 练习可使用：
 
 ```bash
 git clone https://github.com/datawhalechina/llm-algo-leetcode.git
@@ -262,7 +262,7 @@ We recommend starting with [`Part 02`](./02_PyTorch_Algorithms/intro.md) to buil
 | Run single-GPU training, quantization, or GPU experiments | CUDA PyTorch + the required capability profile | [Model, execution stack, and environment assets](./gpu_environment_assets.md) |
 | Run Serving or multi-GPU projects | An isolated backend / distributed environment with preflight checks | [Usage guide](./guide.md) and [runtime assets](./gpu_environment_assets.md) |
 
-Read online at the [tutorial site](https://datawhalechina.github.io/llm-algo-leetcode/). To run CPU exercises locally:
+Read online at the [tutorial site](https://datawhalechina.github.io/hugging-infra/). To run CPU exercises locally:
 
 ```bash
 git clone https://github.com/datawhalechina/llm-algo-leetcode.git

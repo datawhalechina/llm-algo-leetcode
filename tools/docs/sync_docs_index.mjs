@@ -7,6 +7,7 @@ const homepage = new URL('../../docs/index.md', import.meta.url)
 const text = readFileSync(readme, 'utf8')
   .replace(/\r\n?/g, '\n')
   .replaceAll('](./docs/', '](./')
+  .replace(/(<a\s+href=["']\.\/[^"'#?]+)\.md(?=[#?"'])/g, '$1.html')
   .replaceAll(
     '](./project_test_scripts.md)',
     '](./maintenance.md#%E6%B5%8B%E8%AF%95%E8%84%9A%E6%9C%AC%E7%B4%A2%E5%BC%95)',
