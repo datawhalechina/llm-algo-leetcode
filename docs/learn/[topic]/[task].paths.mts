@@ -3,11 +3,7 @@ import { getNextTopicTask, topicSlug, topicTaskPages } from '../../.vitepress/to
 import type { TaskEntry } from '../../.vitepress/topic-task-data'
 
 export default defineRoutes({
-  watch: [
-    '../../.vitepress/topic-task-data.ts',
-    '../../.vitepress/inference-task-data.ts',
-    '../../.vitepress/post-training-task-data.ts',
-  ],
+  watch: ['../../.vitepress/*-task-data.ts'],
   paths() {
     return topicTaskPages.map(task => {
       const topic = topicSlug(task.folder)

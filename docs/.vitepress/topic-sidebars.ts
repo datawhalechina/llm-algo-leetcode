@@ -126,21 +126,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
   '/topic_discussion/post_training_optimization/': taskSidebar(
     'post_training_optimization',
     '后训练优化',
-    [
-      0,
-      ['数据准备与监督目标', '01_sft_data_and_loss'],
-      ['更新范围与高效适配', [
-        ['LoRA、PEFT 与训练对象', '02_lora_peft_design'],
-        ['训练控制与低资源 SFT', '03_training_control'],
-      ]],
-      ['偏好数据与离线优化', '05_dpo_and_preference_optimization'],
-      4,
-      ['轨迹、执行与恢复', [
-        ['轨迹生命周期与环境交互', '08_trajectory_lifecycle_and_environment_interaction'],
-        ['在线训练交付与执行系统', '09_rl_execution_system_and_efficiency'],
-      ]],
-      ['独立评测与采用决策', '10_evaluation_and_adoption_decision'],
-    ],
+    [0, 1, 2, 3, 4, 5, 6],
     labResources,
   ),
   '/topic_discussion/performance_optimization/': taskSidebar(
