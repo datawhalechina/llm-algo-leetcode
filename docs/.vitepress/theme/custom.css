@@ -23,7 +23,7 @@
   padding-right: 16px;
 }
 
-/* 顶部保留两个学习入口，移动端沿用 VitePress 菜单。 */
+/* 站点标识和固定学习入口。 */
 :root {
   --vp-nav-height: 60px;
   --tutorial-nav-accent: #0e675d;
@@ -33,6 +33,34 @@
 .dark {
   --tutorial-nav-accent: #8cddc7;
   --tutorial-sidebar-active: #203d36;
+}
+
+.VPNavBarTitle .logo {
+  --vp-nav-logo-height: 24px;
+}
+
+.tutorial-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.15;
+}
+
+.tutorial-brand-name {
+  color: var(--vp-c-text-1);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.tutorial-brand-repo {
+  display: none;
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+@media (min-width: 960px) {
+  .tutorial-brand-repo { display: block; }
 }
 
 @media (min-width: 768px) {
@@ -57,6 +85,7 @@
 
   .VPNavBarMenu .VPNavBarMenuLink:is(:hover, .active) {
     border-color: var(--tutorial-nav-accent);
+    color: var(--tutorial-nav-accent);
   }
 
   .VPNavBarMenuLink:focus-visible {

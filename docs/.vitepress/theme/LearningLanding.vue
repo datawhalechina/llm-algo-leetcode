@@ -14,7 +14,6 @@ interface LearningPage {
   start?: Entry
   intro: string
   introLabel?: string
-  parent?: Entry
   next?: Entry[]
   nextTitle?: string
   sections?: { title: string; entries: Entry[] }[]
@@ -27,16 +26,6 @@ defineProps<{ page: LearningPage }>()
 
 <template>
   <main class="learning-page">
-    <nav class="learning-crumb" aria-label="当前位置">
-      <a :href="withBase('/')">教程首页</a>
-      <span aria-hidden="true">/</span>
-      <template v-if="page.parent">
-        <a :href="withBase(page.parent.href)">{{ page.parent.title }}</a>
-        <span aria-hidden="true">/</span>
-      </template>
-      <span aria-current="page">{{ page.title }}</span>
-    </nav>
-
     <header class="learning-hero" :class="{ 'directory-hero': !page.start }">
       <div class="learning-heading">
         <p class="learning-section">{{ page.section }}</p>
@@ -116,10 +105,9 @@ defineProps<{ page: LearningPage }>()
   --landing-ink: #f0f5f0;
   --landing-muted: #b7c5be;
 }
-.learning-crumb, .learning-resources { display: flex; flex-wrap: wrap; gap: 8px 16px; }
-.learning-crumb { margin-bottom: 14px; color: var(--landing-muted); font-size: 13px; }
-.learning-crumb a, .learning-resources a, .text-link { color: var(--landing-accent); font-weight: 650; }
-.learning-crumb a:hover, .learning-resources a:hover, .text-link:hover, .intro-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.learning-resources { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.learning-resources a, .text-link { color: var(--landing-accent); font-weight: 650; }
+.learning-resources a:hover, .text-link:hover, .intro-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .learning-hero {
   display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr);
   align-items: center; gap: clamp(20px, 5vw, 52px);
