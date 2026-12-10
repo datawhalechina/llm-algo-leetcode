@@ -4,7 +4,7 @@
 
 ## Task 0 · 做一次向量加法对照
 
-先读[优化对象与比较基线](./01_optimization_targets_and_baselines.md)，再做 [Part 03 · 01 Triton 向量加法](../../03_Triton_Kernels/01_Triton_Vector_Addition.ipynb)。用相同输入比较 PyTorch 和 Triton，特意检查长度不是块大小整数倍的情况。输出对齐后，可选做计时，记录计时窗口包含哪些操作。
+向量加法用相同输入对照 PyTorch 和 Triton 的输出，区分整块和尾块。计时环节采用相同的测量范围。
 
 ## 学习路线
 
@@ -13,12 +13,12 @@
 | 任务 | 解决什么问题 | 学习入口 |
 |:---|:---|:---|
 | Task 0 | 怎样核对相同输入的输出，并在同一范围内计时？ | [向量加法与比较基线](https://hugging-infra.datawhale.cc/learn/operator-optimization/task-0.html) |
-| Task 1 | 编译器能合并哪些工作，输入变了还能复用吗？ | [图编译与融合](./02_graph_compilation_and_fusion.md) |
-| Task 2 | 布局和归约怎样改变内存访问？ | [内核语义与访存](./03_kernel_semantics_and_memory.md) |
-| Task 3 | 矩阵和注意力计算怎样复用数据块、减少写回？ | [矩阵与注意力的数据路径](./04_attention_and_inference_data_paths.md) |
-| Task 4 | 配置变了，怎样核对实际运行的代码并解释快慢？ | [测量与自动调优](./05_measurement_profiling_and_autotuning.md) |
-| Task 5 | 传输、提交和缓冲复用怎样影响等待与显存？ | [CUDA 执行与运行时约束](./06_cuda_execution_and_runtime_constraints.md) |
-| Task 6 | 内核局部变快以后，接回组件能省多少时间？ | [集成、基准与采用判断](./07_integration_benchmarking_and_adoption.md) |
+| Task 1 | 编译器能合并哪些工作，输入变了还能复用吗？ | [图编译、融合与准备成本](https://hugging-infra.datawhale.cc/learn/operator-optimization/task-1.html) |
+| Task 2 | 布局和归约怎样改变内存访问？ | [布局、逐元素融合与归约](https://hugging-infra.datawhale.cc/learn/operator-optimization/task-2.html) |
+| Task 3 | 矩阵和注意力计算怎样复用数据块、减少写回？ | [矩阵分块与注意力计算](https://hugging-infra.datawhale.cc/learn/operator-optimization/task-3.html) |
+| Task 4 | 配置变了，怎样核对实际运行的代码并解释快慢？ | [编译产物、资源与配置调优](https://hugging-infra.datawhale.cc/learn/operator-optimization/task-4.html) |
+| Task 5 | 传输、提交和缓冲复用怎样影响等待与显存？ | [传输、提交与显存生命周期](https://hugging-infra.datawhale.cc/learn/operator-optimization/task-5.html) |
+| Task 6 | 内核局部变快以后，接回组件能省多少时间？ | [接口、组件与负载复测](https://hugging-infra.datawhale.cc/learn/operator-optimization/task-6.html) |
 
 ## 按需查阅
 

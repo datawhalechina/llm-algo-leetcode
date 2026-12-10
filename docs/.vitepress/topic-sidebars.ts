@@ -148,15 +148,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
   '/topic_discussion/operator_optimization/': taskSidebar(
     'operator_optimization',
     '算子优化',
-    [
-      0,
-      ['图编译、融合与准备成本', '02_graph_compilation_and_fusion'],
-      ['布局、逐元素融合与归约', '03_kernel_semantics_and_memory'],
-      ['矩阵分块与 Attention', '04_attention_and_inference_data_paths'],
-      ['编译产物、资源与调优', '05_measurement_profiling_and_autotuning'],
-      ['传输、提交与显存生命周期', '06_cuda_execution_and_runtime_constraints'],
-      ['接口、组件与负载复测', '07_integration_benchmarking_and_adoption'],
-    ],
+    [0, 1, 2, 3, 4, 5, 6],
     labResources,
   ),
   [trainingMechanism]: taskSidebar(

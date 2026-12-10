@@ -1,3 +1,4 @@
+import { operatorTasks } from './operator-task-data'
 import { performanceTasks } from './performance-task-data'
 import { inferenceTasks } from './inference-task-data'
 import { postTrainingTasks } from './post-training-task-data'
@@ -33,35 +34,9 @@ export const topicTaskHref = (folder: string, number: number) => topicTaskPath(f
 
 export const topicTaskPages: readonly TopicTaskPage[] = [
   ...performanceTasks.map(task => ({ ...task, folder: 'performance_optimization', topicTitle: '性能优化' })),
+  ...operatorTasks.map(task => ({ ...task, folder: 'operator_optimization', topicTitle: '算子优化' })),
   ...inferenceTasks.map(task => ({ ...task, folder: 'inference_optimization', topicTitle: '推理优化' })),
   ...postTrainingTasks.map(task => ({ ...task, folder: 'post_training_optimization', topicTitle: '后训练优化' })),
-  {
-    folder: 'operator_optimization',
-    topicTitle: '算子优化',
-    number: 0,
-    title: '从向量加法建立比较基线',
-    goal: '同一组输入用于比较 PyTorch 和 Triton 的向量加法。这个例子把输出核对与耗时比较放在同一份基线里。',
-    reading: [{
-      title: '优化对象与比较基线',
-      href: '/topic_discussion/operator_optimization/01_optimization_targets_and_baselines.html',
-      description: '正文解释两种实现怎样核对输出，以及设备侧计时和完整调用各包含哪些开销。',
-    }],
-    practice: [{
-      title: 'Part 03 · Triton 向量加法',
-      href: '/03_Triton_Kernels/01_Triton_Vector_Addition.html',
-      description: '练习用 1023、1024、1025 等长度对比 PyTorch 输出，展示整块和尾块的处理。GPU 计时部分比较同一窗口内的耗时。',
-    }],
-    optional: [{
-      title: '实验环境与预检',
-      href: '/topic_discussion/operator_optimization/quickstart.html',
-      description: '介绍运行 Triton 或 CUDA 练习所需的环境和预检项目。',
-    }],
-    completion: '练习结果包括参考输出与尾块对照。有计时记录时，还能看出比较覆盖的时间范围和对应的加速比。',
-    next: {
-      title: '下一步 · 图编译与融合',
-      href: '/topic_discussion/operator_optimization/02_graph_compilation_and_fusion.html',
-    },
-  },
   {
     folder: 'llm_architecture_evolution',
     topicTitle: '模型架构演进',
