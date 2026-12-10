@@ -1,5 +1,10 @@
 # 01. Quantization Objects, Representation, and Error | 量化对象、表示与误差
 
+## Task 0–1 怎么学
+
+- [Task 0 · 量化对象与目标](#task-0-quantization-objects)先确定量化对象、它占用的资源，以及可以接受的误差。
+- [Task 1 · 数值表示与粒度](#task-1-quantization-granularity)再看缩放因子、零点和共享粒度怎样改变表示误差。
+
 ## 学习问题
 
 本节回答两个问题：
@@ -19,6 +24,10 @@
 
 如果这三件事没分清，后面的 PTQ、QAT、GPTQ、AWQ、FP8 都会变成名词堆叠。
 
+<a id="task-0-quantization-objects"></a>
+
+### 量化对象与目标
+
 开始量化前，先确认：
 
 - 当前要压的是权重、激活、梯度/优化器状态，还是 KV Cache。
@@ -26,6 +35,8 @@
 - 误差更敏感的是训练稳定性、任务质量，还是运行时容量和速度。
 
 量化的核心矛盾是：低比特表示能显著降低存储和带宽成本，但也会引入表示误差。量化专题的主线，就是在“压缩率”和“误差可接受性”之间找平衡。
+
+<a id="task-1-quantization-granularity"></a>
 
 ### 量化映射
 

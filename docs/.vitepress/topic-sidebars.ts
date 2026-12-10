@@ -1,4 +1,5 @@
 import type { DefaultTheme } from 'vitepress/theme'
+import { getTopicTask, topicSlug, topicTaskPages, topicTaskPath } from './topic-task-data'
 
 const architecturePath = '/topic_discussion/llm_architecture_evolution/'
 
@@ -30,10 +31,18 @@ function taskSidebar(
   return [{
     text: `<span class="topic-sidebar-title">${title}</span>`,
     items: [
-      { text: '学习首页', link: '/learn/' + folder.replaceAll('_', '-') },
+      { text: '学习首页', link: '/learn/' + topicSlug(folder) },
       lesson('完整专题导读', 'intro'),
       ...tasks.map(([label, pages, number], index) => {
-        const text = topicTask(number ?? index, label)
+        const taskNumber = number ?? index
+        const taskPage = getTopicTask(folder, taskNumber)
+        const text = topicTask(taskNumber, taskPage?.title ?? label)
+        if (taskPage) {
+          const chapters = typeof pages === 'string'
+            ? [[taskPage.reading[0].title, pages]] as const
+            : pages
+          return { ...group(text, chapters), link: topicTaskPath(folder, taskPage.number) }
+        }
         return typeof pages === 'string'
           ? lesson(text, pages)
           : group(text, pages)
@@ -110,7 +119,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
     'model_architecture_and_training',
     '模型架构与训练',
     [
-      ['解码器与训练起点', architecturePath + '01_transformer_decoder'],
+      ['解码器与训练起点', 'intro#task-0-forward-and-loss'],
       ['注意力、位置与历史读取', architecturePath + '04_attention_evolution'],
       ['前馈网络与稀疏专家', architecturePath + '07_mlp_ffn_evolution'],
       ['SSM 与混合记忆', architecturePath + '10_linear_attention_ssm_and_hybrid'],
@@ -128,7 +137,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
     'post_training_optimization',
     '后训练优化',
     [
-      ['目标诊断与阶段准入', '04_end_to_end_experiment'],
+      ['目标诊断与阶段准入', 'intro#task-0-readiness'],
       ['数据准备与监督目标', '01_sft_data_and_loss'],
       ['更新范围与高效适配', [
         ['LoRA、PEFT 与训练对象', '02_lora_peft_design'],
@@ -208,7 +217,8 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
     'quantization_compression',
     '量化与压缩',
     [
-      ['量化对象、表示与粒度', '01_quantization_object_and_error', '0–1'],
+      ['量化对象与目标', '01_quantization_object_and_error#task-0-quantization-objects', 0],
+      ['数值表示与粒度', '01_quantization_object_and_error#task-1-quantization-granularity', 1],
       ['校准范围与误差验证', '02_ptq_and_qat_timing', 2],
       ['低比特适配与训练', '03_low_bit_training_adaptation', 3],
       ['推理量化与位宽分配', [
@@ -317,3 +327,10 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
     ],
   ),
 }
+
+export const taskPageSidebars = Object.fromEntries(
+  [...new Set(topicTaskPages.map(task => task.folder))].map(folder => [
+    `/learn/${topicSlug(folder)}/`,
+    scopedTopicSidebars[`/topic_discussion/${folder}/`],
+  ]),
+)

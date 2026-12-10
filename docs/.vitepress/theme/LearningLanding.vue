@@ -12,12 +12,15 @@ interface LearningPage {
   title: string
   description: string
   start?: Entry
+  startLabel?: string
   intro: string
   introLabel?: string
   next?: Entry[]
   nextTitle?: string
   sections?: { title: string; entries: Entry[] }[]
   resources: Entry[]
+  resourceLabel?: string
+  completion?: string
   map?: { src: string; alt: string; caption: string }
 }
 
@@ -25,7 +28,7 @@ defineProps<{ page: LearningPage }>()
 </script>
 
 <template>
-  <main class="learning-page">
+  <main class="learning-page" :class="{ 'task-landing': page.completion }">
     <header class="learning-hero" :class="{ 'directory-hero': !page.start }">
       <div class="learning-heading">
         <p class="learning-section">{{ page.section }}</p>
@@ -36,7 +39,7 @@ defineProps<{ page: LearningPage }>()
         </a>
       </div>
       <div v-if="page.start" class="first-step">
-        <h2>第一步</h2>
+        <h2>{{ page.startLabel ?? '第一步' }}</h2>
         <a class="start-entry" :href="withBase(page.start.href)">
           {{ page.start.title }} <span aria-hidden="true">→</span>
         </a>
@@ -78,7 +81,12 @@ defineProps<{ page: LearningPage }>()
       </figure>
     </section>
 
-    <nav v-if="page.resources.length" class="learning-resources" aria-label="运行与参考资料">
+    <section v-if="page.completion" class="landing-section" aria-labelledby="task-completion-title">
+      <h2 id="task-completion-title">完成标准</h2>
+      <p>{{ page.completion }}</p>
+    </section>
+
+    <nav v-if="page.resources.length" class="learning-resources" :aria-label="page.resourceLabel ?? '运行与参考资料'">
       <a v-for="entry in page.resources" :key="entry.href" :href="withBase(entry.href)">{{ entry.title }}</a>
     </nav>
   </main>
@@ -149,6 +157,14 @@ figcaption { margin-top: 8px; }
 .learning-resources { margin-top: 24px; padding: 16px 0; border-top: 1px solid var(--landing-border); font-size: 14px; }
 .learning-page a:focus-visible { outline: 2px solid var(--landing-accent); outline-offset: 3px; }
 .first-step a:focus-visible { outline-color: #b8e6cb; }
+
+.task-landing .learning-hero {
+  gap: clamp(18px, 4vw, 38px);
+  padding: clamp(22px, 3.5vw, 36px);
+}
+.task-landing .learning-hero h1 { font-size: clamp(25px, 3.4vw, 40px); }
+.task-landing .landing-section { margin-top: clamp(24px, 3.5vw, 36px); }
+.task-landing .landing-section h2 { font-size: clamp(21px, 2.5vw, 25px); }
 @media (max-width: 700px) {
   .learning-hero { grid-template-columns: 1fr; border-radius: 16px; }
   .learning-entries .entry-with-description { grid-template-columns: 1fr auto; gap: 3px 8px; }

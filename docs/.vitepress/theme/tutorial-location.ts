@@ -1,5 +1,6 @@
 import type { DefaultTheme } from 'vitepress/theme'
 import { groupRoute, partRoute, parts } from '../course-landing-data'
+import { topicSlug, topicTaskPages, topicTaskPath } from '../topic-task-data'
 
 interface LocationLink {
   label: string
@@ -26,6 +27,13 @@ export function tutorialLocation(
   sidebars: DefaultTheme.SidebarMulti,
 ): TutorialLocation | undefined {
   const path = normalize('/' + relativePath)
+  const task = topicTaskPages.find(task => topicTaskPath(task.folder, task.number) === path)
+  if (task) {
+    return {
+      label: `${task.topicTitle} / Task ${task.number}`,
+      ancestors: [topicIndex, { label: task.topicTitle, href: `/learn/${topicSlug(task.folder)}.html` }],
+    }
+  }
 
   const part = parts.find(({ folder, number, groups }) =>
     path.startsWith('/' + folder + '/') || path === '/learn/' + partRoute(number) ||

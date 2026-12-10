@@ -5,7 +5,8 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { groupRoute, partRoute, parts } from './course-landing-data'
 import { projectSidebars } from './project-sidebars'
-import { scopedTopicSidebars } from './topic-sidebars'
+import { scopedTopicSidebars, taskPageSidebars } from './topic-sidebars'
+import { topicTaskPages, topicTaskPath } from './topic-task-data'
 
 const mermaidCachePath = new URL('./cache/mermaid-cache.json', import.meta.url)
 const mermaidCache = existsSync(mermaidCachePath)
@@ -45,6 +46,7 @@ function createSidebars(sections: DefaultTheme.SidebarItem[]): DefaultTheme.Side
     ...courseSidebars,
     ...projectSidebars,
     ...scopedTopicSidebars,
+    ...taskPageSidebars,
     '/topic_discussion/intro.md': [
       { text: '查看新版专题总览', link: '/learn/topics' },
     ],
@@ -62,11 +64,13 @@ export default defineConfig({
       partRoute(part.number),
       ...part.groups.map(group => groupRoute(group.id)),
     ])
-    const missing = coursePages
-      .map(slug => `learn/${slug}.html`)
-      .filter(page => !existsSync(join(outDir, page)))
+    const learningPages = [
+      ...coursePages.map(slug => `learn/${slug}.html`),
+      ...topicTaskPages.map(task => topicTaskPath(task.folder, task.number).slice(1) + '.html'),
+    ]
+    const missing = learningPages.filter(page => !existsSync(join(outDir, page)))
     if (missing.length) {
-      throw new Error(`Missing generated course pages: ${missing.join(', ')}`)
+      throw new Error(`Missing generated learning pages: ${missing.join(', ')}`)
     }
   },
   markdown: {
