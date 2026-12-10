@@ -32,16 +32,16 @@
 
 ```bash
 # GPU 机器（AutoDL / 魔搭等）
-pip install pyyaml numpy pygame imageio imageio-ffmpeg "transformers>=4.56,<5" peft accelerate bitsandbytes modelscope
+pip install pyyaml numpy pygame imageio imageio-ffmpeg "transformers>=5.6" peft accelerate bitsandbytes modelscope "torch==$(python -c "import torch;print(torch.__version__.split('+')[0])")"
 CMAKE_ARGS="-DGGML_CUDA=on" pip install llama-cpp-python --no-cache-dir   # 必须带 CUDA 编译，约 10-20 min
 
 # 纯 CPU / Mac
-pip install pyyaml numpy pygame imageio imageio-ffmpeg llama-cpp-python "transformers>=4.56,<5" peft accelerate bitsandbytes modelscope
+pip install pyyaml numpy pygame imageio imageio-ffmpeg llama-cpp-python "transformers>=5.6" peft accelerate bitsandbytes modelscope
 ```
 
 > ⚠️ **三个版本/编译考虑**：
 > ① **GPU 机器在命令尾部追加 `"torch==<镜像自带版本>"`**（先 `python -c "import torch; print(torch.__version__)"` 查，如 `torch==2.5.1`）——pip 会回溯"已满足"的旧 torch 去满足其他包的约束（实测 accelerate 1.16 会顶掉 2.5.1），只不写 torch 挡不住；
-> ② **transformers 限制 `<5`**——5.x 要求新版 torch，同样会连带升级；
+> ② **transformers 必须 ≥5.6**——`qwen3_5` 架构只有 5.x 认识（4.x 会报 `KeyError: qwen3_5`，实测踩坑）；5.x 要求 torch≥2.6，旧 torch 镜像上会连带升级 torch——所以 torch 必须显式钉住；
 > ③ **GPU 机器上 llama-cpp-python 必须带 `GGML_CUDA=on` 编译**——默认 pip 安装是 CPU 版，SemIf 决策会慢到不可用（实测 210s/决策，CUDA 版 1-3s）。`modelscope` 用于下载模型权重（第二步要用）。
 
 **版本说明**（下表为两个真实环境验证过的版本；更低版本未验证，请以满足"最低版本"为准）：
@@ -54,7 +54,7 @@ pip install pyyaml numpy pygame imageio imageio-ffmpeg llama-cpp-python "transfo
 | imageio + imageio-ffmpeg | 2.31 / 0.4 | 2.38.0 / 0.6.0 | **录像必需**，同上 |
 | llama-cpp-python | 0.2.90 | 0.3.36（CPU）/ 0.3.38（CUDA 编译） | SemIf 大脑；**GPU 机器必须 `GGML_CUDA=on` 编译**，CPU 版慢到不可用 |
 | torch | 2.4 | 2.14.1（MPS）/ 2.13（CUDA） | **GPU 镜像已自带，勿让 pip 动它**（见常见问题表） |
-| transformers | 4.56 | 5.18.0 | 需支持 Qwen3.5 GDN 架构；**GPU 镜像环境请用 `>=4.56,<5`**（5.x 会连带升级 torch） |
+| transformers | **5.6** | 5.18.0 | Qwen3.5（qwen3_5）架构只有 5.x 支持；4.x 加载会报 `KeyError: qwen3_5` |
 | peft | 0.13 | 0.20.0（训练）/ 0.21.2（推理） | 训练环境实测 0.20.0 |
 | accelerate | 1.0 | 1.15.0 | 训练节需要 |
 | bitsandbytes | 0.43 | — | 仅 CUDA 训练节需要（NF4）；Mac/CPU 跳过 |
@@ -160,9 +160,10 @@ HF_ENDPOINT=https://hf-mirror.com huggingface-cli download \
 | Mac 上全部章节跑完后进程退出时报 `GGML_ASSERT([rsets->data count] == 0)` | llama.cpp Metal 后端退出清理阶段的已知 bug（上游 issue #17869），发生在结果产出之后，**无害可忽略** |
 | `sh -c '$VAR'` 变量不展开 | 单引号内变量不继承，训练参数一律全内联写死，避免脚本变量传递 |
 | Run All 跑完但 `replays/` 里没有任何 mp4 | fresh 环境未装 pygame/imageio，相关章节被自动跳过；`pip install pygame imageio imageio-ffmpeg` 后重跑 |
-| 装完依赖后 `torch.cuda.is_available()` 变 False / 报 `torchvision requires torch==X` | 镜像自带 torch 被连带升级，CUDA 版本超过驱动版本（实测元凶：accelerate 1.16 要求新 torch）。修复：重置系统（最快），或 `pip install torch==<镜像原版本> torchvision==<对应版本>` + `pip install "transformers==4.56.*"`。**预防：安装命令尾部加 `"torch==<镜像自带版本>"` 钉死**（pip 会回溯"已满足"的旧 torch，仅去掉 torch 字样挡不住） |
+| 装完依赖后 `torch.cuda.is_available()` 变 False / 报 `torchvision requires torch==X` | 镜像自带 torch 被连带升级，CUDA 版本超过驱动版本（实测元凶：accelerate 1.16 要求新 torch）。修复：重置系统（最快），或 `pip install torch==<镜像原版本> torchvision==<对应版本>` 。**预防：安装命令尾部加 `"torch==<镜像自带版本>"` 钉死**（pip 会回溯"已满足"的旧 torch，仅去掉 torch 字样挡不住）。注意 torch 2.5 及以下的旧镜像与本项目不兼容（transformers 5.x 要求 torch≥2.6），请换 PyTorch≥2.6 的新镜像 |
 | `modelscope: command not found` | 没装 modelscope CLI：`pip install modelscope`（新版安装命令已包含） |
 | import torch 报 `undefined symbol: ncclCommWindowRegister`（终端正常、仅 notebook kernel 里报） | 系统目录存在旧版 NCCL，被 llama_cpp 抢先加载后 torch 被迫复用。修复三步：① `mv /usr/lib/x86_64-linux-gnu/libnccl.so.2.25.1{,.bak}`（真身挪走）；② `ln -sf <site-packages>/nvidia/nccl/lib/libnccl.so.2 /usr/lib/x86_64-linux-gnu/libnccl.so.2 && ldconfig`；③ **notebook 里 torch 必须先于 llama_cpp import**（本项目自检已按此排序） |
+| 加载模型报 `KeyError: qwen3_5` / `Transformers does not recognize this architecture` | transformers 4.x 不支持 Qwen3.5 架构，升级：`pip install -U "transformers>=5.6" "torch==<镜像自带版本>"`，重启 kernel 重跑 |
 | import llama_cpp 报 `GLIBCXX_3.4.30 not found` | conda 自带 libstdc++ 过旧，CUDA 版 libggml 需要 GCC12 符号。修复：`ln -sf /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /root/miniconda3/lib/libstdc++.so.6` 后重启 kernel（**勿用 `conda install libstdcxx-ng`**，会连带搞乱 NCCL 加载优先级） |
 | 想跑第 9 节 E3（vllm）又怕搞坏环境 | 硬性约束：vllm 0.31（唯一支持 Qwen3.5 架构的版本）→ 强制 torch 2.13（cu13）→ 驱动需 ≥CUDA 13。**驱动 12.x 的旧镜像上装必坏**，让它 `[skip]` 即可；要跑就开 CUDA 12.8/13 新镜像的实例，`pip install vllm` 后验证 `torch.cuda.is_available()` 为 True |
 
