@@ -88,3 +88,5 @@ MoE 还会把同一批词元分成不同大小的专家矩阵。批次词元数�
 - [阶段调度](../../02_PyTorch_Algorithms/38_Prefill_Decode_Scheduling.ipynb)：整段与分块预填充。
 - [状态交接与执行重叠](../../02_PyTorch_Algorithms/INF-SERVING-OVERLAP_Serving_Overlap_and_State_Handoff.ipynb)：缓冲区依赖与暴露等待。
 - [Attention–FFN 解耦](../../02_PyTorch_Algorithms/INF-AFD_Attention_FFN_Disaggregation.ipynb)：角色拆分与双向载荷。
+- 用[解码调度](../../02_PyTorch_Algorithms/36_Decode_Scheduling.ipynb)和[迭代成本与批次容量](../../02_PyTorch_Algorithms/INF-ITERATION-BUDGET_Serving_Iteration_Cost_and_Batch_Bounds.ipynb)建立轮次预算，再用[服务调度基准](../../02_PyTorch_Algorithms/70_Serving_Scheduler_Benchmark.ipynb)比较策略。
+- 源码对照：[nano-vLLM 请求选择](./nano_vllm_request_walkthrough.md#iteration-scheduling)与 [Mini-SGLang 阶段调度](./mini_sglang_cache_scheduling.md#phase-scheduling)。

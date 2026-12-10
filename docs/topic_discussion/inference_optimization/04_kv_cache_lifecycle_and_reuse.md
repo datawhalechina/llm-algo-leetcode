@@ -94,3 +94,5 @@ A 结束后释放它对各块的活动引用，但 P0、P1 仍被 B 使用，不
 - [PagedAttention 论文](https://arxiv.org/abs/2309.06180)
 - [vLLM](https://github.com/vllm-project/vllm)
 - [SGLang](https://github.com/sgl-project/sglang)
+- 用 Notebook 依次观察[分页分配](../../02_PyTorch_Algorithms/22_vLLM_PagedAttention.md)、[生命周期与容量控制](../../02_PyTorch_Algorithms/37_KV_Cache_Lifecycle_and_Capacity_Control.md)以及[前缀匹配](../../02_PyTorch_Algorithms/24_Prefix_Cache_Matching_and_Reuse.md)，再跑[前缀缓存基准](../../02_PyTorch_Algorithms/69_Prefix_Caching_Benchmark.md)。
+- 源码对照：[nano-vLLM 块管理](./nano_vllm_request_walkthrough.md#cache-blocks)与 [Mini-SGLang 前缀索引](./mini_sglang_cache_scheduling.md#prefix-cache)。

@@ -87,3 +87,5 @@ CUDA Graph 解决的是另一部分成本：把满足捕获条件的一段 GPU �
 - [FlashAttention 论文](https://arxiv.org/abs/2205.14135)
 - [PyTorch SDPA](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention)
 - [解码器层的数据流](../../02_PyTorch_Algorithms/05_LLaMA3_Block_Tutorial.ipynb)
+- 从解码器层进入[分块注意力](../../02_PyTorch_Algorithms/20_FlashAttention_Sim.ipynb)和[推理融合与后端分派](../../02_PyTorch_Algorithms/INF-EXECUTION-DISPATCH_Inference_Fusion_and_Backend_Dispatch.ipynb)。
+- 源码对照：[nano-vLLM 模型执行](./nano_vllm_request_walkthrough.md#model-forward)。需要比较启动与重放成本时，再做 [CUDA Graph 与 JIT 编译](../../04_CUDA_and_System_Optimization/11_CUDA_Graph_and_JIT_Compile.ipynb)。
