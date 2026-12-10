@@ -15,9 +15,9 @@ const page = {
   "title": "模型架构与训练",
   "description": "从解码器前向出发，追踪预测怎样形成，以及损失怎样经过反向传播变成一次有效更新。",
   "start": {
-    "title": "解码器主干与训练起点",
-    "href": "/topic_discussion/llm_architecture_evolution/01_transformer_decoder.html",
-    "description": "先看输入怎样经过注意力、前馈和残差，得到下一词元的预测。"
+    "title": "Task 0 · 从前向走到损失",
+    "href": "/topic_discussion/model_architecture_and_training/intro.html#task-0-forward-and-loss",
+    "description": "先跟踪解码器输出，再看哪些预测位置参与损失。"
   },
   "intro": "/topic_discussion/model_architecture_and_training/intro.html",
   "next": [
@@ -50,7 +50,7 @@ const page = {
   "map": {
     "src": "/topic_discussion/model_architecture_and_training/model_architecture_training_route.svg",
     "alt": "模型架构与训练学习地图",
-    "caption": "从解码器基线出发，按目标深入结构，再回到梯度和更新。"
+    "caption": "从前向和损失进入训练。注意力、专家与混合记忆是按兴趣或问题选择的结构分支。"
   }
 }
 </script>
