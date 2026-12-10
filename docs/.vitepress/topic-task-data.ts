@@ -1,3 +1,5 @@
+import { deploymentTasks } from './deployment-task-data'
+import { dataEngineeringTasks } from './data-engineering-task-data'
 import { communicationTasks } from './communication-task-data'
 import { backpropagationTasks } from './backpropagation-task-data'
 import { quantizationTasks } from './quantization-task-data'
@@ -45,6 +47,8 @@ export const topicTaskPages: readonly TopicTaskPage[] = [
   ...quantizationTasks.map(task => ({ ...task, folder: 'quantization_compression', topicTitle: '量化与压缩' })),
   ...backpropagationTasks.map(task => ({ ...task, folder: 'backpropagation_training_mechanism', topicTitle: '反向传播与训练机制' })),
   ...communicationTasks.map(task => ({ ...task, folder: 'communication_parallelism', topicTitle: '通信与并行' })),
+  ...dataEngineeringTasks.map(task => ({ ...task, folder: 'data_engineering', topicTitle: '数据工程与模型评测' })),
+  ...deploymentTasks.map(task => ({ ...task, folder: 'deployment_heterogeneous', topicTitle: '模型部署与异构执行' })),
   ...inferenceTasks.map(task => ({ ...task, folder: 'inference_optimization', topicTitle: '推理优化' })),
   ...postTrainingTasks.map(task => ({ ...task, folder: 'post_training_optimization', topicTitle: '后训练优化' })),
 ]

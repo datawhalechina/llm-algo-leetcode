@@ -156,43 +156,13 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
   '/topic_discussion/data_engineering/': taskSidebar(
     'data_engineering',
     '数据工程与模型评测',
-    [
-      ['数据用途与评测目标', '00_data_lifecycle_and_contract'],
-      ['采集、解析与来源记录', '01_collection_parsing_contract'],
-      ['清洗、去重与评测隔离', '02_cleaning_quality_chain'],
-      ['数据分布、采样与长度', '03_data_mixture_and_curriculum'],
-      ['示范、合成与轨迹验证', '04_synthetic_data_and_trajectory_validation'],
-      ['任务输入与运行结果', [
-        ['后训练数据接口', '05_post_training_data_interfaces'],
-        ['检索切块与索引更新', '07_retrieval_chunks_and_index_updates'],
-        ['评测、负载与校准样本', '08_evaluation_workloads_and_calibration'],
-        ['评测指标与逐样本评分', '09_model_evaluation_metrics_and_scoring'],
-      ]],
-      ['比较变化与保留版本', [
-        ['基线比较与能力回归', '10_baseline_comparison_and_regression'],
-        ['数据版本与下游验证', '06_pipeline_lineage_and_downstream_validation'],
-      ]],
-    ],
+    [0, 1, 2, 3, 4, 5, 6],
     labResources.filter(([, page]) => page !== 'quickstart'),
   ),
   '/topic_discussion/deployment_heterogeneous/': taskSidebar(
     'deployment_heterogeneous',
     '模型部署与异构执行',
-    [
-      ['候选身份与部署契约', '01_model_artifact_and_deployment_contract'],
-      ['推理后端与单机执行', '02_backend_compatibility_and_single_node_execution'],
-      ['设备能力与数据路径', [
-        ['设备协同与数据路径', '03_device_coordination_and_data_path'],
-        ['加速器与运行时兼容性', '07_accelerator_runtime_compatibility'],
-      ]],
-      ['多设备与分层服务', [
-        ['多设备与服务分层', '04_multi_device_and_service_tiers'],
-        ['端边云放置与状态交接', '08_edge_cloud_placement_and_handoff'],
-      ]],
-      ['可观测性与发布回归', '05_observability_regression_and_release'],
-      ['异构候选与成本门槛', '06_heterogeneous_selection_and_cost_decision'],
-      ['部署交付与采用决策', '/05_Integrated_Projects_and_Decisions/01_Inference_Service/index'],
-    ],
+    [0, 1, 2, 3, 4, 5, 6],
     labResources.filter(([, page]) => page !== 'formula_reference'),
   ),
   '/topic_discussion/agent/': taskSidebar(
