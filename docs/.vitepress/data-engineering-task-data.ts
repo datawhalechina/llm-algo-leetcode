@@ -9,12 +9,12 @@ export const dataEngineeringTasks: readonly TopicTask[] = [
       {
         title: "数据生命周期与使用约定",
         href: "/topic_discussion/data_engineering/00_data_lifecycle_and_contract.html",
-        description: "正文说明原始记录、处理产物和工作负载怎样关联。",
+        description: "正文说明原始记录怎样处理成训练样本、检索资料或测试题。",
       },
       {
         title: "评测目标与评分",
         href: "/topic_discussion/data_engineering/09_model_evaluation_metrics_and_scoring.html",
-        description: "正文比较不同任务下输入、输出和评分口径。",
+        description: "正文比较不同任务用什么作输入、模型应输出什么，以及怎样给答案打分。",
       },
     ],
     practice: [
@@ -59,7 +59,7 @@ export const dataEngineeringTasks: readonly TopicTask[] = [
     ],
     practice: [
       {
-        title: "SFT 数据准入",
+        title: "检查 SFT 样本",
         href: "/02_PyTorch_Algorithms/32_Data_Engineering_for_SFT.html",
         description: "Notebook 展示样本字段、模板和标签的质量检查。",
       },
@@ -99,7 +99,7 @@ export const dataEngineeringTasks: readonly TopicTask[] = [
   {
     number: 4,
     title: "示范、合成与轨迹验证",
-    goal: "比较人工示范、合成候选和交互轨迹的准入条件。",
+    goal: "比较人工示范、生成样本和工具交互记录各自需要通过哪些检查。",
     reading: [
       {
         title: "合成数据与轨迹验证",
@@ -109,7 +109,7 @@ export const dataEngineeringTasks: readonly TopicTask[] = [
     ],
     practice: [
       {
-        title: "合成候选与验证准入",
+        title: "生成样本与自动检查",
         href: "/02_PyTorch_Algorithms/PT-SYNTHETIC-DATA_Instruction_Generation_and_Verifier_Admission.html",
         description: "Notebook 展示如何给生成候选配对可核对的验证结果。",
       },
@@ -143,7 +143,7 @@ export const dataEngineeringTasks: readonly TopicTask[] = [
       {
         title: "检索切块与索引",
         href: "/topic_discussion/data_engineering/07_retrieval_chunks_and_index_updates.html",
-        description: "正文记录切块身份、索引更新与检索输入。",
+        description: "正文说明文档切成片段后怎样保留来源、何时更新索引，以及检索时用什么作为输入。",
       },
       {
         title: "评测负载与校准",
@@ -156,12 +156,12 @@ export const dataEngineeringTasks: readonly TopicTask[] = [
         description: "正文解释指标的适用任务和人工、自动评分的差异。",
       },
     ],
-    completion: "能为所选分支描述输入结构、中间产物和运行结果，保留负载或样本的身份。",
+    completion: "能举一个训练、检索或评测的例子，说明用了哪批样本、处理后生成了什么，以及最后得到什么结果。",
   },
   {
     number: 6,
     title: "版本变更与回归验证",
-    goal: "在统一评测口径下比较改动，并把结果关联到可恢复的数据和模型版本。",
+    goal: "本节用同一组题目和评分规则比较改动前后的结果，并记录所用的数据和模型版本。",
     reading: [
       {
         title: "成对比较与能力回归",

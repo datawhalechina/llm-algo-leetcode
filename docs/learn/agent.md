@@ -2,7 +2,7 @@
 layout: page
 sidebar: false
 title: Agent 基础设施
-description: 追踪模型调用、工具执行和上下文如何组成一个可观察、可评测的多步任务。
+description: 一次智能体任务可能需要多次模型调用和工具执行。本专题说明如何记录每一步、恢复中断的任务，以及比较完成率和运行成本。
 footer: false
 ---
 
@@ -16,7 +16,7 @@ const page = {
   "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "领域专题",
   "title": "Agent 基础设施",
-  "description": "追踪模型调用、工具执行和上下文如何组成一个可观察、可评测的多步任务。",
+  "description": "一次智能体任务可能需要多次模型调用和工具执行。本专题说明如何记录每一步、恢复中断的任务，以及比较完成率和运行成本。",
   "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/agent/intro.html",
   "sections": topicTaskSections(folder),
@@ -33,7 +33,7 @@ const page = {
   "map": {
     "src": "/topic_discussion/agent/agent_infrastructure_roadmap.svg",
     "alt": "Agent 基础设施学习地图",
-    "caption": "先跑通轨迹与执行环境，再沿导读进入跨专题的调度和评测练习。"
+    "caption": "图中串起工具调用、执行环境、任务调度和评测。"
   }
 }
 </script>
