@@ -6,7 +6,8 @@ import { join } from 'node:path'
 import { groupRoute, partRoute, parts } from './course-landing-data'
 import { projectSidebars } from './project-sidebars'
 import { scopedTopicSidebars, taskPageSidebars } from './topic-sidebars'
-import { topicTaskPages, topicTaskPath } from './topic-task-data'
+import { topicTaskHref, topicTaskPages } from './topic-task-data'
+import { checkTopicTasks } from './check-topic-tasks'
 
 const mermaidCachePath = new URL('./cache/mermaid-cache.json', import.meta.url)
 const mermaidCache = existsSync(mermaidCachePath)
@@ -32,6 +33,7 @@ const renderMermaidSvg = (content: string) => {
 
 const isEdgeOne = process.env.EDGEONE === '1'
 const baseConfig = isEdgeOne ? '/' : '/hugging-infra/'
+const taskTitles = new Map(topicTaskPages.map(task => [topicTaskHref(task.folder, task.number), task.title]))
 
 function createSidebars(sections: DefaultTheme.SidebarItem[]): DefaultTheme.SidebarMulti {
   const courseSidebars = Object.fromEntries(parts.map(part => {
@@ -64,18 +66,27 @@ export default defineConfig({
       partRoute(part.number),
       ...part.groups.map(group => groupRoute(group.id)),
     ])
-    const learningPages = [
-      ...coursePages.map(slug => `learn/${slug}.html`),
-      ...topicTaskPages.map(task => topicTaskPath(task.folder, task.number).slice(1) + '.html'),
-    ]
-    const missing = learningPages.filter(page => !existsSync(join(outDir, page)))
+    const missing = coursePages
+      .map(slug => `learn/${slug}.html`)
+      .filter(page => !existsSync(join(outDir, page)))
     if (missing.length) {
-      throw new Error(`Missing generated learning pages: ${missing.join(', ')}`)
+      throw new Error(`Missing generated course pages: ${missing.join(', ')}`)
     }
+    checkTopicTasks(outDir, baseConfig)
   },
   markdown: {
     math: true,
     config(md) {
+      md.core.ruler.after('inline', 'topic_task_titles', ({ env, tokens }) => {
+        if (!/^topic_discussion\/[^/]+\/intro\.md$/.test(env.relativePath ?? '')) return
+        tokens.forEach((token, index) => {
+          if (tokens[index - 1]?.type !== 'td_open') return
+          const link = token.children
+          if (link?.length !== 3 || link[0].type !== 'link_open' || link[1].type !== 'text') return
+          const title = taskTitles.get(link[0].attrGet('href') ?? '')
+          if (title) link[1].content = title
+        })
+      })
       const defaultFence = md.renderer.rules.fence
       md.renderer.rules.fence = (tokens, idx, options, env, self) => {
         const token = tokens[idx]
