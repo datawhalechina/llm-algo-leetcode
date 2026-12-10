@@ -8,7 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskPath } from '../.vitepress/topic-task-data'
+import { topicTaskHref } from '../.vitepress/topic-task-data'
 
 const page = {
   "parent": { "title": "专题总览", "href": "/learn/topics.html" },
@@ -17,7 +17,7 @@ const page = {
   "description": "判断哪些状态适合低精度表示，并核对误差、质量与实际执行路径。",
   "start": {
     "title": "Task 0 · 找到量化对象与误差来源",
-    "href": topicTaskPath('quantization_compression', 0) + '.html',
+    "href": topicTaskHref('quantization_compression', 0),
     "description": "这一任务区分权重、激活、训练状态和 KV Cache，说明量化分别能省什么资源。"
   },
   "intro": "/topic_discussion/quantization_compression/intro.html",

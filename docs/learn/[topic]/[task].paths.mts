@@ -1,9 +1,11 @@
 import { defineRoutes } from 'vitepress'
-import { topicSlug, topicTaskPages } from '../../.vitepress/topic-task-data'
+import { getNextTopicTask, topicSlug, topicTaskPages } from '../../.vitepress/topic-task-data'
 import type { TaskEntry } from '../../.vitepress/topic-task-data'
 
 export default defineRoutes({
-  watch: ['../../.vitepress/topic-task-data.ts'],
+  watch: [
+    '../../.vitepress/topic-task-data.ts',
+  ],
   paths() {
     return topicTaskPages.map(task => {
       const topic = topicSlug(task.folder)
@@ -11,8 +13,10 @@ export default defineRoutes({
       const sections: { title: string; entries: readonly TaskEntry[] }[] = []
       if (remaining.length) sections.push({ title: '正文续篇', entries: remaining })
       if (task.practice?.length) sections.push({ title: '练习', entries: task.practice })
+      if (task.choices?.length) sections.push({ title: '按情况选择', entries: task.choices })
       if (task.optional?.length) sections.push({ title: '参考资料', entries: task.optional })
 
+      const next = getNextTopicTask(task)
       return {
         params: {
           topic,
@@ -30,7 +34,7 @@ export default defineRoutes({
             resourceLabel: '任务导航',
             resources: [
               { title: '返回专题导读', href: `/topic_discussion/${task.folder}/intro.html` },
-              task.next,
+              ...(next ? [next] : []),
             ],
           },
         },

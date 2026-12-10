@@ -8,7 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskPath } from '../.vitepress/topic-task-data'
+import { topicTaskHref } from '../.vitepress/topic-task-data'
 
 const page = {
   "parent": { "title": "专题总览", "href": "/learn/topics.html" },
@@ -17,7 +17,7 @@ const page = {
   "description": "从算子的数值语义和运行轨迹出发，选择图融合、内核实现或运行时改动。",
   "start": {
     "title": "Task 0 · 从向量加法做起",
-    "href": topicTaskPath('operator_optimization', 0) + '.html',
+    "href": topicTaskHref('operator_optimization', 0),
     "description": "向量加法练习用相同输入比较 PyTorch 和 Triton 的输出，计时部分可选。"
   },
   "intro": "/topic_discussion/operator_optimization/intro.html",

@@ -4,22 +4,28 @@ export interface TaskEntry {
   description?: string
 }
 
-interface TopicTaskPage {
-  folder: string
-  topicTitle: string
+export interface TopicTask {
   number: number
   title: string
   goal: string
   reading: readonly [TaskEntry, ...TaskEntry[]]
   practice?: readonly TaskEntry[]
+  choices?: readonly TaskEntry[]
   optional?: readonly TaskEntry[]
   completion: string
-  next: TaskEntry
+  next?: TaskEntry
+}
+
+interface TopicTaskPage extends TopicTask {
+  folder: string
+  topicTitle: string
 }
 
 export const topicSlug = (folder: string) => folder.replaceAll('_', '-')
 export const topicTaskPath = (folder: string, number: number) =>
   `/learn/${topicSlug(folder)}/task-${number}`
+
+export const topicTaskHref = (folder: string, number: number) => topicTaskPath(folder, number) + '.html'
 
 export const topicTaskPages: readonly TopicTaskPage[] = [
   {
@@ -100,10 +106,6 @@ export const topicTaskPages: readonly TopicTaskPage[] = [
       description: '介绍位宽、数值范围和精度的关系，是理解量化误差时可回查的基础。',
     }],
     completion: '一份量化问题定义包含具体负载、量化对象、希望节省的资源，以及可以接受的误差。',
-    next: {
-      title: '下一任务 · 数值表示与粒度',
-      href: topicTaskPath('quantization_compression', 1) + '.html',
-    },
   },
   {
     folder: 'quantization_compression',
@@ -131,4 +133,22 @@ export const topicTaskPages: readonly TopicTaskPage[] = [
 
 export function getTopicTask(folder: string, number: number | string) {
   return topicTaskPages.find(task => task.folder === folder && task.number === number)
+}
+
+export function topicTaskEntry(folder: string, number: number, description?: string): TaskEntry {
+  const task = getTopicTask(folder, number)
+  if (!task) throw new Error(`Missing Task ${number} in ${folder}`)
+  return {
+    title: `Task ${number} · ${task.title}`,
+    href: topicTaskHref(folder, number),
+    description: description ?? task.goal,
+  }
+}
+
+export function getNextTopicTask(task: TopicTaskPage): TaskEntry | undefined {
+  const next = getTopicTask(task.folder, task.number + 1)
+  if (next) {
+    return { title: `下一任务 · ${next.title}`, href: topicTaskHref(next.folder, next.number) }
+  }
+  return task.next
 }

@@ -7,7 +7,7 @@ const topicTask = (number: number | string, text: string) =>
   `<span class="topic-task-label"><span class="topic-task-number">Task ${number} ·</span> <span class="topic-task-name">${text}</span></span>`
 
 type Lesson = readonly [title: string, page: string]
-type Task = readonly [title: string, pages: string | readonly Lesson[], number?: number | string]
+type Task = number | readonly [title: string, pages: string | readonly Lesson[], number?: number | string]
 type LessonGroup = readonly [title: string, pages: readonly Lesson[]]
 
 function taskSidebar(
@@ -33,16 +33,18 @@ function taskSidebar(
     items: [
       { text: '学习首页', link: '/learn/' + topicSlug(folder) },
       lesson('完整专题导读', 'intro'),
-      ...tasks.map(([label, pages, number], index) => {
-        const taskNumber = number ?? index
-        const taskPage = getTopicTask(folder, taskNumber)
-        const text = topicTask(taskNumber, taskPage?.title ?? label)
-        if (taskPage) {
-          const chapters = typeof pages === 'string'
-            ? [[taskPage.reading[0].title, pages]] as const
-            : pages
-          return { ...group(text, chapters), link: topicTaskPath(folder, taskPage.number) }
+      ...tasks.map((entry, index) => {
+        if (typeof entry === 'number') {
+          const taskPage = getTopicTask(folder, entry)
+          if (!taskPage) throw new Error(`Missing Task ${entry} in ${folder}`)
+          const chapters = taskPage.reading.map(({ title, href }) => [title, href] as const)
+          return {
+            ...group(topicTask(entry, taskPage.title), chapters),
+            link: topicTaskPath(folder, entry),
+          }
         }
+        const [label, pages, number] = entry
+        const text = topicTask(number ?? index, label)
         return typeof pages === 'string'
           ? lesson(text, pages)
           : group(text, pages)
@@ -92,11 +94,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
     'llm_architecture_evolution',
     '模型架构演进',
     [
-      ['解码器与架构基线', [
-        ['仅解码器主干', '01_transformer_decoder'],
-        ['分词与输入表示', '02_tokenization_embedding'],
-        ['Transformer 块与残差', '06_block_residual_path'],
-      ]],
+      0,
       ['注意力与 KV 表示', '04_attention_evolution'],
       ['归一化与前馈网络', [
         ['归一化演进', '03_norm_evolution'],
@@ -190,7 +188,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
     'operator_optimization',
     '算子优化',
     [
-      ['优化对象与比较基线', '01_optimization_targets_and_baselines'],
+      0,
       ['图编译、融合与准备成本', '02_graph_compilation_and_fusion'],
       ['布局、逐元素融合与归约', '03_kernel_semantics_and_memory'],
       ['矩阵分块与 Attention', '04_attention_and_inference_data_paths'],
@@ -217,8 +215,8 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
     'quantization_compression',
     '量化与压缩',
     [
-      ['量化对象与目标', '01_quantization_object_and_error#task-0-quantization-objects', 0],
-      ['数值表示与粒度', '01_quantization_object_and_error#task-1-quantization-granularity', 1],
+      0,
+      1,
       ['校准范围与误差验证', '02_ptq_and_qat_timing', 2],
       ['低比特适配与训练', '03_low_bit_training_adaptation', 3],
       ['推理量化与位宽分配', [

@@ -8,7 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskPath } from '../.vitepress/topic-task-data'
+import { topicTaskHref } from '../.vitepress/topic-task-data'
 
 const page = {
   "parent": { "title": "专题总览", "href": "/learn/topics.html" },
@@ -17,7 +17,7 @@ const page = {
   "description": "从仅解码器基线理解模型组件，再比较注意力、专家与记忆结构。",
   "start": {
     "title": "Task 0 · 解码器与架构基线",
-    "href": topicTaskPath('llm_architecture_evolution', 0) + '.html',
+    "href": topicTaskHref('llm_architecture_evolution', 0),
     "description": "按顺序读解码器主干、分词与输入表示、Transformer 块与残差。"
   },
   "intro": "/topic_discussion/llm_architecture_evolution/intro.html",
