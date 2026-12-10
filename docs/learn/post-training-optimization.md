@@ -8,17 +8,16 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
+import { topicTaskEntry } from '../.vitepress/topic-task-data'
+
+const folder = 'post_training_optimization'
 
 const page = {
   "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "跨 Part 学习路线",
   "title": "后训练优化",
   "description": "从想改变的模型行为出发，选择监督、偏好或奖励信号，再用独立评测检验改动。",
-  "start": {
-    "title": "Task 0 · 目标诊断与阶段准入",
-    "href": "/topic_discussion/post_training_optimization/intro.html#task-0-readiness",
-    "description": "先复测失败，再判断提示、检索、工具或参数更新哪种方式适合。"
-  },
+  "start": topicTaskEntry(folder, 0, '一组复现的失败样本用于比较提示、检索、工具和参数更新。'),
   "intro": "/topic_discussion/post_training_optimization/intro.html",
   "next": [
     {
@@ -27,10 +26,11 @@ const page = {
       "description": "理解可训练参数、注入位置与更新代价。"
     },
     {
-      "title": "比较偏好优化与强化学习",
+      "title": "已有回答偏好",
       "href": "/topic_discussion/post_training_optimization/05_dpo_and_preference_optimization.html",
-      "description": "从成对偏好入手，再按目标了解奖励与在线轨迹。"
+      "description": "比较怎样用成对偏好或已有正负反馈改进模型输出。"
     },
+    topicTaskEntry(folder, 4),
     {
       "title": "检查能力回归",
       "href": "/topic_discussion/post_training_optimization/10_evaluation_and_adoption_decision.html",

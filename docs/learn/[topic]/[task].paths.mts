@@ -6,6 +6,7 @@ export default defineRoutes({
   watch: [
     '../../.vitepress/topic-task-data.ts',
     '../../.vitepress/inference-task-data.ts',
+    '../../.vitepress/post-training-task-data.ts',
   ],
   paths() {
     return topicTaskPages.map(task => {

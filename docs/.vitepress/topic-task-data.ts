@@ -1,4 +1,5 @@
 import { inferenceTasks } from './inference-task-data'
+import { postTrainingTasks } from './post-training-task-data'
 
 export interface TaskEntry {
   title: string
@@ -31,6 +32,7 @@ export const topicTaskHref = (folder: string, number: number) => topicTaskPath(f
 
 export const topicTaskPages: readonly TopicTaskPage[] = [
   ...inferenceTasks.map(task => ({ ...task, folder: 'inference_optimization', topicTitle: '推理优化' })),
+  ...postTrainingTasks.map(task => ({ ...task, folder: 'post_training_optimization', topicTitle: '后训练优化' })),
   {
     folder: 'operator_optimization',
     topicTitle: '算子优化',
