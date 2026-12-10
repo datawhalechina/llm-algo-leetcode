@@ -320,8 +320,13 @@
     overflow-wrap: anywhere;
   }
 
+  .VPDocAsideOutline .outline-title {
+    font-size: 14px;
+    font-weight: 650;
+  }
+
   .VPDocAsideOutline .outline-link {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.5;
     white-space: normal !important;
     overflow: visible !important;
@@ -421,6 +426,8 @@
 :root {
   --vp-sidebar-width: 260px;
   --tutorial-reading-width: 940px;
+  --tutorial-outline-width: 156px;
+  --tutorial-outline-gap: 12px;
 }
 
 /* 侧边栏背景色
@@ -609,12 +616,11 @@
 /* 限制正文行宽，并给图、代码和表格留出可用空间。 */
 .VPDoc .container {
   margin-inline: auto !important;
-  max-width: calc(var(--tutorial-reading-width) + 252px) !important;
+  max-width: calc(var(--tutorial-reading-width) + var(--tutorial-outline-width) + var(--tutorial-outline-gap) + 36px) !important;
   padding-inline: 0;
 }
 
-.VPDoc .content,
-.VPDoc.has-aside .content {
+.VPDoc .container > .content {
   min-width: 0;
 }
 
@@ -628,21 +634,31 @@
 }
 
 @media (min-width: 1280px) {
-  .VPDoc.has-aside .content {
+  .VPDoc.has-aside .container > .content {
     flex: 1 1 0;
     width: auto;
-    padding-inline: 22px;
+    padding-inline: 18px;
   }
 
   .VPDoc.has-aside .aside {
-    flex: 0 0 210px;
-    width: 210px;
-    padding-inline-start: 20px;
+    width: calc(var(--tutorial-outline-width) + var(--tutorial-outline-gap));
+    flex: 0 0 auto;
+    padding-inline-start: var(--tutorial-outline-gap);
   }
 
   .VPDoc.has-aside .aside-container,
   .VPDoc.has-aside .aside-curtain {
-    width: 190px;
+    width: var(--tutorial-outline-width);
+  }
+
+  .VPDocAsideOutline > .content {
+    padding-inline: 10px 0;
+  }
+}
+
+@media (min-width: 1600px) {
+  .VPDoc.has-sidebar.has-aside {
+    --tutorial-reading-width: 1080px;
   }
 }
 
@@ -652,7 +668,7 @@
   }
 
   /* 外层正文已有 32px 留白，桌面章节页只补少量内边距。 */
-  .VPDoc.has-sidebar .content {
+  .VPDoc.has-sidebar .container > .content {
     padding-inline-start: 4px;
   }
 

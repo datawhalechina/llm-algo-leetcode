@@ -20,7 +20,6 @@ interface LearningPage {
   description: string
   start?: Entry
   startLabel?: string
-  startInHero?: boolean
   relatedReading?: readonly Entry[]
   intro: string
   introLabel?: string
@@ -38,7 +37,7 @@ const props = defineProps<{ page: LearningPage }>()
 const sections = computed<LandingSection[]>(() => {
   const { page } = props
   const following = page.sections ?? [{ title: page.nextTitle ?? '接下来学什么', entries: page.next ?? [] }]
-  if (!page.start || page.startInHero) return following
+  if (!page.start) return following
 
   return [{
     title: page.startLabel ?? '第一步',
@@ -50,22 +49,12 @@ const sections = computed<LandingSection[]>(() => {
 
 <template>
   <main class="learning-page" :class="{ 'task-landing': page.completion }">
-    <header class="learning-hero" :class="{ 'directory-hero': !page.start || !page.startInHero }">
+    <header class="learning-hero">
       <div class="learning-heading">
         <p class="learning-section">{{ page.section }}</p>
         <h1>{{ page.title }}</h1>
         <p class="learning-description">{{ page.description }}</p>
         <a v-if="!page.start" class="intro-link" :href="withBase(page.intro)">
-          {{ page.introLabel ?? '查看完整导读' }} <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <div v-if="page.start && page.startInHero" class="first-step">
-        <h2>{{ page.startLabel ?? '第一步' }}</h2>
-        <a class="start-entry" :href="withBase(page.start.href)">
-          {{ page.start.title }} <span aria-hidden="true">→</span>
-        </a>
-        <p>{{ page.start.description }}</p>
-        <a class="intro-link" :href="withBase(page.intro)">
           {{ page.introLabel ?? '查看完整导读' }} <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -147,27 +136,19 @@ const sections = computed<LandingSection[]>(() => {
 .learning-resources a, .text-link { color: var(--landing-accent); font-weight: 650; }
 .learning-resources a:hover, .text-link:hover, .intro-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .learning-hero {
-  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr);
-  align-items: center; gap: clamp(20px, 5vw, 52px);
   padding: clamp(24px, 5vw, 51px); color: #f4f9ee;
   background: radial-gradient(ellipse at 94% 0%, #225448, transparent 64%), #102824;
   border: 1px solid #2c4c43; border-radius: 22px;
 }
 .learning-section { margin: 0 0 9px; color: #9ddbc8; font: 650 14px/1.45 "DejaVu Sans Mono", "Noto Sans CJK SC", monospace; }
 .learning-heading { container-type: inline-size; }
-.directory-hero { grid-template-columns: 1fr; }
-.directory-hero .intro-link { display: inline-block; margin-top: 12px; }
+.learning-hero .intro-link { display: inline-block; margin-top: 12px; }
 .learning-hero h1 {
   margin: 0;
   font: 750 clamp(24px, 10cqi, 58px)/1.16 "Noto Serif CJK SC", "Songti SC", serif;
   text-wrap: balance;
 }
 .learning-description { max-width: 34em; margin: 12px 0 0; color: #c2d8ce; font-size: 15px; line-height: 1.72; }
-.first-step { padding: 15px 18px; border: 1px solid #547166; border-radius: 13px; background: #173a32; }
-.first-step h2 { margin: 0 0 8px; color: #c2d8ce; font-size: 14px; font-weight: 650; }
-.first-step .start-entry { display: inline-block; color: #e4fae8; font-size: 17px; line-height: 1.45; font-weight: 750; }
-.first-step .start-entry:hover { color: #b8e6cb; }
-.first-step p { margin: 8px 0; color: #e1eee5; font-size: 13px; line-height: 1.65; }
 .intro-link { color: #b8e6cb; font-size: 13px; font-weight: 650; }
 .landing-section { margin-top: clamp(27px, 5vw, 52px); }
 .landing-section h2 { margin: 0 0 12px; font: 750 clamp(22px, 3.5vw, 31px)/1.3 "Noto Serif CJK SC", "Songti SC", serif; }
@@ -190,17 +171,15 @@ figure img { display: block; width: 100%; height: auto; border-radius: 12px; }
 figcaption { margin-top: 8px; }
 .learning-resources { margin-top: 24px; padding: 16px 0; border-top: 1px solid var(--landing-border); font-size: 14px; }
 .learning-page a:focus-visible { outline: 2px solid var(--landing-accent); outline-offset: 3px; }
-.first-step a:focus-visible { outline-color: #b8e6cb; }
 
 .task-landing .learning-hero {
-  gap: clamp(18px, 4vw, 38px);
   padding: clamp(22px, 3.5vw, 36px);
 }
 .task-landing .learning-hero h1 { font-size: clamp(25px, 3.4vw, 40px); }
 .task-landing .landing-section { margin-top: clamp(24px, 3.5vw, 36px); }
 .task-landing .landing-section h2 { font-size: clamp(21px, 2.5vw, 25px); }
 @media (max-width: 700px) {
-  .learning-hero { grid-template-columns: 1fr; border-radius: 16px; }
+  .learning-hero { border-radius: 16px; }
   .learning-entries .entry-with-description { grid-template-columns: 1fr auto; gap: 3px 8px; }
   .entry-explanation { grid-row: 2; }
   .entry-with-description .entry-arrow { grid-area: 1 / 2 / span 2 / 3; }
