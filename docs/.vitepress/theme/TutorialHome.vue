@@ -48,14 +48,14 @@ const roadmap = withBase('/decorative/tutorial_roadmap_readme.svg')
           <h2 id="part-title">按 Part 学习</h2>
           <p>六个 Part 从基础、机制实现走到系统优化和项目验证。</p>
         </div>
-        <ol class="part-grid">
+        <ol class="entry-list">
           <li v-for="part in parts" :key="part.number">
-            <a class="part-card" :href="withBase(part.href)">
-              <span class="part-number">Part {{ part.number }}</span>
-              <span class="part-info">
+            <a class="entry-link" :href="withBase(part.href)">
+              <span class="entry-label">
+                <span class="part-number">Part {{ part.number }}</span>
                 <span class="entry-title">{{ part.title }}</span>
-                <span class="entry-description">{{ part.description }}</span>
               </span>
+              <span class="entry-description">{{ part.description }}</span>
               <span class="entry-arrow" aria-hidden="true">→</span>
             </a>
           </li>
@@ -67,9 +67,9 @@ const roadmap = withBase('/decorative/tutorial_roadmap_readme.svg')
           <h2 id="topic-title">按方向学习</h2>
           <p>每条导读把相关 Part 的小节、Notebook 和项目串成一条学习路线。</p>
         </div>
-        <ul class="topic-list">
+        <ul class="entry-list">
           <li v-for="topic in topics" :key="topic.href">
-            <a class="topic-link" :href="withBase(topic.href)">
+            <a class="entry-link" :href="withBase(topic.href)">
               <span class="entry-title">{{ topic.title }}</span>
               <span class="entry-description">{{ topic.description }}</span>
               <span class="entry-arrow" aria-hidden="true">→</span>
@@ -153,32 +153,41 @@ const roadmap = withBase('/decorative/tutorial_roadmap_readme.svg')
 .hero-action-primary { color: #17352b; background: #b8e6cb; border-color: #b8e6cb; }
 .hero-action:hover { background: #294d44; }
 .hero-action-primary:hover { background: #d2f1dc; }
-.part-grid, .topic-list { padding: 0; margin: 0; list-style: none; }
 .home-section { margin-top: clamp(34px, 6vw, 76px); scroll-margin-top: calc(var(--vp-nav-height) + 20px); }
 .section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 16px; }
 .section-heading h2 { margin: 0; font: 750 clamp(23px, 3.2vw, 36px)/1.24 "Noto Serif CJK SC", "Songti SC", serif; }
 .section-heading p { margin: 0; color: var(--home-muted); font-size: 14px; line-height: 1.65; }
-.part-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-.part-card {
-  display: flex; align-items: center; gap: 13px; height: 100%; min-height: 86px;
-  padding: 13px 15px; background: var(--home-surface); border: 1px solid var(--home-border);
-  border-radius: 12px;
+.entry-list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  border: 1px solid var(--home-border);
+  border-radius: 15px;
+  background: var(--home-surface);
 }
+.entry-list li + li { border-top: 1px solid var(--home-border); }
+.entry-link {
+  display: grid;
+  grid-template-columns: minmax(14rem, .8fr) minmax(0, 1.2fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 55px;
+  padding: 12px 16px;
+}
+.entry-link:hover { background: var(--home-accent-soft); }
+.tutorial-home .entry-link:focus-visible { outline-offset: -3px; }
+.entry-label { display: flex; align-items: center; gap: 8px; }
 .part-number {
-  flex: none; padding: 6px 7px; border-radius: 6px; background: var(--home-accent-soft); color: var(--home-accent);
+  flex: none; padding: 4px 7px; border-radius: 6px; background: var(--home-accent-soft); color: var(--home-accent);
   font: 650 12px/1.35 "IBM Plex Mono", "DejaVu Sans Mono", monospace;
 }
-.part-info { display: grid; gap: 3px; }
 .entry-title { color: var(--home-ink); font-size: 15px; font-weight: 750; line-height: 1.45; }
 .entry-description { color: var(--home-muted); font-size: 13px; line-height: 1.65; }
-.entry-arrow { margin-left: auto; color: var(--home-accent); font-size: 18px; line-height: 1; }
-.part-card:hover, .topic-link:hover { background: var(--home-accent-soft); }
-.topic-list { overflow: hidden; background: var(--home-surface); border: 1px solid var(--home-border); border-radius: 15px; }
-.topic-list li + li { border-top: 1px solid var(--home-border); }
-.topic-link { display: grid; grid-template-columns: 10em minmax(0, 1fr) 1.2em; align-items: center; gap: 12px; min-height: 55px; padding: 12px 16px; }
+.entry-arrow { color: var(--home-accent); font-size: 18px; line-height: 1; }
 .text-link { display: inline-flex; gap: 7px; align-items: center; color: var(--home-accent); font-size: 14px; font-weight: 700; }
 .text-link:hover, .home-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.topic-list + .text-link { margin-top: 13px; }
+.entry-list + .text-link { margin-top: 13px; }
 .map-image { display: block; }
 .map-image img { display: block; width: 100%; height: auto; border-radius: 16px; }
 .home-footer { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 24px; padding: 20px 0; border-top: 1px solid var(--home-border); color: var(--home-muted); font-size: 14px; }
@@ -190,10 +199,10 @@ const roadmap = withBase('/decorative/tutorial_roadmap_readme.svg')
   .hero-description { font-size: 14px; }
   .hero-actions { margin-top: 20px; }
   .hero-action { min-width: 120px; flex: 1 0 auto; }
-  .part-grid { grid-template-columns: 1fr; }
-  .part-card { min-height: 68px; }
-  .topic-link { grid-template-columns: 1fr auto; gap: 2px 10px; }
-  .topic-link .entry-description { grid-row: 2; }
-  .topic-link .entry-arrow { grid-area: 1 / 2 / span 2 / 3; }
+}
+@media (max-width: 700px) {
+  .entry-link { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; }
+  .entry-link .entry-description { grid-row: 2; }
+  .entry-link .entry-arrow { grid-area: 1 / 2 / span 2 / 3; }
 }
 </style>
