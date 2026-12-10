@@ -161,22 +161,22 @@ export const architectureEvolutionTasks: readonly TopicTask[] = [
   },
   {
     number: 6,
-    title: "架构审计与选型",
-    goal: "模型名称和配置只能说明预期结构。实际模块、张量形状和运行记录才能支持比较。",
+    title: "核对并比较模型架构",
+    goal: "同一家族的两个模型可能用了不同的注意力或专家。配置写了什么，可以用代码里的模块和权重形状核对。",
     reading: [
       {
-        title: "代表模型与结构审计",
+        title: "代表模型的结构对比",
         href: "/topic_discussion/llm_architecture_evolution/08_representative_models.html",
-        description: "正文展示如何用配置与模块树识别结构选择，以及如何核对差异。",
+        description: "正文用注意力头和前馈网络举例，说明配置字段怎样对应到实际模块。",
       },
     ],
     practice: [
       {
         title: "Part 02 · 模型架构探索",
         href: "/02_PyTorch_Algorithms/61_Model_Architecture_Exploration.html",
-        description: "项目读取代表模型的配置和模块信息，记录观察到的结构及其约束。",
+        description: "Notebook 读取几个代表模型的配置和子模块，把实际使用的注意力和前馈结构放在一起比较。",
       },
     ],
-    completion: "审计记录能把配置、实际模块和对照证据对应起来，说明结论适用的模型与负载。",
+    completion: "能从配置和代码里核对一项结构，比如 KV 头数，并说清比较的是哪个模型版本、什么输入长度下看到的差异。",
   },
 ]

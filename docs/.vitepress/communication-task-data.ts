@@ -39,7 +39,7 @@ export const communicationTasks: readonly TopicTask[] = [
         description: "Notebook 用通信示例解释集合操作怎样汇总并分发结果。",
       },
     ],
-    completion: "能画出一次数据并行更新的同步点，并解释梯度归约的口径。",
+    completion: "能画出一次数据并行更新的同步点，并解释各卡的梯度最后是求和还是取平均。",
   },
   {
     number: 2,
@@ -113,7 +113,7 @@ export const communicationTasks: readonly TopicTask[] = [
   {
     number: 4,
     title: "专家并行与副本路由",
-    goal: "区分专家并行中的 token 派送和服务副本间的请求路由，观察两者各自的负载长尾。",
+    goal: "区分专家并行中的 token 派送和服务副本间的请求路由，观察少数专家或副本过载时，哪些步骤或请求会等得更久。",
     reading: [
       {
         title: "专家并行与通信热点",
@@ -169,13 +169,13 @@ export const communicationTasks: readonly TopicTask[] = [
   },
   {
     number: 6,
-    title: "组合并行与采用条件",
+    title: "比较多种并行组合",
     goal: "把容量、拓扑、恢复条件和测量结果放在一起比较组合并行。",
     reading: [
       {
         title: "并行基准与决策",
         href: "/topic_discussion/communication_parallelism/07_benchmark_and_parallel_decision.html",
-        description: "正文给出比较候选时应一致的负载、资源和证据口径。",
+        description: "正文说明怎样在相同模型、批次大小和设备条件下比较耗时、显存和恢复时间。",
       },
     ],
     practice: [
@@ -190,6 +190,6 @@ export const communicationTasks: readonly TopicTask[] = [
         description: "Notebook 结合场景约束比较多个策略。",
       },
     ],
-    completion: "能给出候选方案的采用门槛、失效条件和复测范围。",
+    completion: "能说明这套并行方案在哪种设备和训练规模下值得用，以及换了卡数、连接方式或负载后哪些结果需要重测。",
   },
 ]

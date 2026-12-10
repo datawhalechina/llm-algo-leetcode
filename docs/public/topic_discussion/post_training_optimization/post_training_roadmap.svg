@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="680" height="538" viewBox="0 0 680 538" role="img" aria-labelledby="title desc">
   <title id="title">后训练怎么选路线</title>
-  <desc id="desc">先复测失败，再判断是否需要训练。可以通过提示、检索或工具解决时，用同一批失败样本复测。需要训练时，根据示范、偏好反馈或可验证奖励选择监督微调、离线优化或在线优化。候选方案都要接受独立评测。学生蒸馏可单独开展。</desc>
+  <desc id="desc">路线从可重复的答错案例出发。相同案例可比较提示、检索、工具和训练。监督微调用示范，离线优化用已有的偏好反馈，在线优化用新生成答案的奖励。独立评测用于比较改进结果，蒸馏是单独的实验。</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M0 0L8 4L0 8Z" fill="#475569"/>

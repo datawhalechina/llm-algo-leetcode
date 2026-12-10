@@ -2,13 +2,13 @@
 layout: page
 sidebar: false
 title: 反向传播与训练机制
-description: 检查梯度怎样产生和汇合，参数怎样正确更新，以及训练状态何时驻留。
+description: 这条路线解释梯度怎样从损失传回参数，以及参数、梯度和激活何时占用显存。
 footer: false
 ---
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskEntry } from '../.vitepress/topic-task-data'
+import { topicTaskEntry, topicTaskSections } from '../.vitepress/topic-task-data'
 
 const folder = 'backpropagation_training_mechanism'
 
@@ -16,10 +16,10 @@ const page = {
   "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "基础支撑专题",
   "title": "反向传播与训练机制",
-  "description": "检查梯度怎样产生和汇合，参数怎样正确更新，以及训练状态何时驻留。",
+  "description": "这条路线解释梯度怎样从损失传回参数，以及参数、梯度和激活何时占用显存。",
   "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/backpropagation_training_mechanism/intro.html",
-  "next": [1, 3, 5].map(number => topicTaskEntry(folder, number)),
+  "sections": topicTaskSections(folder),
   "resources": [
     {
       "title": "实验环境与预检",
@@ -33,7 +33,7 @@ const page = {
   "map": {
     "src": "/topic_discussion/backpropagation_training_mechanism/backprop_training_roadmap.svg",
     "alt": "反向传播与训练机制学习地图",
-    "caption": "从计算图走到有效更新，再进入状态账本与内存取舍。"
+    "caption": "学习地图把计算图、参数更新和显存占用放在一次训练步的时间线上。"
   }
 }
 </script>

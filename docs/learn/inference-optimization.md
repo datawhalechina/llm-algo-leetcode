@@ -8,7 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskEntry } from '../.vitepress/topic-task-data'
+import { topicTaskEntry, topicTaskSections } from '../.vitepress/topic-task-data'
 
 const folder = 'inference_optimization'
 
@@ -16,10 +16,10 @@ const page = {
   parent: { title: '专题总览', href: '/learn/topics.html' },
   section: '跨 Part 学习路线',
   title: '推理优化',
-  description: '从一次请求出发，定位模型计算、缓存和调度中的等待，再在固定负载下验证优化收益。',
+  description: '这条路线用一次请求说明计算、缓存和调度中的等待来自哪里，并用相同请求比较优化前后的表现。',
   start: topicTaskEntry(folder, 0, '请求从排队到结束的时间线，给出了首词元延迟与生成间隔的测量边界。'),
   intro: '/topic_discussion/inference_optimization/intro.html',
-  next: [1, 2, 4, 6].map(number => topicTaskEntry(folder, number)),
+  sections: topicTaskSections(folder),
   resources: [
     { title: '推理实验环境与预检', href: '/topic_discussion/inference_optimization/quickstart.html' },
     { title: '推理实验资产表', href: '/topic_discussion/inference_optimization/experiment_assets.html' },

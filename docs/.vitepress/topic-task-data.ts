@@ -74,9 +74,48 @@ export function topicTaskEntry(folder: string, number: number, description?: str
   }
 }
 
+export function topicTaskSections(folder: string) {
+  const entries = getTopicTasks(folder)
+    .filter(task => task.number > 0)
+    .map(task => topicTaskEntry(folder, task.number))
+
+  return [{ title: '学习路线', entries }]
+}
+
 export function getNextTopicTask(task: TopicTaskPage): TaskEntry | undefined {
   const next = getTopicTask(task.folder, task.number + 1)
   if (next) {
     return { title: `下一任务 · ${next.title}`, href: topicTaskHref(next.folder, next.number) }
+  }
+}
+
+function crossTopicPath(task: TopicTaskPage, href: string) {
+  const path = href.split(/[?#]/, 1)[0]
+  if (path.startsWith('/topic_discussion/') && !path.startsWith(`/topic_discussion/${task.folder}/`)) {
+    return path
+  }
+}
+
+export function withTaskReturn(task: TopicTaskPage, entry: TaskEntry): TaskEntry {
+  if (!crossTopicPath(task, entry.href)) return entry
+
+  const anchor = entry.href.indexOf('#')
+  const target = anchor === -1 ? entry.href : entry.href.slice(0, anchor)
+  const fragment = anchor === -1 ? '' : entry.href.slice(anchor)
+  const query = new URLSearchParams({ fromTask: topicTaskHref(task.folder, task.number) })
+  return { ...entry, href: target + (target.includes('?') ? '&' : '?') + query + fragment }
+}
+
+export function getTaskReturn(query: string, relativePath: string) {
+  const source = new URLSearchParams(query).get('fromTask')
+  if (!source) return
+
+  const task = topicTaskPages.find(task => topicTaskHref(task.folder, task.number) === source)
+  if (!task) return
+
+  const path = '/' + relativePath.replace(/\.md$/, '.html')
+  const entries = [...task.reading, ...(task.practice ?? []), ...(task.choices ?? []), ...(task.optional ?? [])]
+  if (entries.some(entry => crossTopicPath(task, entry.href) === path)) {
+    return { href: source, number: task.number, topicTitle: task.topicTitle }
   }
 }

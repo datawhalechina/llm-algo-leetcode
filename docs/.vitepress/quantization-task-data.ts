@@ -115,11 +115,11 @@ export const quantizationTasks: readonly TopicTask[] = [
   },
   {
     number: 5,
-    title: "量化产物与执行路径验证",
+    title: "检查量化文件与实际运行精度",
     goal: "压缩后的文件大小只是一个结果。能否加载、配置是否匹配、目标后端实际用了什么执行路径，需要分别核对。",
     reading: [
       {
-        title: "第 06 章 · 产物与执行验证",
+        title: "第 06 章 · 检查模型文件与运行精度",
         href: "/topic_discussion/quantization_compression/06_deployment_and_benchmark_decision.html#task5-验证产物与真实执行路径",
         description: "这一小节解释怎样区分权重包、适配器和运行时配置的验证。",
       },
@@ -131,7 +131,7 @@ export const quantizationTasks: readonly TopicTask[] = [
         description: "项目核对权重来源、加载能力及质量，形成可用于后续比较的记录。",
       },
     ],
-    completion: "验证记录能追溯产物身份、目标配置、实际执行或回退原因。",
+    completion: "能说清用了哪份量化权重和哪套后端配置，并从运行日志确认是否走了低精度计算。如果发生回退，能指出触发原因。",
   },
   {
     number: 6,
@@ -156,6 +156,6 @@ export const quantizationTasks: readonly TopicTask[] = [
         description: "项目在固定请求下对比质量、延迟、吞吐和容量。",
       },
     ],
-    completion: "负载比较包含固定条件、质量与资源记录，以及采用、调整或拒绝的理由。",
+    completion: "能在同一批请求下比较量化前后的输出质量、耗时和显存，并说明哪种配置适合这批请求。",
   },
 ]

@@ -12,7 +12,7 @@ import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
 const page = {
   section: '按方向学习',
   title: '专题总览',
-  description: '先按要解决的问题选一条主路线。遇到前置知识缺口，可以回补基础；做具体工程或领域任务时，再按需选对应专题。',
+  description: '五条主路线覆盖模型架构与训练、后训练、推理、性能和算子。其他专题补充共同基础，或展开量化、部署等具体问题。',
   intro: '/topic_discussion/intro.html',
   introLabel: '查看完整专题导读',
   sections: [
@@ -20,10 +20,10 @@ const page = {
       title: '五条主学习路线',
       entries: [
         { title: '模型架构与训练', href: '/learn/model-architecture-and-training.html', description: '追踪 Transformer 前向、梯度与参数更新。' },
-        { title: '后训练优化', href: '/learn/post-training-optimization.html', description: '按示范、偏好或奖励选择更新方法，再独立评测。' },
+        { title: '后训练优化', href: '/learn/post-training-optimization.html', description: '比较示范、偏好和奖励三类训练信号，并用独立任务评测效果。' },
         { title: '推理优化', href: '/learn/inference-optimization.html', description: '定位请求的计算、缓存与调度开销。' },
-        { title: '性能优化', href: '/learn/performance-optimization.html', description: '建立基线、诊断瓶颈，再复测候选方案。' },
-        { title: '算子优化', href: '/learn/operator-optimization.html', description: '比较编译、内核与运行时改动的完整收益。' },
+        { title: '性能优化', href: '/learn/performance-optimization.html', description: '解释时间和显存花在哪里，并比较改动前后的表现。' },
+        { title: '算子优化', href: '/learn/operator-optimization.html', description: '比较编译、内核与运行时改动对正确性、耗时和显存读写的影响。' },
       ],
     },
     {
@@ -39,7 +39,7 @@ const page = {
         { title: '量化与压缩', href: '/learn/quantization-compression.html', description: '比较低精度表示的误差、容量和执行条件。' },
         { title: '通信与并行', href: '/learn/communication-parallelism.html', description: '查看多设备切分、同步等待和扩展代价。' },
         { title: '数据工程与模型评测', href: '/learn/data-engineering.html', description: '准备可追溯的数据并用独立任务评测。' },
-        { title: '模型部署与异构执行', href: '/learn/deployment-heterogeneous.html', description: '检查产物、运行时、目标设备与回退条件。' },
+        { title: '模型部署与异构执行', href: '/learn/deployment-heterogeneous.html', description: '说明模型如何在不同设备和后端上运行，以及异常时如何切回旧版本。' },
       ],
     },
     {
@@ -54,7 +54,7 @@ const page = {
   map: {
     src: '/topic_discussion/topic_discussion_overview.svg',
     alt: '五条主路线、支撑专题与综合项目的关系',
-    caption: '从主路线选目标，再按需选用支撑专题和综合项目。',
+    caption: '图中标出五条主路线与基础专题、工程专题和综合项目之间的联系。',
   },
 }
 </script>

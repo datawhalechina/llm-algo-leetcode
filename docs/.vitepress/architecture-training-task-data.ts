@@ -64,7 +64,7 @@ export const architectureTrainingTasks: readonly TopicTask[] = [
       {
         title: "架构演进 · MoE 与稀疏容量",
         href: "/topic_discussion/llm_architecture_evolution/09_moe_sparsity_evolution.html",
-        description: "正文解释专家路由、容量溢出和负载长尾。",
+        description: "正文解释 token 怎样分给各个专家，专家收满时会发生什么，以及分配不均为何让部分设备等待。",
       },
     ],
     practice: [

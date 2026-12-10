@@ -1,5 +1,5 @@
 import { defineRoutes } from 'vitepress'
-import { getNextTopicTask, topicSlug, topicTaskPages } from '../../.vitepress/topic-task-data'
+import { getNextTopicTask, topicSlug, topicTaskPages, withTaskReturn } from '../../.vitepress/topic-task-data'
 import type { TaskEntry } from '../../.vitepress/topic-task-data'
 
 export default defineRoutes({
@@ -7,12 +7,12 @@ export default defineRoutes({
   paths() {
     return topicTaskPages.map(task => {
       const topic = topicSlug(task.folder)
-      const [start, ...remaining] = task.reading
+      const linkReading = (links: readonly TaskEntry[]) => links.map(link => withTaskReturn(task, link))
+      const [start, ...relatedReading] = linkReading(task.reading)
       const sections: { title: string; entries: readonly TaskEntry[] }[] = []
-      if (remaining.length) sections.push({ title: '正文续篇', entries: remaining })
-      if (task.practice?.length) sections.push({ title: '练习', entries: task.practice })
-      if (task.choices?.length) sections.push({ title: '按情况选择', entries: task.choices })
-      if (task.optional?.length) sections.push({ title: '参考资料', entries: task.optional })
+      if (task.practice?.length) sections.push({ title: '练习', entries: linkReading(task.practice) })
+      if (task.choices?.length) sections.push({ title: '按情况选择', entries: linkReading(task.choices) })
+      if (task.optional?.length) sections.push({ title: '参考资料', entries: linkReading(task.optional) })
 
       const next = getNextTopicTask(task)
       return {
@@ -25,6 +25,7 @@ export default defineRoutes({
             description: task.goal,
             start,
             startLabel: '正文',
+            relatedReading,
             intro: `/learn/${topic}.html`,
             introLabel: '查看专题首页',
             sections,

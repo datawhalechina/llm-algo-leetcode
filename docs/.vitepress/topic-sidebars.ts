@@ -1,5 +1,5 @@
 import type { DefaultTheme } from 'vitepress/theme'
-import { getTopicTasks, topicSlug, topicTaskPages, topicTaskPath } from './topic-task-data'
+import { getTopicTasks, topicSlug, topicTaskPages, topicTaskPath, withTaskReturn } from './topic-task-data'
 
 const architecturePath = '/topic_discussion/llm_architecture_evolution/'
 
@@ -32,7 +32,7 @@ function taskSidebar(
       { text: '学习首页', link: '/learn/' + topicSlug(folder) },
       lesson('完整专题导读', 'intro'),
       ...getTopicTasks(folder).map(task => ({
-        ...group(topicTask(task.number, task.title), task.reading.map(({ title, href }) => [title, href])),
+        ...group(topicTask(task.number, task.title), task.reading.map(entry => [entry.title, withTaskReturn(task, entry).href])),
         link: topicTaskPath(folder, task.number),
       })),
       ...extraGroups.map(([label, pages]) => group(label, pages)),

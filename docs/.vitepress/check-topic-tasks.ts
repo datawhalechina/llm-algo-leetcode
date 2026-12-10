@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { getNextTopicTask, getTopicTasks, topicSlug, topicTaskHref, topicTaskPages } from './topic-task-data'
+import { getNextTopicTask, getTopicTasks, topicSlug, topicTaskHref, topicTaskPages, withTaskReturn } from './topic-task-data'
 
 export function checkTopicTasks(outDir: string, base: string) {
   const html = new Map<string, string>()
@@ -27,7 +27,7 @@ export function checkTopicTasks(outDir: string, base: string) {
   }
 
   const deployedHref = (href: string) => base + href.slice(1)
-  const hasLink = (page: string | undefined, href: string) => page?.includes(`href="${deployedHref(href)}"`)
+  const hasLink = (page: string | undefined, href: string) => page?.includes(`href="${deployedHref(href).replaceAll('&', '&amp;')}"`)
 
   for (const folder of new Set(topicTaskPages.map(task => task.folder))) {
     const numbers = getTopicTasks(folder).map(task => task.number)
@@ -49,9 +49,8 @@ export function checkTopicTasks(outDir: string, base: string) {
 
     const guideTable = readPage(guide)?.match(/<table\b[^>]*>[\s\S]*?<\/table>/)?.[0]
     if (!hasLink(guideTable, href)) failures.push(`${guide}: missing task link in the route table ${href}`)
-    if (task.number === 0 && !hasLink(readPage(home), href)) {
-      failures.push(`${home}: missing entry for Task 0`)
-    }
+    const homeContent = readPage(home)?.match(/<main\b[^>]*\bclass="learning-page"[^>]*>[\s\S]*?<\/main>/)?.[0]
+    if (!hasLink(homeContent, href)) failures.push(`${home}: missing visible Task ${task.number} link ${href}`)
     if (!hasLink(taskPage, href)) failures.push(`${owner}: missing sidebar link to this task`)
 
     const next = getNextTopicTask(task)
@@ -64,8 +63,9 @@ export function checkTopicTasks(outDir: string, base: string) {
     ]
     for (const link of links) {
       checkTarget(owner, link.href)
-      if (link.href.startsWith('/') && !hasLink(taskPage, link.href)) {
-        failures.push(`${owner}: missing rendered link ${link.href}`)
+      const { href: landingHref } = withTaskReturn(task, link)
+      if (landingHref.startsWith('/') && !hasLink(taskPage, landingHref)) {
+        failures.push(`${owner}: missing rendered link ${landingHref}`)
       }
     }
   }

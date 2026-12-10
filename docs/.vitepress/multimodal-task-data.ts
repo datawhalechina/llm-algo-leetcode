@@ -21,7 +21,7 @@ export const multimodalTasks: readonly TopicTask[] = [
       {
         title: "视觉表示问题链",
         href: "/topic_discussion/multimodal/walkthrough.html#图像怎样变成视觉表示",
-        description: "这一节从输入身份、处理条件和表示层面说明一次图像变换。",
+        description: "这一节用同一张图片说明尺寸和分块方式怎样改变输出的视觉特征。",
       },
     ],
     completion: "能追踪一张图的张量形状，说明分辨率变化带来的表示和计算差异。",
@@ -100,7 +100,7 @@ export const multimodalTasks: readonly TopicTask[] = [
       {
         title: "推理请求路径与指标",
         href: "/topic_discussion/inference_optimization/01_request_path_and_metrics.html",
-        description: "正文提供统一的请求阶段和测量口径，供对照图文请求中的额外工作。",
+        description: "正文说明排队、首词元和后续生成分别怎样计时，方便区分图文请求额外的图像处理耗时。",
       },
     ],
     completion: "能分开记录视觉输入与文本解码的成本，并指出缓存复用依赖的输入条件。",
@@ -132,18 +132,18 @@ export const multimodalTasks: readonly TopicTask[] = [
   },
   {
     number: 6,
-    title: "多模态候选交付",
+    title: "比较多模态部署方案",
     goal: "结合任务质量、服务性能、容量与后端兼容性比较候选。",
     reading: [
       {
         title: "多模态交付决策",
         href: "/topic_discussion/multimodal/06_multimodal_delivery_decision.html",
-        description: "正文说明哪些证据支持交付，以及如何记录降级和回归范围。",
+        description: "正文用准确率、延迟和显存比较方案，并说明哪些情况下需要降低输入规格或重新测试。",
       },
       {
-        title: "从分支证据到交付判断",
+        title: "怎样比较检测和图文模型的部署结果",
         href: "/topic_discussion/multimodal/walkthrough.html#分支内证据怎样形成交付判断",
-        description: "问题链解释各类任务的证据怎样合并成采用条件。",
+        description: "例子分别比较检测准确率和图文回答质量，再看延迟和显存能否满足运行要求。",
       },
     ],
     choices: [
@@ -153,6 +153,6 @@ export const multimodalTasks: readonly TopicTask[] = [
         description: "资产表列出质量验证和性能验证所用的样本及运行条件。",
       },
     ],
-    completion: "能给出候选的采用范围、失败条件和待补证据，并区分检测与 VLM 的验收口径。",
+    completion: "能用检测准确率或图文回答质量，结合延迟和显存，说明一个方案适合哪些任务、在哪些输入条件下会失败，以及还缺哪些测量。",
   },
 ]

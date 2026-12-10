@@ -115,7 +115,7 @@ export const operatorTasks: readonly TopicTask[] = [
         description: "练习把生成代码、资源信息和运行记录对应起来。",
       },
     ],
-    completion: "配置比较包括真实编译产物、相同口径的耗时、资源使用和输出验证。",
+    completion: "能核对每种配置实际生成的内核，用相同输入比较耗时和资源使用，并确认输出是否正确。",
   },
   {
     number: 5,
@@ -148,7 +148,7 @@ export const operatorTasks: readonly TopicTask[] = [
     goal: "内核局部变快后，复制、转置、同步或框架接口的开销仍会影响完整调用。",
     reading: [
       {
-        title: "集成、基准与采用判断",
+        title: "用同一批输入比较算子替换前后",
         href: "/topic_discussion/operator_optimization/07_integration_benchmarking_and_adoption.html",
         description: "正文从数值和接口约束走到组件比较，说明局部收益如何验证。",
       },

@@ -9,7 +9,7 @@ export const performanceTasks: readonly TopicTask[] = [
       {
         title: "明确优化目标与比较条件",
         href: "/topic_discussion/performance_optimization/01_performance_problem_and_benchmark.html",
-        description: "正文用训练步与服务请求解释什么是基线、测量边界和质量门槛。",
+        description: "正文用一次训练步和一条服务请求说明从哪里开始计时、测到哪里结束，以及怎样确认优化前后的输出质量可比。",
       },
     ],
     choices: [
@@ -24,7 +24,7 @@ export const performanceTasks: readonly TopicTask[] = [
         description: "用固定请求集区分首内容延迟、生成时间与请求结束。",
       },
     ],
-    completion: "基线记录包含固定负载、目标指标、质量约束和可复算的原始样本。",
+    completion: "一次基线测量说明用了哪些输入、比较哪些指标、输出应达到什么要求，并保留每次测到的数字。",
   },
   {
     number: 1,
@@ -71,7 +71,7 @@ export const performanceTasks: readonly TopicTask[] = [
       {
         title: "Part 02 · 约束到候选",
         href: "/02_PyTorch_Algorithms/PERF-CANDIDATE_Constraint_to_Candidate_and_Cost_Transfer.html",
-        description: "练习用已有证据筛选候选，写清改动影响的工作及新增代价。",
+        description: "练习用已有测量比较几种改法，记录每种改法减少了哪些工作，又增加了哪些开销。",
       },
     ],
     completion: "一个候选有现象、受限对象、可验证的解释，以及预计节省和增加的开销。",
@@ -84,7 +84,7 @@ export const performanceTasks: readonly TopicTask[] = [
       {
         title: "训练输入、状态与资源",
         href: "/topic_discussion/performance_optimization/03_training_memory_ledger.html",
-        description: "正文用训练状态账本连接显存峰值、计算重算和数据等待。",
+        description: "正文说明激活、梯度和优化器状态何时同时占用显存，以及重算或等数据会花多少时间。",
       },
     ],
     practice: [
@@ -114,7 +114,7 @@ export const performanceTasks: readonly TopicTask[] = [
         description: "练习用块数和引用关系解释请求驻留以及容量不足的代价。",
       },
     ],
-    completion: "推理对照说明请求分布、质量口径、延迟、吞吐和可接纳容量。",
+    completion: "能说清请求有多长、质量怎样检查，并比较延迟、每秒处理量和服务能同时接住的请求数。",
   },
   {
     number: 5,
@@ -124,17 +124,17 @@ export const performanceTasks: readonly TopicTask[] = [
       {
         title: "单项执行与验证",
         href: "/topic_discussion/performance_optimization/06_cost_model_and_production_decision.html",
-        description: "正文把实际执行、原始记录、配对比较和采用条件接起来。",
+        description: "正文说明如何确认新实现确实运行了，并用相同输入下的多次测量判断改动有没有收益。",
       },
     ],
     practice: [
       {
         title: "Part 02 · 配对基准与回归阈值",
         href: "/02_PyTorch_Algorithms/PERF-REGRESSION_Paired_Benchmark_and_Regression_Thresholds.html",
-        description: "练习对同一负载比较多轮结果，判断性能变化是否超出波动与回归门槛。",
+        description: "练习对同一负载比较多轮结果，判断耗时变化是否大于平时的波动，以及是否超过允许的退化幅度。",
       },
     ],
-    completion: "单项比较包含实际执行证据、配对结果、变动范围和质量检查。",
+    completion: "能确认新实现确实被调用，用同一批输入比较改动前后的多轮结果，并检查输出质量有没有下降。",
   },
   {
     number: 6,
@@ -151,14 +151,14 @@ export const performanceTasks: readonly TopicTask[] = [
       {
         title: "Part 02 · 策略相互作用",
         href: "/02_PyTorch_Algorithms/PERF-COMPOSITION_Strategy_Interaction_and_Bottleneck_Shift.html",
-        description: "练习用同口径结果分析组合是否有额外收益。",
+        description: "练习用同一批输入与同一计时范围比较单项和组合改动。",
       },
     ],
     optional: [
       {
         title: "Part 05 · 性能优化与回归项目",
         href: "/05_Integrated_Projects_and_Decisions/03_Performance_Optimization_Delivery/index.html",
-        description: "项目提供完整负载对照和回归验证的交付场景。",
+        description: "项目比较整个训练步优化前后的用时、显存和质量。",
       },
     ],
     completion: "组合方案与最佳可用单项的对照包含新增收益、代价、失败样本和回退理由。",

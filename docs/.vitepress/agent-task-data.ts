@@ -90,7 +90,7 @@ export const agentTasks: readonly TopicTask[] = [
       {
         title: "偏好数据与评测",
         href: "/02_PyTorch_Algorithms/50_Preference_Data_and_Evaluation.html",
-        description: "Notebook 展示如何先定义评测口径，再比较不同候选的结果。",
+        description: "Notebook 用相同的评分规则比较不同模型的回答。",
       },
     ],
     completion: "能用一份任务级记录区分生成质量问题、工具失败和服务耗时。",
@@ -115,13 +115,13 @@ export const agentTasks: readonly TopicTask[] = [
   },
   {
     number: 6,
-    title: "Agentic RL 与任务交付",
+    title: "Agentic RL 的训练与评测",
     goal: "把轨迹采样、环境反馈、奖励归因和独立任务评估连到可恢复的训练流程。",
     reading: [
       {
         title: "何时进入 Agentic RL",
         href: "/topic_discussion/agent/walkthrough.html#什么时候才进入-agentic-rl",
-        description: "这一节说明哪些前置证据支持开展训练，以及如何评价任务层面的收益。",
+        description: "这一节说明训练用到的工具记录和环境反馈，以及怎样用独立任务判断完成率有没有提高。",
       },
     ],
     practice: [
@@ -133,7 +133,7 @@ export const agentTasks: readonly TopicTask[] = [
       {
         title: "实验环境与验证顺序",
         href: "/topic_discussion/agent/experiment_assets.html#验证顺序",
-        description: "资产表区分可做的机制验证与仍需采集的系统证据。",
+        description: "实验表列出现有例子能验证什么，以及哪些完成率、执行耗时和资源数据还缺测量。",
       },
     ],
     completion: "能指出奖励来自哪些环境事件，以及如何用独立任务检查学到的行为。",

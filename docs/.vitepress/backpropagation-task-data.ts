@@ -188,6 +188,6 @@ export const backpropagationTasks: readonly TopicTask[] = [
         description: "项目展示如何从瓶颈归因得出候选和复测条件。",
       },
     ],
-    completion: "能记录一次采用判断所需的基线、误差容限和性能证据。",
+    completion: "能用同一批数据比较改动前后的梯度误差、单步耗时和峰值显存，并说明误差是否在可接受范围内。",
   },
 ]

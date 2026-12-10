@@ -30,7 +30,7 @@ export const inferenceTasks: readonly TopicTask[] = [
       href: topic + 'nano_vllm_request_walkthrough.html#request-entry',
       description: '源码说明请求如何进入引擎队列。',
     }],
-    completion: '一份基线记录包含请求工作量、时间边界、输出和失败状态，能够说明哪些样本参与每项统计。',
+    completion: '能用一次请求说明输入和输出有多长、从哪里开始计时、何时结束，以及超时的请求怎样计入统计。',
   },
   {
     number: 1,
@@ -149,7 +149,7 @@ export const inferenceTasks: readonly TopicTask[] = [
   {
     number: 6,
     title: '端到端复测与决策',
-    goal: '局部内核或单个请求变快，只是候选证据。整套配置能否采用，还取决于目标负载下的质量、延迟和资源开销。',
+    goal: '内核或单个请求变快后，整套服务的表现仍取决于目标请求下的输出质量、延迟和显存占用。',
     reading: [{
       title: '07 · 端到端基准与决策',
       href: topic + '07_benchmark_and_decision.html',
@@ -165,6 +165,6 @@ export const inferenceTasks: readonly TopicTask[] = [
       href: topic + '08_distributed_inference_and_parallelism.html',
       description: '需要突破单实例容量或吞吐时，这一章对照实例复制与跨卡切分的不同代价。',
     }],
-    completion: '完整记录包括配对条件、质量和服务指标、资源预算及采用理由，能说明结论适用于什么负载。',
+    completion: '能在同一批请求下比较两套配置的质量、延迟、吞吐和显存，并解释结果适用于什么请求长度和并发量。',
   },
 ]

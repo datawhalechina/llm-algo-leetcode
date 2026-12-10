@@ -1,6 +1,6 @@
 # 多模态与视觉推理（Multimodal and Vision Inference）
 
-图像编码之后可以进入目标检测，也可以进入视觉语言模型。Task 0 是共同基础，Task 1–2 讨论检测，Task 3–4 讨论图文输入和缓存，Task 5–6 比较两条分支各自需要的性能和交付证据。
+图像编码后的特征可用于目标检测，也可用于视觉语言模型。Task 0 介绍图像编码，Task 1–2 讨论检测，Task 3–4 讨论图文输入和缓存，Task 5–6 比较各自的输出质量、耗时和部署条件。
 
 ## 学习路线
 
@@ -12,7 +12,7 @@
 | Task 3 | 视觉特征怎样通过连接器进入语言模型上下文？ | [VLM 的视觉输入与融合](https://hugging-infra.datawhale.cc/learn/multimodal/task-3.html) |
 | Task 4 | 图像请求怎样改变输入准备、预填充、缓存和解码？ | [多模态请求与缓存](https://hugging-infra.datawhale.cc/learn/multimodal/task-4.html) |
 | Task 5 | 检测或 VLM 请求的延迟、显存与失败来自哪个阶段？ | [多模态性能归因](https://hugging-infra.datawhale.cc/learn/multimodal/task-5.html) |
-| Task 6 | 候选怎样同时通过质量、性能、容量和部署兼容门槛？ | [多模态候选交付](https://hugging-infra.datawhale.cc/learn/multimodal/task-6.html) |
+| Task 6 | 候选怎样同时通过质量、性能、容量和部署兼容门槛？ | [比较多模态部署方案](https://hugging-infra.datawhale.cc/learn/multimodal/task-6.html) |
 
 ## 按需查阅
 
