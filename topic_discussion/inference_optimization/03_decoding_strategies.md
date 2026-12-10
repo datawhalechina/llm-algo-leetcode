@@ -109,3 +109,5 @@ DFlash 关注一次提出一个候选块；DSpark 在并行主干之外加入轻
 - [EAGLE-3 论文](https://arxiv.org/abs/2503.01840)
 - [DFlash 论文](https://arxiv.org/abs/2602.06036)
 - [vLLM Speculators 算法指南](https://docs.vllm.ai/projects/speculators/en/latest/user_guide/algorithms/decision_guide/)
+- 先做[解码策略](../../02_PyTorch_Algorithms/21_Decoding_Strategies.ipynb)和[投机解码](../../02_PyTorch_Algorithms/23_Speculative_Decoding.ipynb)，用 [nano-vLLM 生成循环](./nano_vllm_request_walkthrough.md#generation-loop)对照普通生成。
+- 比较候选来源时，可选读[多词元预测](../../02_PyTorch_Algorithms/35_Multi_Token_Decoding.ipynb)、[特征草稿与候选树](../../02_PyTorch_Algorithms/INF-EAGLE_Feature_Drafter_and_Candidate_Tree.ipynb)和[并行起草](../../02_PyTorch_Algorithms/INF-PARALLEL-DRAFTING_DFlash_and_DSpark.ipynb)，再检查[动态候选与验证预算](../../02_PyTorch_Algorithms/INF-PROPOSAL_Dynamic_Proposal_and_Verification_Budget.ipynb)。

@@ -121,3 +121,4 @@ $$
 
 - [请求生命周期机制](../../02_PyTorch_Algorithms/INF-REQUEST-LIFECYCLE_Inference_Request_Lifecycle.md)：合法迁移、缺失指标与统计样本。
 - [Part 02 · 66：单卡推理测量基线](../../02_PyTorch_Algorithms/66_Inference_Performance_Comparison.md)：内容块时间、逐轮统计与基线可引用条件。
+- 源码对照：[nano-vLLM 请求入口](./nano_vllm_request_walkthrough.md#request-entry)。

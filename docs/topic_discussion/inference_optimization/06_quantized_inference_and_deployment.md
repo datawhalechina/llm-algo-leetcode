@@ -69,3 +69,5 @@ KV 分支随请求追加历史状态，要同时保存量化状态、缩放元�
 - [KV Cache 量化](../../02_PyTorch_Algorithms/54_KV_Cache_Quantization_Strategies.md)
 - [GPTQ 论文](https://arxiv.org/abs/2210.17323)
 - [AWQ 论文](https://arxiv.org/abs/2306.00978)
+- 按瓶颈选择练习。权重从 [W8A16](../../02_PyTorch_Algorithms/25_Quantization_W8A16.md)进入 [GPTQ／AWQ](../../02_PyTorch_Algorithms/40_GPTQ_and_AWQ_Weight_Quantization.md)。激活与计算可比较 [SmoothQuant](../../02_PyTorch_Algorithms/53_Activation_Quantization_and_SmoothQuant.md)和 [FP8](../../02_PyTorch_Algorithms/41_FP8_Runtime_Low_Precision_Paths.md)。源码可对照 [Mini-SGLang 低精度执行](./mini_sglang_cache_scheduling.md#quantized-execution)。
+- 先做[量化产物评估](../../02_PyTorch_Algorithms/82_Quantization_Artifact_Evaluation_Project.md)，再比较[量化部署](../../02_PyTorch_Algorithms/67_Quantized_Inference_and_Deployment.md)与[量化服务 Profile](../../02_PyTorch_Algorithms/83_Quantized_Serving_Profile_Benchmark.md)。

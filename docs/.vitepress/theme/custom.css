@@ -23,7 +23,7 @@
   padding-right: 16px;
 }
 
-/* 顶部保留两个学习入口，移动端沿用 VitePress 菜单。 */
+/* 站点标识和固定学习入口。 */
 :root {
   --vp-nav-height: 60px;
   --tutorial-nav-accent: #0e675d;
@@ -33,6 +33,34 @@
 .dark {
   --tutorial-nav-accent: #8cddc7;
   --tutorial-sidebar-active: #203d36;
+}
+
+.VPNavBarTitle .logo {
+  --vp-nav-logo-height: 24px;
+}
+
+.tutorial-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.15;
+}
+
+.tutorial-brand-name {
+  color: var(--vp-c-text-1);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.tutorial-brand-repo {
+  display: none;
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+@media (min-width: 960px) {
+  .tutorial-brand-repo { display: block; }
 }
 
 @media (min-width: 768px) {
@@ -57,6 +85,7 @@
 
   .VPNavBarMenu .VPNavBarMenuLink:is(:hover, .active) {
     border-color: var(--tutorial-nav-accent);
+    color: var(--tutorial-nav-accent);
   }
 
   .VPNavBarMenuLink:focus-visible {
@@ -78,9 +107,9 @@
 
 .VPSidebarItem.is-active > .item > .link {
   background: var(--tutorial-sidebar-active);
-  border-inline-start: 2px solid var(--tutorial-nav-accent);
-  border-radius: 4px;
-  padding-inline: 8px;
+  box-shadow: inset 2px 0 var(--tutorial-nav-accent);
+  border-radius: 5px;
+  padding-inline: 6px;
 }
 
 .VPSidebarItem.is-active > .item > .indicator {
@@ -89,7 +118,6 @@
 
 .VPSidebar .VPSidebarItem.is-active > .item > .link > .text {
   color: var(--tutorial-nav-accent);
-  white-space: normal !important;
 }
 
 .VPSidebar .topic-sidebar-title {
@@ -102,18 +130,17 @@
 }
 
 .VPSidebar .topic-task-label {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 5px;
   color: var(--vp-c-text-1);
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .VPSidebar .topic-task-number {
   color: var(--vp-c-text-2);
   font-weight: 450;
   white-space: nowrap;
-}
-
-.VPSidebar .VPSidebarItem .text:has(.topic-task-label) {
-  white-space: normal !important;
 }
 
 .VPSidebarItem.is-active > .item .topic-task-label {
@@ -229,9 +256,18 @@
 }
 
 @media (min-width: 960px) {
-  .VPSidebar {
-    padding: 10px 8px;
-    font-size: 12px;
+  .VPSidebarItem .link {
+    min-width: 0;
+    border-radius: 5px;
+    padding-inline: 6px;
+  }
+
+  .VPSidebarItem .link:hover {
+    background: var(--tutorial-sidebar-active);
+  }
+
+  .VPSidebarItem .item {
+    min-width: 0;
   }
 
   .VPSidebarItem.level-0 {
@@ -255,19 +291,22 @@
     margin-top: -4px !important;
   }
 
-  .VPSidebarItem .text {
-    font-size: 12px;
-    line-height: 1.35;
+  .VPSidebar .VPSidebarItem .text {
+    min-width: 0;
+    padding-block: 3px;
+    font-size: 13px;
+    line-height: 19px;
+    overflow-wrap: anywhere;
   }
 
-  .VPSidebarItem.level-1 .text,
-  .VPSidebarItem.level-2 .text,
-  .VPSidebarItem.level-3 .text,
-  .VPSidebarItem.level-4 .text,
-  .VPSidebarItem.level-5 .text {
-    padding-top: 2px;
-    padding-bottom: 2px;
-    line-height: 20px;
+  .VPSidebar .VPSidebarItem.level-0 > .item > .text,
+  .VPSidebar .VPSidebarItem.collapsible > .item > .text {
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  .VPSidebar .VPSidebarItem.has-active:not(.is-active) > .item > .text {
+    color: var(--tutorial-nav-accent);
   }
 
   .VPDocOutlineItem .text,
@@ -605,22 +644,20 @@
   .VPDoc.has-aside .aside-curtain {
     width: 190px;
   }
+}
 
-  .VPSidebarItem .item {
-    min-width: 0;
+@media (1280px <= width < 1440px) {
+  .VPDoc.has-aside .aside {
+    display: none;
   }
 
-  .VPSidebarItem .link {
-    min-width: 0;
-    flex: 1 1 auto;
-  }
-
-  .VPSidebarItem .text {
+  /* 复用 VitePress 的本页目录菜单，适配仍显示章节侧栏的桌面窗口。 */
+  .Layout .VPLocalNav:not(.empty) {
     display: block;
-    min-width: 0;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
+  }
+
+  .VPLocalNav:not(.has-sidebar) .VPLocalNavOutlineDropdown .items {
+    left: 32px;
   }
 }
 

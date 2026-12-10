@@ -3,21 +3,28 @@ import type { DefaultTheme } from 'vitepress/theme'
 const architecturePath = '/topic_discussion/llm_architecture_evolution/'
 
 const topicTask = (number: number | string, text: string) =>
-  `<span class="topic-task-label"><span class="topic-task-number">Task ${number} ·</span> ${text}</span>`
+  `<span class="topic-task-label"><span class="topic-task-number">Task ${number} ·</span> <span class="topic-task-name">${text}</span></span>`
 
 type Lesson = readonly [title: string, page: string]
 type Task = readonly [title: string, pages: string | readonly Lesson[], number?: number | string]
+type LessonGroup = readonly [title: string, pages: readonly Lesson[]]
 
 function taskSidebar(
   folder: string,
   title: string,
   tasks: readonly Task[],
   resources: readonly Lesson[],
+  extraGroups: readonly LessonGroup[] = [],
 ): DefaultTheme.SidebarItem[] {
   const base = '/topic_discussion/' + folder + '/'
   const lesson = (text: string, page: string): DefaultTheme.SidebarItem => ({
     text,
     link: page.startsWith('/') ? page : base + page,
+  })
+  const group = (text: string, pages: readonly Lesson[]): DefaultTheme.SidebarItem => ({
+    text,
+    collapsed: true,
+    items: pages.map(([name, page]) => lesson(name, page)),
   })
 
   return [{
@@ -29,13 +36,10 @@ function taskSidebar(
         const text = topicTask(number ?? index, label)
         return typeof pages === 'string'
           ? lesson(text, pages)
-          : { text, collapsed: true, items: pages.map(([name, page]) => lesson(name, page)) }
+          : group(text, pages)
       }),
-      {
-        text: '参考资料',
-        collapsed: true,
-        items: resources.map(([name, page]) => lesson(name, page)),
-      },
+      ...extraGroups.map(([label, pages]) => group(label, pages)),
+      group('参考资料', resources),
     ],
   }]
 }
@@ -52,40 +56,29 @@ const labResources: readonly Lesson[] = [
 const trainingMechanism = '/topic_discussion/backpropagation_training_mechanism/'
 
 export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
-  '/topic_discussion/inference_optimization/': [{
-    text: '推理优化',
-    items: [
-      { text: '学习首页', link: '/learn/inference-optimization' },
-      { text: '完整专题导读', link: '/topic_discussion/inference_optimization/intro' },
-      { text: '01. 请求链路与指标', link: '/topic_discussion/inference_optimization/01_request_path_and_metrics' },
-      { text: '02. 模型前向与计算执行', link: '/topic_discussion/inference_optimization/02_prefill_and_attention_kernel' },
-      { text: '03. 解码策略', link: '/topic_discussion/inference_optimization/03_decoding_strategies' },
-      { text: '04. KV Cache 表示、管理与复用', link: '/topic_discussion/inference_optimization/04_kv_cache_lifecycle_and_reuse' },
-      { text: '05. 服务预算、连续批处理与阶段调度', link: '/topic_discussion/inference_optimization/05_serving_scheduling_and_pd' },
-      { text: '06. 量化推理与部署', link: '/topic_discussion/inference_optimization/06_quantized_inference_and_deployment' },
-      { text: '07. 端到端基准与决策', link: '/topic_discussion/inference_optimization/07_benchmark_and_decision' },
-      { text: '08. 分布式推理与并行扩展', link: '/topic_discussion/inference_optimization/08_distributed_inference_and_parallelism' },
-      {
-        text: '教学引擎实践',
-        collapsed: true,
-        items: [
-          { text: 'nano-vLLM 请求跟踪', link: '/topic_discussion/inference_optimization/nano_vllm_request_walkthrough' },
-          { text: 'Mini-SGLang 缓存与执行', link: '/topic_discussion/inference_optimization/mini_sglang_cache_scheduling' }
-        ]
-      },
-      {
-        text: '参考资料',
-        collapsed: true,
-        items: [
-          { text: '问题链与图册', link: '/topic_discussion/inference_optimization/walkthrough' },
-          { text: '判断手册', link: '/topic_discussion/inference_optimization/casebook' },
-          { text: '术语表', link: '/topic_discussion/inference_optimization/glossary' },
-          { text: '实验环境与预检', link: '/topic_discussion/inference_optimization/quickstart' },
-          { text: '实验资产', link: '/topic_discussion/inference_optimization/experiment_assets' }
-        ]
-      }
+  '/topic_discussion/inference_optimization/': taskSidebar(
+    'inference_optimization',
+    '推理优化',
+    [
+      ['请求链路与测量基线', '01_request_path_and_metrics'],
+      ['模型前向与计算执行', '02_prefill_and_attention_kernel'],
+      ['解码与投机验证', '03_decoding_strategies'],
+      ['KV Cache 复用', '04_kv_cache_lifecycle_and_reuse'],
+      ['连续批处理与调度', '05_serving_scheduling_and_pd'],
+      ['低精度推理', '06_quantized_inference_and_deployment'],
+      ['端到端复测与决策', '07_benchmark_and_decision'],
     ],
-  }],
+    labResources.filter(([, page]) => page !== 'formula_reference'),
+    [
+      ['扩展阅读', [
+        ['分布式推理与并行扩展', '08_distributed_inference_and_parallelism'],
+      ]],
+      ['教学引擎实践', [
+        ['nano-vLLM 请求跟踪', 'nano_vllm_request_walkthrough'],
+        ['Mini-SGLang 缓存与执行', 'mini_sglang_cache_scheduling'],
+      ]],
+    ],
+  ),
   [architecturePath]: taskSidebar(
     'llm_architecture_evolution',
     '模型架构演进',
