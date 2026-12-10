@@ -1,47 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="940" viewBox="0 0 1500 940" role="img" aria-labelledby="title desc">
-<title id="title">推理优化：学习顺序、共同基线与资源选择</title><desc id="desc">Task0至Task6表示首次学习顺序，不表示所有优化必须依次启用。每阶段使用共同负载比较。实例复制分担不同请求，跨设备切分让同一实例协作执行；两者在建立基线和复测时按条件选择。</desc>
-<defs><marker id="a" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#52606d"/></marker></defs>
-<style>text{font:19px "Noto Sans CJK SC",sans-serif;fill:#17324d}.head{font-size:21px;font-weight:700}.title{font-size:28px;font-weight:700}.note{font-size:17px;fill:#475569}.edge{fill:none;stroke:#52606d;stroke-width:2.5;marker-end:url(#a)}</style>
-<rect width="1500" height="940" fill="#f7fafc"/>
-<text x="40" y="46" class="title">推理优化：学习顺序、共同基线与资源选择</text>
-<text x="40" y="85" class="note">实线表示首次学习顺序；各阶段的方案按瓶颈选择，不要求依次启用全部优化。</text>
-<rect x="40" y="145" width="310" height="110" rx="14" fill="#dbeafe" stroke="#829ab1" stroke-width="2"/>
-<text x="195" y="181" text-anchor="middle" class="head">Task0 · 请求基线</text>
-<text x="195" y="217" text-anchor="middle">请求事件 / 单并发测量</text>
-<path d="M350 200H410" class="edge"/>
-<rect x="410" y="145" width="310" height="110" rx="14" fill="#ecfdf5" stroke="#829ab1" stroke-width="2"/>
-<text x="565" y="181" text-anchor="middle" class="head">Task1 · 前向执行</text>
-<text x="565" y="217" text-anchor="middle">注意力 / FFN / 专家执行</text>
-<path d="M720 200H780" class="edge"/>
-<rect x="780" y="145" width="310" height="110" rx="14" fill="#dbeafe" stroke="#829ab1" stroke-width="2"/>
-<text x="935" y="181" text-anchor="middle" class="head">Task2 · 自回归与投机</text>
-<text x="935" y="217" text-anchor="middle">采样停止 / 接受与修正</text>
-<path d="M1090 200H1150" class="edge"/>
-<rect x="1150" y="145" width="310" height="110" rx="14" fill="#ecfdf5" stroke="#829ab1" stroke-width="2"/>
-<text x="1305" y="181" text-anchor="middle" class="head">Task3 · KV 管理与复用</text>
-<text x="1305" y="217" text-anchor="middle">物理块 / 引用 / 前缀</text>
-<path d="M1305 255V330H195V405" class="edge"/>
-<rect x="40" y="405" width="310" height="110" rx="14" fill="#ecfdf5" stroke="#829ab1" stroke-width="2"/>
-<text x="195" y="441" text-anchor="middle" class="head">Task4 · 多请求调度</text>
-<text x="195" y="477" text-anchor="middle">准入 / 连续组批 / 阶段预算</text>
-<rect x="600" y="405" width="310" height="110" rx="14" fill="#fef3c7" stroke="#829ab1" stroke-width="2"/>
-<text x="755" y="441" text-anchor="middle" class="head">Task5 · 低精度执行</text>
-<text x="755" y="477" text-anchor="middle">权重 / 激活与计算 / KV</text>
-<rect x="1150" y="405" width="310" height="110" rx="14" fill="#ede9fe" stroke="#829ab1" stroke-width="2"/>
-<text x="1305" y="441" text-anchor="middle" class="head">Task6 · 组合方案复测</text>
-<text x="1305" y="477" text-anchor="middle">质量 / SLO / 资源 / 失败</text>
-<path d="M350 460H600" class="edge"/>
-<path d="M910 460H1150" class="edge"/>
-<rect x="40" y="565" width="1420" height="90" rx="14" fill="#f1f5f9" stroke="#829ab1" stroke-width="2"/>
-<text x="750" y="601" text-anchor="middle" class="head">共同比较线：固定负载与质量要求</text>
-<text x="750" y="637" text-anchor="middle">每项机制与基线比较；将新增代价和单项结果放回目标负载，再判断整套配置是否采用。</text>
-<text x="40" y="705" class="head">执行资源：建立基线时和复测时都检查，不是 Task6 之后才进入的阶段</text>
-<rect x="40" y="740" width="680" height="160" rx="14" fill="#dbeafe" stroke="#829ab1" stroke-width="2"/>
-<text x="380" y="776" text-anchor="middle" class="head">请求压力超过实例能力，或需要服务隔离</text>
-<text x="380" y="812" text-anchor="middle">复制完整模型实例，分别接收请求并维护缓存</text>
-<text x="380" y="841" text-anchor="middle">通过请求路由分担压力，检查排队、热点与缓存局部性</text>
-<rect x="780" y="740" width="680" height="160" rx="14" fill="#fef3c7" stroke="#829ab1" stroke-width="2"/>
-<text x="1120" y="776" text-anchor="middle" class="head">模型或目标状态超出单卡容量</text>
-<text x="1120" y="812" text-anchor="middle">让一个实例跨设备切分模型或状态</text>
-<text x="1120" y="841" text-anchor="middle">检查每卡容量、通信、负载与同一请求的执行时间</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="467" viewBox="0 0 680 467" role="img" aria-labelledby="title desc">
+  <title id="title">推理优化怎么选路线</title>
+  <desc id="desc">Task 0 建立可比较的请求基线。Task 1 至 5 按已定位的问题选择模型前向、解码与缓存、服务调度或低精度推理。Task 6 用同一负载复测质量、延迟和资源。实例复制和跨卡切分可在建立基线或复测时比较。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #172033; }
+      .title { font-size: 30px; font-weight: 700; }
+      .label { font-size: 26px; font-weight: 700; }
+      .choice { font-size: 23px; font-weight: 650; }
+      .caption { font-size: 22px; fill: #475569; }
+      .node { stroke-width: 2; }
+      .line { fill: none; stroke: #475569; stroke-width: 2.4; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="680" height="467" rx="24" fill="#F8FAFC" data-layout-role="background"/>
+  <rect x="12" y="12" width="656" height="443" rx="18" fill="#FFFFFF" stroke="#CBD5E1" data-layout-role="panel"/>
+  <text x="32" y="52" class="title">推理优化怎么选路线</text>
+
+  <rect id="baseline" x="126" y="72" width="428" height="52" rx="12" class="node" fill="#E0F2FE" stroke="#0284C7"/>
+  <text x="340" y="106" class="label" text-anchor="middle">Task 0 · 建立请求基线</text>
+  <path data-source="baseline" data-target="choices" d="M340 124V158" class="line"/>
+
+  <rect id="choices" x="28" y="158" width="624" height="188" rx="14" fill="#F8FAFC" stroke="#94A3B8" data-layout-role="panel"/>
+  <text x="340" y="193" class="label" text-anchor="middle">按当前瓶颈选学</text>
+
+  <rect x="48" y="208" width="282" height="49" rx="10" class="node" fill="#E0F2FE" stroke="#0284C7"/>
+  <text x="189" y="240" class="choice" text-anchor="middle">Task 1 · 模型前向</text>
+  <rect x="350" y="208" width="282" height="49" rx="10" class="node" fill="#F3EDFF" stroke="#7C3AED"/>
+  <text x="491" y="240" class="choice" text-anchor="middle">Task 2–3 · 解码与缓存</text>
+  <rect x="48" y="276" width="282" height="49" rx="10" class="node" fill="#FFF7ED" stroke="#C2410C"/>
+  <text x="189" y="308" class="choice" text-anchor="middle">Task 4 · 服务调度</text>
+  <rect x="350" y="276" width="282" height="49" rx="10" class="node" fill="#DCFCE7" stroke="#15803D"/>
+  <text x="491" y="308" class="choice" text-anchor="middle">Task 5 · 低精度推理</text>
+
+  <path data-source="choices" data-target="benchmark" d="M340 346V374" class="line"/>
+  <rect id="benchmark" x="126" y="374" width="428" height="52" rx="12" class="node" fill="#DCFCE7" stroke="#15803D"/>
+  <text x="340" y="408" class="label" text-anchor="middle">Task 6 · 用同一负载复测</text>
+  <text x="340" y="447" class="caption" text-anchor="middle">资源不足时，按需比较实例复制与跨卡切分</text>
 </svg>

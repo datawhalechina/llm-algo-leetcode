@@ -33,7 +33,7 @@ const page = {
   map: {
     src: '/topic_discussion/inference_optimization/inference_optimization_roadmap.svg',
     alt: '推理优化学习顺序与共同测量基线',
-    caption: '先建立可比较的请求基线，再根据瓶颈进入计算、生成、缓存和调度。完整的 Task 0–6 对照表见导读。',
+    caption: '请求基线用于比较前向、解码、缓存、调度和低精度执行。各项改动最后都回到同一负载复测。',
   },
 }
 </script>
