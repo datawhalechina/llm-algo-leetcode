@@ -1,61 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="820" viewBox="0 0 1280 820" role="img" aria-labelledby="title desc">
-  <title id="title">后训练优化路线图</title>
-  <desc id="desc">目标诊断后，监督数据与参数方案经训练控制形成SFT基线，已有合适指令模型可先复测。基线可直接进入独立评测；需要继续更新时按反馈选择离线或在线分支。右侧独立学生扩展从冻结教师和共同学生起点比较蒸馏路线。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="538" viewBox="0 0 680 538" role="img" aria-labelledby="title desc">
+  <title id="title">后训练怎么选路线</title>
+  <desc id="desc">先复测失败，再判断是否需要训练。可以通过提示、检索或工具解决时，用同一批失败样本复测。需要训练时，根据示范、偏好反馈或可验证奖励选择监督微调、离线优化或在线优化。候选方案都要接受独立评测。学生蒸馏可单独开展。</desc>
   <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#475569"/></marker>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#475569"/>
+    </marker>
     <style>
-      .title{font-family:"Noto Sans CJK SC",sans-serif;font-size:30px;font-weight:700;fill:#172033}.subtitle{font-family:"Noto Sans CJK SC",sans-serif;font-size:16px;fill:#475569}
-      .phase{font-family:"Noto Sans CJK SC",sans-serif;font-size:14px;font-weight:700;fill:#64748B;letter-spacing:1px}.nodeTitle{font-family:"Noto Sans CJK SC",sans-serif;font-size:18px;font-weight:700;fill:#172033}
-      .copy{font-family:"Noto Sans CJK SC",sans-serif;font-size:14px;fill:#334155}.line{fill:none;stroke:#475569;stroke-width:2.3;marker-end:url(#arrow)}
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #172033; }
+      .title { font-size: 30px; font-weight: 700; }
+      .label { font-size: 26px; font-weight: 700; }
+      .choice { font-size: 24px; font-weight: 600; }
+      .branch { font-size: 22px; font-weight: 650; }
+      .note { font-size: 21px; fill: #475569; }
+      .node { stroke-width: 2; }
+      .line { fill: none; stroke: #475569; stroke-width: 2.4; marker-end: url(#arrow); }
     </style>
   </defs>
-  <rect width="1280" height="820" fill="#F8FAFC"/>
-  <rect x="36" y="28" width="1208" height="764" rx="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
-  <text x="76" y="76" class="title">后训练优化：阶段准入、反馈分流与采用决策</text>
-  <text x="76" y="106" class="subtitle">先复测已有模型或建立 SFT 基线；满足任务要求时直接评测，剩余失败再按反馈选择更新。</text>
 
-  <text x="76" y="150" class="phase">共同基础</text>
-  <rect id="diagnosis" x="76" y="170" width="244" height="106" rx="16" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
-  <text x="98" y="204" class="nodeTitle">目标诊断与阶段准入</text><text x="98" y="234" class="copy">失败证据 → 最小干预阶段</text><text x="98" y="258" class="copy">数据、反馈与评测门槛</text>
-  <rect id="supervision" x="380" y="170" width="244" height="106" rx="16" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
-  <text x="402" y="204" class="nodeTitle">监督数据与目标</text><text x="402" y="234" class="copy">数据契约、标签与监督词元</text><text x="402" y="258" class="copy">长度、截断与样本拼接</text>
-  <rect id="parameters" x="684" y="170" width="244" height="106" rx="16" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
-  <text x="706" y="204" class="nodeTitle">更新范围与参数适配</text><text x="706" y="234" class="copy">全参数 / LoRA / QLoRA</text><text x="706" y="258" class="copy">固定数据、步数与评测比较成本</text>
-  <path data-source="diagnosis" data-target="supervision" d="M320 223H380" class="line"/>
-  <path data-source="diagnosis" data-target="parameters" d="M198 170V158H806V170" class="line"/>
-  <rect id="baseline" x="380" y="300" width="548" height="80" rx="16" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
-  <text x="402" y="332" class="nodeTitle">训练形成 SFT 基线 / 复测已有指令模型</text>
-  <text x="402" y="358" class="copy">归约与有效更新 · 重载评测 · 检查点恢复</text>
-  <path data-source="supervision" data-target="baseline" d="M502 276V300" class="line"/>
-  <path data-source="parameters" data-target="baseline" d="M806 276V300" class="line"/>
-  <path data-source="diagnosis" data-target="baseline" d="M198 276V340H380" class="line"/>
-  <text x="210" y="320" class="copy">已有指令模型先复测</text>
+  <rect width="680" height="538" rx="24" fill="#F8FAFC" data-layout-role="background"/>
+  <rect x="12" y="12" width="656" height="514" rx="18" fill="#FFFFFF" stroke="#CBD5E1" data-layout-role="panel"/>
+  <text x="32" y="52" class="title">后训练怎么选路线</text>
 
-  <text x="1030" y="150" class="phase">独立学生扩展</text>
-  <rect id="student-start" x="1030" y="170" width="186" height="106" rx="16" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
-  <text x="1046" y="204" class="nodeTitle">教师与学生起点</text><text x="1046" y="234" class="copy">冻结教师与初始学生</text><text x="1046" y="258" class="copy">固定任务和评测条件</text>
+  <rect id="retest" x="210" y="69" width="260" height="48" rx="12" class="node" fill="#E0F2FE" stroke="#0284C7"/>
+  <text x="340" y="102" class="label" text-anchor="middle">复测失败样本</text>
+  <path data-source="retest" data-target="decision" d="M340 117V133" class="line"/>
 
-  <text x="76" y="416" class="phase">反馈分支</text>
-  <rect id="offline" x="76" y="440" width="260" height="116" rx="16" fill="#FFF7ED" stroke="#EA580C" stroke-width="2"/>
-  <text x="98" y="476" class="nodeTitle">离线 DPO / KTO</text><text x="98" y="506" class="copy">成对偏好或单条二元反馈</text><text x="98" y="532" class="copy">固定参考策略 → 离线更新</text>
-  <rect id="online" x="390" y="440" width="278" height="116" rx="16" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
-  <text x="412" y="476" class="nodeTitle">奖励构造与在线策略候选</text><text x="412" y="506" class="copy">奖励模型 / 验证器 + 在线采样</text><text x="412" y="532" class="copy">优势 → PPO / GRPO / RLOO</text>
-  <rect id="system" x="722" y="440" width="278" height="116" rx="16" fill="#F3E8FF" stroke="#9333EA" stroke-width="2"/>
-  <text x="744" y="476" class="nodeTitle">轨迹管理与在线训练交付</text><text x="744" y="506" class="copy">轨迹身份、策略版本与队列</text><text x="744" y="532" class="copy">权重同步、检查点与恢复</text>
-  <path data-source="baseline" data-target="offline" d="M420 380V396H206V440" class="line"/>
-  <path data-source="baseline" data-target="online" d="M650 380V420H529V440" class="line"/>
-  <path data-source="online" data-target="system" d="M668 498H722" class="line"/>
+  <rect id="decision" x="210" y="133" width="260" height="48" rx="12" class="node" fill="#E0F2FE" stroke="#0284C7"/>
+  <text x="340" y="166" class="label" text-anchor="middle">需要训练吗？</text>
+  <path data-source="decision" data-target="no-training" d="M272 181V199H170V226" class="line"/>
+  <path data-source="decision" data-target="training" d="M408 181V199H510V226" class="line"/>
+  <text x="157" y="219" class="branch" text-anchor="end">暂不训练</text>
+  <text x="523" y="219" class="branch">需要训练</text>
 
-  <rect id="student-distillation" x="1030" y="440" width="186" height="116" rx="16" fill="#F3E8FF" stroke="#9333EA" stroke-width="2"/>
-  <text x="1046" y="476" class="nodeTitle">独立学生蒸馏</text><text x="1046" y="506" class="copy">固定或学生在策略轨迹</text><text x="1046" y="532" class="copy">DISTILL-OPD → 88</text>
-  <path data-source="student-start" data-target="student-distillation" d="M1123 276V440" class="line"/>
+  <rect id="no-training" x="28" y="226" width="284" height="51" rx="12" class="node" fill="#E0F2FE" stroke="#0284C7"/>
+  <text x="170" y="259" class="choice" text-anchor="middle">改提示、补检索或接工具</text>
+  <path data-source="no-training" data-target="retest-with-fix" d="M170 277V306" class="line"/>
+  <rect id="retest-with-fix" x="28" y="306" width="284" height="52" rx="12" class="node" fill="#E0F2FE" stroke="#0284C7"/>
+  <text x="170" y="340" class="choice" text-anchor="middle">用同一批样本复测</text>
 
-  <rect id="evaluation" x="76" y="650" width="1140" height="82" rx="18" fill="#ECFDF5" stroke="#16A34A" stroke-width="2"/>
-  <text x="100" y="684" class="nodeTitle">独立评测、能力回归与采用决策</text>
-  <text x="100" y="713" class="copy">目标增益或质量保持 · 安全 · 鲁棒性 · 成本 · 失败切片 → 采用、调整或回滚</text>
-  <path data-source="baseline" data-target="evaluation" d="M928 340H1016V650" class="line"/>
-  <text x="990" y="414" text-anchor="end" class="copy">基线可直接评测</text>
-  <path data-source="offline" data-target="evaluation" d="M206 556V650" class="line"/>
-  <path data-source="system" data-target="evaluation" d="M861 556V650" class="line"/>
-  <path data-source="student-distillation" data-target="evaluation" d="M1123 556V650" class="line"/>
+  <rect id="training" x="368" y="226" width="284" height="51" rx="12" class="node" fill="#FFF7ED" stroke="#C2410C"/>
+  <text x="510" y="259" class="choice" text-anchor="middle">按手头的反馈选方法</text>
+  <path data-source="training" data-target="methods" d="M510 277V292" class="line"/>
+  <rect id="methods" x="368" y="292" width="284" height="111" rx="12" class="node" fill="#FFF7ED" stroke="#C2410C"/>
+  <text x="510" y="323" class="choice" text-anchor="middle">有示范 → 监督微调</text>
+  <text x="510" y="357" class="choice" text-anchor="middle">有偏好 → 离线优化</text>
+  <text x="510" y="391" class="choice" text-anchor="middle">新答案可评分 → 在线优化</text>
+
+  <path data-source="retest-with-fix" data-target="evaluation" d="M170 358V415H276V432" class="line"/>
+  <path data-source="methods" data-target="evaluation" d="M510 403V415H404V432" class="line"/>
+  <rect id="evaluation" x="141" y="432" width="398" height="50" rx="12" class="node" fill="#DCFCE7" stroke="#15803D"/>
+  <text x="340" y="466" class="label" text-anchor="middle">独立评测，决定是否采用</text>
+
+  <text x="340" y="511" class="note" text-anchor="middle">可选 · 用教师反馈蒸馏学生，同样做独立评测</text>
 </svg>

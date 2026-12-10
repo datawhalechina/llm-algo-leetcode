@@ -15,9 +15,9 @@ const page = {
   "title": "后训练优化",
   "description": "从想改变的模型行为出发，选择监督、偏好或奖励信号，再用独立评测检验改动。",
   "start": {
-    "title": "SFT 数据与损失",
-    "href": "/topic_discussion/post_training_optimization/01_sft_data_and_loss.html",
-    "description": "先看哪些词元参与监督，以及如何核对训练样本与损失。"
+    "title": "Task 0 · 目标诊断与阶段准入",
+    "href": "/topic_discussion/post_training_optimization/intro.html#task-0-readiness",
+    "description": "先复测失败，再判断提示、检索、工具或参数更新哪种方式适合。"
   },
   "intro": "/topic_discussion/post_training_optimization/intro.html",
   "next": [
@@ -49,8 +49,8 @@ const page = {
   ],
   "map": {
     "src": "/topic_discussion/post_training_optimization/post_training_roadmap.svg",
-    "alt": "后训练优化学习地图",
-    "caption": "路线图串起训练信号、更新方法与采用判断。"
+    "alt": "后训练路线图，从复测失败到选择改进办法，再做独立评测",
+    "caption": "先复测失败。需要训练时，再按手头的反馈选择方法。"
   }
 }
 </script>

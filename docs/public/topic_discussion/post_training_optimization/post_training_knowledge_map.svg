@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="878" viewBox="0 0 1280 878" role="img" aria-labelledby="title desc">
   <title id="title">后训练优化知识地图</title>
-  <desc id="desc">监督样本、偏好或二元反馈、奖励模型数据和在线轨迹分别对应学习信号、训练状态与独立检查。新增末行展示教师反馈和学生轨迹、蒸馏目标、独立学生产物及质量与成本比较；各行不是串行训练顺序。</desc>
+  <desc id="desc">监督样本、偏好或二元反馈、奖励模型数据和在线轨迹分别对应学习信号、训练状态与独立检查。末行展示教师反馈、蒸馏目标、学生产物及质量和成本比较。按方法选择一行，从左到右阅读。</desc>
   <defs>
     <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#64748B"/></marker>
     <style>
@@ -12,7 +12,7 @@
   <rect width="1280" height="878" fill="#F8FAFC"/>
   <rect x="36" y="28" width="1208" height="822" rx="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
   <text x="76" y="76" class="title">后训练知识地图：数据对象、学习信号、状态与证据</text>
-  <text x="76" y="106" class="subtitle">先识别训练消费的对象，再区分学习信号和运行状态；局部损失不能替代独立评测。</text>
+  <text x="76" y="106" class="subtitle">按方法选择一行，从左到右看用什么数据、怎样更新、要记录什么、最后怎么评测。</text>
 
   <text x="82" y="150" class="column">数据对象</text><text x="340" y="150" class="column">学习信号</text><text x="620" y="150" class="column">模型与系统状态</text><text x="926" y="150" class="column">独立证据</text>
 
