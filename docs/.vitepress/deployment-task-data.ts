@@ -3,13 +3,13 @@ import type { TopicTask } from './topic-task-data'
 export const deploymentTasks: readonly TopicTask[] = [
   {
     number: 0,
-    title: "部署候选与交付约定",
+    title: "模型文件与部署要求",
     goal: "认清可部署的模型候选包含哪些文件、版本与输入输出约定。",
     reading: [
       {
-        title: "模型产物与部署约定",
+        title: "模型文件、配置与运行要求",
         href: "/topic_discussion/deployment_heterogeneous/01_model_artifact_and_deployment_contract.html",
-        description: "正文说明怎样描述一个能被定位、加载和复测的候选。",
+        description: "正文说明怎样记录权重、配置和分词器版本，以便用同一份文件重新加载和测试。",
       },
     ],
     practice: [
@@ -99,7 +99,7 @@ export const deploymentTasks: readonly TopicTask[] = [
       {
         title: "可观测性、回归与发布",
         href: "/topic_discussion/deployment_heterogeneous/05_observability_regression_and_release.html",
-        description: "正文说明如何关联请求、模型产物、环境版本和发布前后的对照。",
+        description: "正文说明怎样把测试请求与模型文件、运行环境和发布前后的测量结果对应起来。",
       },
       {
         title: "基准设计与回归验证",
@@ -124,7 +124,7 @@ export const deploymentTasks: readonly TopicTask[] = [
       {
         title: "异构选择与成本决策",
         href: "/topic_discussion/deployment_heterogeneous/06_heterogeneous_selection_and_cost_decision.html",
-        description: "正文把技术门槛和使用成本放进同一份候选对照。",
+        description: "正文比较哪些方案能在目标设备上运行、质量和延迟是否达标，以及运行成本是多少。",
       },
     ],
     practice: [
@@ -136,7 +136,7 @@ export const deploymentTasks: readonly TopicTask[] = [
       {
         title: "量化产物评估项目",
         href: "/02_PyTorch_Algorithms/82_Quantization_Artifact_Evaluation_Project.html",
-        description: "Notebook 展示如何用产物兼容、质量和服务测量缩小候选范围。",
+        description: "Notebook 检查量化模型能否加载，并用输出质量和服务耗时比较可用方案。",
       },
     ],
     completion: "能写清影响结论的负载和成本假设，并指出哪些变化会让候选失去优势。",
@@ -144,7 +144,7 @@ export const deploymentTasks: readonly TopicTask[] = [
   {
     number: 6,
     title: "部署交付与回退条件",
-    goal: "把可执行配置、复测记录、降级和回滚条件整合成一份服务交付说明。",
+    goal: "这里说明如何记录服务配置和复测结果，以及服务异常时何时使用降级配置或切回旧版本。",
     reading: [
       {
         title: "推理服务综合项目",
@@ -156,7 +156,7 @@ export const deploymentTasks: readonly TopicTask[] = [
       {
         title: "单卡部署比较",
         href: "/02_PyTorch_Algorithms/72_Multi_Model_Deployment_Comparison.html",
-        description: "Notebook 在固定单卡环境中比较多个部署候选。",
+        description: "Notebook 在同一张 GPU 上比较几种部署方案的输出质量和服务性能。",
       },
       {
         title: "分布式推理项目",
@@ -164,6 +164,6 @@ export const deploymentTasks: readonly TopicTask[] = [
         description: "Notebook 展示多设备候选的部署与测量。",
       },
     ],
-    completion: "能从候选比较得出采用条件，并保留可执行的配置和恢复路径。",
+    completion: "能说明哪种配置适合当前请求量和设备，并记录怎样复跑测试、怎样切回原先的配置。",
   },
 ]

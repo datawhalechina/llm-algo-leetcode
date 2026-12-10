@@ -10,9 +10,9 @@
 | Task 1 | 局部计算结果怎样通过集合通信形成一致更新？ | [数据并行与一致更新](/learn/communication-parallelism/task-1.html) |
 | Task 2 | 训练状态从复制变为分片时，容量与通信成本怎样变化？ | [训练状态分片](/learn/communication-parallelism/task-2.html) |
 | Task 3 | 层、张量和序列切分怎样组织成可执行的设备网格？ | [模型内部切分与设备网格](/learn/communication-parallelism/task-3.html) |
-| Task 4 | 动态路由怎样分配 token 或请求并控制负载长尾？ | [专家并行与副本路由](/learn/communication-parallelism/task-4.html) |
+| Task 4 | token 或请求分配不均时，哪些设备或副本会拖慢整体？ | [专家并行与副本路由](/learn/communication-parallelism/task-4.html) |
 | Task 5 | 通信调用怎样进入关键路径，哪些部分能被计算覆盖？ | [通信剖析与计算重叠](/learn/communication-parallelism/task-5.html) |
-| Task 6 | 组合候选在什么容量、拓扑、恢复和收益证据下值得采用？ | [组合并行与采用条件](/learn/communication-parallelism/task-6.html) |
+| Task 6 | 组合候选在什么容量、拓扑、恢复和收益证据下值得采用？ | [比较多种并行组合](/learn/communication-parallelism/task-6.html) |
 
 ## 按需查阅
 

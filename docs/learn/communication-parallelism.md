@@ -33,7 +33,7 @@ const page = {
   "map": {
     "src": "/topic_discussion/communication_parallelism/communication_parallel_roadmap.svg",
     "alt": "通信与并行学习地图",
-    "caption": "从切分对象和通信原语进入对应并行方式，再检查扩展效果。"
+    "caption": "图中比较训练状态、模型内部计算和请求的切分方式，以及它们如何影响通信和多卡效率。"
   }
 }
 </script>

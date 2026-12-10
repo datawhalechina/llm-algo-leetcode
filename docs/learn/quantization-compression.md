@@ -2,7 +2,7 @@
 layout: page
 sidebar: false
 title: 量化与压缩
-description: 判断哪些状态适合低精度表示，并核对误差、质量与实际执行路径。
+description: 这条路线比较权重、激活和 KV Cache 的低精度表示，以及它们对模型质量、显存和运行速度的影响。
 footer: false
 ---
 
@@ -16,7 +16,7 @@ const page = {
   "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "横向工程专题",
   "title": "量化与压缩",
-  "description": "判断哪些状态适合低精度表示，并核对误差、质量与实际执行路径。",
+  "description": "这条路线比较权重、激活和 KV Cache 的低精度表示，以及它们对模型质量、显存和运行速度的影响。",
   "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/quantization_compression/intro.html",
   "sections": topicTaskSections(folder),
@@ -33,7 +33,7 @@ const page = {
   "map": {
     "src": "/topic_discussion/quantization_compression/quantization_strategy_map.svg",
     "alt": "量化与压缩路线图，从对象与误差出发，分训练与推理两条路线，最后验证效果",
-    "caption": "先确认要压哪一块，再按训练或推理目标选择方法。"
+    "caption": "图中按权重、激活和 KV Cache 列出量化方法，以及它们分别怎样影响训练和推理。"
   }
 }
 </script>
