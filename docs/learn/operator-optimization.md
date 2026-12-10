@@ -8,7 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskEntry } from '../.vitepress/topic-task-data'
+import { topicTaskEntry, topicTaskSections } from '../.vitepress/topic-task-data'
 
 const folder = 'operator_optimization'
 
@@ -19,8 +19,7 @@ const page = {
   "description": "从算子的数值语义和运行轨迹出发，选择图融合、内核实现或运行时改动。",
   "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/operator_optimization/intro.html",
-  "nextTitle": "按瓶颈选择入口",
-  "next": [1, 2, 4, 5, 6].map(number => topicTaskEntry(folder, number)),
+  "sections": topicTaskSections(folder),
   "resources": [
     {
       "title": "实验环境与预检",

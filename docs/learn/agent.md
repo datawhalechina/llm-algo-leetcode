@@ -8,7 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskEntry } from '../.vitepress/topic-task-data'
+import { topicTaskEntry, topicTaskSections } from '../.vitepress/topic-task-data'
 
 const folder = 'agent'
 
@@ -19,7 +19,7 @@ const page = {
   "description": "追踪模型调用、工具执行和上下文如何组成一个可观察、可评测的多步任务。",
   "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/agent/intro.html",
-  "next": [2, 3, 4, 6].map(number => topicTaskEntry(folder, number)),
+  "sections": topicTaskSections(folder),
   "resources": [
     {
       "title": "Agent 问题链",

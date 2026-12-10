@@ -8,7 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskEntry } from '../.vitepress/topic-task-data'
+import { topicTaskEntry, topicTaskSections } from '../.vitepress/topic-task-data'
 
 const folder = 'multimodal'
 
@@ -19,7 +19,7 @@ const page = {
   "description": "从图像表示分别进入目标检测和视觉语言推理，并核对任务质量与执行成本。",
   "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/multimodal/intro.html",
-  "next": [1, 3, 5, 6].map(number => topicTaskEntry(folder, number)),
+  "sections": topicTaskSections(folder),
   "resources": [
     {
       "title": "多模态问题链",

@@ -8,7 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskEntry } from '../.vitepress/topic-task-data'
+import { topicTaskEntry, topicTaskSections } from '../.vitepress/topic-task-data'
 
 const folder = 'backpropagation_training_mechanism'
 
@@ -19,7 +19,7 @@ const page = {
   "description": "检查梯度怎样产生和汇合，参数怎样正确更新，以及训练状态何时驻留。",
   "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/backpropagation_training_mechanism/intro.html",
-  "next": [1, 3, 5].map(number => topicTaskEntry(folder, number)),
+  "sections": topicTaskSections(folder),
   "resources": [
     {
       "title": "实验环境与预检",

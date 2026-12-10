@@ -8,7 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskEntry } from '../.vitepress/topic-task-data'
+import { topicTaskEntry, topicTaskSections } from '../.vitepress/topic-task-data'
 
 const folder = 'quantization_compression'
 
@@ -19,7 +19,7 @@ const page = {
   "description": "判断哪些状态适合低精度表示，并核对误差、质量与实际执行路径。",
   "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/quantization_compression/intro.html",
-  "next": [2, 3, 4, 5].map(number => topicTaskEntry(folder, number)),
+  "sections": topicTaskSections(folder),
   "resources": [
     {
       "title": "实验环境与预检",

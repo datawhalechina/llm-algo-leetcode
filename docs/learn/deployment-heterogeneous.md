@@ -8,7 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskEntry } from '../.vitepress/topic-task-data'
+import { topicTaskEntry, topicTaskSections } from '../.vitepress/topic-task-data'
 
 const folder = 'deployment_heterogeneous'
 
@@ -19,7 +19,7 @@ const page = {
   "description": "把模型产物、目标设备和执行后端接成可复测、可回退的部署方案。",
   "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/deployment_heterogeneous/intro.html",
-  "next": [1, 2, 5, 6].map(number => topicTaskEntry(folder, number)),
+  "sections": topicTaskSections(folder),
   "resources": [
     {
       "title": "实验环境与预检",

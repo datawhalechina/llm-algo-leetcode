@@ -8,7 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskEntry } from '../.vitepress/topic-task-data'
+import { topicTaskEntry, topicTaskSections } from '../.vitepress/topic-task-data'
 
 const folder = 'model_architecture_and_training'
 
@@ -19,7 +19,7 @@ const page = {
   "description": "从解码器前向出发，追踪预测怎样形成，以及损失怎样经过反向传播变成一次有效更新。",
   "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/model_architecture_and_training/intro.html",
-  "next": [1, 4, 5].map(number => topicTaskEntry(folder, number)),
+  "sections": topicTaskSections(folder),
   "resources": [
     {
       "title": "从模型结构到一次训练更新",

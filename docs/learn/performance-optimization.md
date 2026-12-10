@@ -8,7 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskEntry } from '../.vitepress/topic-task-data'
+import { topicTaskEntry, topicTaskSections } from '../.vitepress/topic-task-data'
 
 const folder = 'performance_optimization'
 
@@ -19,7 +19,7 @@ const page = {
   "description": "用可复现的负载定位时间、等待和显存瓶颈，并比较改动前后的完整结果。",
   "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/performance_optimization/intro.html",
-  "next": [1, 3, 4, 6].map(number => topicTaskEntry(folder, number)),
+  "sections": topicTaskSections(folder),
   "resources": [
     {
       "title": "测量与诊断方法",

@@ -8,7 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskEntry } from '../.vitepress/topic-task-data'
+import { topicTaskEntry, topicTaskSections } from '../.vitepress/topic-task-data'
 
 const folder = 'llm_architecture_evolution'
 
@@ -19,7 +19,7 @@ const page = {
   "description": "从仅解码器基线理解模型组件，再比较注意力、专家与记忆结构。",
   "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/llm_architecture_evolution/intro.html",
-  "next": [1, 3, 4, 5].map(number => topicTaskEntry(folder, number)),
+  "sections": topicTaskSections(folder),
   "resources": [
     {
       "title": "架构演进问题链",

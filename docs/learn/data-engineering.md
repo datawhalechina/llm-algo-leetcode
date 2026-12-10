@@ -8,7 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskEntry } from '../.vitepress/topic-task-data'
+import { topicTaskEntry, topicTaskSections } from '../.vitepress/topic-task-data'
 
 const folder = 'data_engineering'
 
@@ -19,7 +19,7 @@ const page = {
   "description": "为训练、检索和评测建立可追溯的数据，再用独立任务判断模型表现。",
   "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/data_engineering/intro.html",
-  "next": [2, 4, 5, 6].map(number => topicTaskEntry(folder, number)),
+  "sections": topicTaskSections(folder),
   "resources": [
     {
       "title": "数据工程问题链",

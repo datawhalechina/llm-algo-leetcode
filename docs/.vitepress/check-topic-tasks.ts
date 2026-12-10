@@ -49,9 +49,8 @@ export function checkTopicTasks(outDir: string, base: string) {
 
     const guideTable = readPage(guide)?.match(/<table\b[^>]*>[\s\S]*?<\/table>/)?.[0]
     if (!hasLink(guideTable, href)) failures.push(`${guide}: missing task link in the route table ${href}`)
-    if (task.number === 0 && !hasLink(readPage(home), href)) {
-      failures.push(`${home}: missing entry for Task 0`)
-    }
+    const homeContent = readPage(home)?.match(/<main\b[^>]*\bclass="learning-page"[^>]*>[\s\S]*?<\/main>/)?.[0]
+    if (!hasLink(homeContent, href)) failures.push(`${home}: missing visible Task ${task.number} link ${href}`)
     if (!hasLink(taskPage, href)) failures.push(`${owner}: missing sidebar link to this task`)
 
     const next = getNextTopicTask(task)

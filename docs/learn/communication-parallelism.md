@@ -8,7 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskEntry } from '../.vitepress/topic-task-data'
+import { topicTaskEntry, topicTaskSections } from '../.vitepress/topic-task-data'
 
 const folder = 'communication_parallelism'
 
@@ -19,7 +19,7 @@ const page = {
   "description": "理解模型、状态和请求怎么分到多个设备，并判断通信和等待的代价。",
   "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/communication_parallelism/intro.html",
-  "next": [1, 3, 5, 6].map(number => topicTaskEntry(folder, number)),
+  "sections": topicTaskSections(folder),
   "resources": [
     {
       "title": "实验环境与预检",

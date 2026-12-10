@@ -74,6 +74,14 @@ export function topicTaskEntry(folder: string, number: number, description?: str
   }
 }
 
+export function topicTaskSections(folder: string) {
+  const entries = getTopicTasks(folder)
+    .filter(task => task.number > 0)
+    .map(task => topicTaskEntry(folder, task.number))
+
+  return [{ title: '学习路线', entries }]
+}
+
 export function getNextTopicTask(task: TopicTaskPage): TaskEntry | undefined {
   const next = getTopicTask(task.folder, task.number + 1)
   if (next) {

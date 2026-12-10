@@ -8,7 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskEntry } from '../.vitepress/topic-task-data'
+import { topicTaskEntry, topicTaskSections } from '../.vitepress/topic-task-data'
 
 const folder = 'post_training_optimization'
 
@@ -19,7 +19,7 @@ const page = {
   "description": "从想改变的模型行为出发，选择监督、偏好或奖励信号，再用独立评测检验改动。",
   "start": topicTaskEntry(folder, 0, '一组复现的失败样本用于比较提示、检索、工具和参数更新。'),
   "intro": "/topic_discussion/post_training_optimization/intro.html",
-  "next": [1, 2, 3, 4, 6].map(number => topicTaskEntry(folder, number)),
+  "sections": topicTaskSections(folder),
   "resources": [
     {
       "title": "实验环境与预检",
