@@ -135,14 +135,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
   [trainingMechanism]: taskSidebar(
     'backpropagation_training_mechanism',
     '反向传播与训练机制',
-    [
-      ['训练闭环与梯度信号', '01_training_loop_and_computation_graph'],
-      ['计算图与局部反向', '02_autograd_and_transformer_backward', '1–2'],
-      ['损失归约与有效更新', '03_loss_reduction_gradient_accumulation_effective_update', 3],
-      ['训练状态生命周期', '04_training_state_lifecycle', 4],
-      ['重算、搬运与驻留', '05_checkpointing_and_offload', 5],
-      ['正确性与性能证据', '06_correctness_and_performance_evidence', 6],
-    ],
+    [0, 1, 2, 3, 4, 5, 6],
     labResources,
   ),
   '/topic_discussion/quantization_compression/': taskSidebar(
@@ -157,15 +150,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
   '/topic_discussion/communication_parallelism/': taskSidebar(
     'communication_parallelism',
     '通信与并行',
-    [
-      ['多卡约束、切分与拓扑', '01_why_parallel_and_communication'],
-      ['数据并行与集合通信', '02_data_parallel_and_synchronization'],
-      ['训练状态分片', '03_state_sharding_and_zero'],
-      ['模型切分与设备网格', '04_pipeline_and_tensor_parallel'],
-      ['专家并行与副本路由', '05_expert_parallel_and_communication_hotspots'],
-      ['通信调度、剖析与重叠', '06_communication_profiling_and_overlap'],
-      ['并行组合与采用决策', '07_benchmark_and_parallel_decision'],
-    ],
+    [0, 1, 2, 3, 4, 5, 6],
     labResources,
   ),
   '/topic_discussion/data_engineering/': taskSidebar(

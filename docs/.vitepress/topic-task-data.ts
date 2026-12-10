@@ -1,3 +1,5 @@
+import { communicationTasks } from './communication-task-data'
+import { backpropagationTasks } from './backpropagation-task-data'
 import { quantizationTasks } from './quantization-task-data'
 import { architectureEvolutionTasks } from './architecture-evolution-task-data'
 import { architectureTrainingTasks } from './architecture-training-task-data'
@@ -41,6 +43,8 @@ export const topicTaskPages: readonly TopicTaskPage[] = [
   ...architectureTrainingTasks.map(task => ({ ...task, folder: 'model_architecture_and_training', topicTitle: '模型架构与训练' })),
   ...architectureEvolutionTasks.map(task => ({ ...task, folder: 'llm_architecture_evolution', topicTitle: '模型架构演进' })),
   ...quantizationTasks.map(task => ({ ...task, folder: 'quantization_compression', topicTitle: '量化与压缩' })),
+  ...backpropagationTasks.map(task => ({ ...task, folder: 'backpropagation_training_mechanism', topicTitle: '反向传播与训练机制' })),
+  ...communicationTasks.map(task => ({ ...task, folder: 'communication_parallelism', topicTitle: '通信与并行' })),
   ...inferenceTasks.map(task => ({ ...task, folder: 'inference_optimization', topicTitle: '推理优化' })),
   ...postTrainingTasks.map(task => ({ ...task, folder: 'post_training_optimization', topicTitle: '后训练优化' })),
 ]
