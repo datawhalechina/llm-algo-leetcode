@@ -17,7 +17,7 @@ const page = {
   "start": {
     "title": "定义问题并建立基线",
     "href": "/topic_discussion/performance_optimization/01_performance_problem_and_benchmark.html",
-    "description": "先固定输入、环境和测量口径，记录能稳定复现的现象。"
+    "description": "先固定输入与测量条件，再按训练或推理选择基线练习。"
   },
   "intro": "/topic_discussion/performance_optimization/intro.html",
   "next": [
@@ -55,7 +55,7 @@ const page = {
   "map": {
     "src": "/topic_discussion/performance_optimization/performance_optimization_roadmap.svg",
     "alt": "性能优化学习地图",
-    "caption": "从基线进入诊断分支，再回到端到端复测。"
+    "caption": "训练和推理共用测量与诊断方法，单项复测后再比较组合收益。"
   }
 }
 </script>
