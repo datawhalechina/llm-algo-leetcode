@@ -1,3 +1,4 @@
+import { architectureTrainingTasks } from './architecture-training-task-data'
 import { operatorTasks } from './operator-task-data'
 import { performanceTasks } from './performance-task-data'
 import { inferenceTasks } from './inference-task-data'
@@ -35,6 +36,7 @@ export const topicTaskHref = (folder: string, number: number) => topicTaskPath(f
 export const topicTaskPages: readonly TopicTaskPage[] = [
   ...performanceTasks.map(task => ({ ...task, folder: 'performance_optimization', topicTitle: '性能优化' })),
   ...operatorTasks.map(task => ({ ...task, folder: 'operator_optimization', topicTitle: '算子优化' })),
+  ...architectureTrainingTasks.map(task => ({ ...task, folder: 'model_architecture_and_training', topicTitle: '模型架构与训练' })),
   ...inferenceTasks.map(task => ({ ...task, folder: 'inference_optimization', topicTitle: '推理优化' })),
   ...postTrainingTasks.map(task => ({ ...task, folder: 'post_training_optimization', topicTitle: '后训练优化' })),
   {

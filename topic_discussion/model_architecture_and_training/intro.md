@@ -6,9 +6,7 @@
 
 ## Task 0 · 从前向走到损失
 
-1. 读模型架构演进的 [01 解码器主干](../llm_architecture_evolution/01_transformer_decoder.md)，找出输入、隐状态和词表分数。
-2. 在[从模型结构到一次训练更新](./walkthrough.md)里继续跟踪同一批序列，看看哪些预测位置有目标、哪些位置参与损失。
-3. 想动手核对，做 [Part 00 · 12 最小训练接口](../../00_Prerequisites/12_PyTorch_Minimal_Training_Interface.ipynb)，跟踪输出、损失和参数变化。
+这一步连接两个专题：架构演进说明解码器如何得到预测，训练问题链说明哪些预测位置进入损失。
 
 ## 学习路线
 
@@ -16,13 +14,13 @@
 
 | 任务 | 解决什么问题 | 学习入口 |
 |:---|:---|:---|
-| Task 0 | 模型怎样得到预测，预测怎样变成损失？ | [从前向走到损失](#task-0-forward-and-loss) |
-| Task 1 | 注意力怎样读取历史，哪些位置可以参与？ | [注意力表示](../llm_architecture_evolution/04_attention_evolution.md) |
-| Task 2 | 哪些参数参与每个词元的计算，专家机制又怎样改变它？ | [前馈网络](../llm_architecture_evolution/07_mlp_ffn_evolution.md) · [MoE](../llm_architecture_evolution/09_moe_sparsity_evolution.md) |
-| Task 3 | 把历史压进递推状态后，模型还能读出什么？ | [线性注意力、SSM 与混合记忆](../llm_architecture_evolution/10_linear_attention_ssm_and_hybrid.md) |
-| Task 4 | 梯度沿哪些依赖传回，需要保留哪些前向结果？ | [自动求导与 Transformer 反向](../backpropagation_training_mechanism/02_autograd_and_transformer_backward.md) |
-| Task 5 | 多个微批次的梯度怎样合成一次参数更新？ | [损失归约与有效更新](../backpropagation_training_mechanism/03_loss_reduction_gradient_accumulation_effective_update.md) |
-| Task 6 | 重算和卸载能省多少显存，要多付出多少计算或搬运？ | [检查点与卸载](../backpropagation_training_mechanism/05_checkpointing_and_offload.md) |
+| Task 0 | 模型怎样得到预测，预测怎样变成损失？ | [从前向走到损失](https://hugging-infra.datawhale.cc/learn/model-architecture-and-training/task-0.html) |
+| Task 1 | 注意力怎样读取历史，哪些位置可以参与？ | [注意力、位置与历史读取](https://hugging-infra.datawhale.cc/learn/model-architecture-and-training/task-1.html) |
+| Task 2 | 哪些参数参与每个词元的计算，专家机制又怎样改变它？ | [前馈网络与稀疏专家](https://hugging-infra.datawhale.cc/learn/model-architecture-and-training/task-2.html) |
+| Task 3 | 把历史压进递推状态后，模型还能读出什么？ | [递推状态与混合记忆](https://hugging-infra.datawhale.cc/learn/model-architecture-and-training/task-3.html) |
+| Task 4 | 梯度沿哪些依赖传回，需要保留哪些前向结果？ | [计算图与局部反向](https://hugging-infra.datawhale.cc/learn/model-architecture-and-training/task-4.html) |
+| Task 5 | 多个微批次的梯度怎样合成一次参数更新？ | [损失归约、梯度累积与参数更新](https://hugging-infra.datawhale.cc/learn/model-architecture-and-training/task-5.html) |
+| Task 6 | 重算和卸载能省多少显存，要多付出多少计算或搬运？ | [训练状态、重算与卸载](https://hugging-infra.datawhale.cc/learn/model-architecture-and-training/task-6.html) |
 
 ## 按需查阅
 

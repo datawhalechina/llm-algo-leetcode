@@ -108,15 +108,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
   '/topic_discussion/model_architecture_and_training/': taskSidebar(
     'model_architecture_and_training',
     '模型架构与训练',
-    [
-      ['解码器与训练起点', 'intro#task-0-forward-and-loss'],
-      ['注意力、位置与历史读取', architecturePath + '04_attention_evolution'],
-      ['前馈网络与稀疏专家', architecturePath + '07_mlp_ffn_evolution'],
-      ['SSM 与混合记忆', architecturePath + '10_linear_attention_ssm_and_hybrid'],
-      ['计算图与局部反向', trainingMechanism + '02_autograd_and_transformer_backward'],
-      ['梯度累积与有效更新', trainingMechanism + '03_loss_reduction_gradient_accumulation_effective_update'],
-      ['训练状态与重算卸载', trainingMechanism + '05_checkpointing_and_offload'],
-    ],
+    [0, 1, 2, 3, 4, 5, 6],
     [
       ['从模型结构到一次训练更新', 'walkthrough'],
       ['模型架构演进', '/learn/llm-architecture-evolution'],
