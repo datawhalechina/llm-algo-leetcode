@@ -1,3 +1,4 @@
+import { performanceTasks } from './performance-task-data'
 import { inferenceTasks } from './inference-task-data'
 import { postTrainingTasks } from './post-training-task-data'
 
@@ -31,6 +32,7 @@ export const topicTaskPath = (folder: string, number: number) =>
 export const topicTaskHref = (folder: string, number: number) => topicTaskPath(folder, number) + '.html'
 
 export const topicTaskPages: readonly TopicTaskPage[] = [
+  ...performanceTasks.map(task => ({ ...task, folder: 'performance_optimization', topicTitle: '性能优化' })),
   ...inferenceTasks.map(task => ({ ...task, folder: 'inference_optimization', topicTitle: '推理优化' })),
   ...postTrainingTasks.map(task => ({ ...task, folder: 'post_training_optimization', topicTitle: '后训练优化' })),
   {

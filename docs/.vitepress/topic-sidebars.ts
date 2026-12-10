@@ -132,21 +132,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
   '/topic_discussion/performance_optimization/': taskSidebar(
     'performance_optimization',
     '性能优化',
-    [
-      ['明确问题并建立基线', '01_performance_problem_and_benchmark'],
-      ['定位耗时、等待与显存峰值', [
-        ['时间线、I/O 与关键路径', 'methods/03_time_breakdown_and_trace_reading'],
-        ['显存时间线与驻留状态', 'methods/04_memory_timeline_and_residency'],
-      ]],
-      ['判断限制并选择改动', [
-        ['资源约束与候选代价', '02_observability_and_profiling'],
-        ['计算、通信与 I/O', '05_compute_communication_and_io'],
-      ]],
-      ['改善训练步骤与状态开销', '03_training_memory_ledger'],
-      ['改善推理延迟、吞吐与容量', '04_inference_memory_and_kv_cache'],
-      ['核对执行并验证单项收益', '06_cost_model_and_production_decision'],
-      ['组合策略并复查瓶颈', '07_end_to_end_performance_engineering'],
-    ],
+    [0, 1, 2, 3, 4, 5, 6],
     [
       ['测量与诊断方法索引', 'methods/intro'],
       ['测量对象与边界', 'methods/01_why_profiling_matters'],
