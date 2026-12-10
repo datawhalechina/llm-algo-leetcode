@@ -8,6 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
+import { topicTaskPath } from '../.vitepress/topic-task-data'
 
 const page = {
   "parent": { "title": "专题总览", "href": "/learn/topics.html" },
@@ -15,9 +16,9 @@ const page = {
   "title": "模型架构演进",
   "description": "从仅解码器基线理解模型组件，再比较注意力、专家与记忆结构。",
   "start": {
-    "title": "读懂仅解码器主干",
-    "href": "/topic_discussion/llm_architecture_evolution/01_transformer_decoder.html",
-    "description": "沿一次前向计算找到输入表示、注意力、前馈和残差。"
+    "title": "Task 0 · 解码器与架构基线",
+    "href": topicTaskPath('llm_architecture_evolution', 0) + '.html',
+    "description": "按顺序读解码器主干、分词与输入表示、Transformer 块与残差。"
   },
   "intro": "/topic_discussion/llm_architecture_evolution/intro.html",
   "next": [
@@ -49,8 +50,8 @@ const page = {
   ],
   "map": {
     "src": "/topic_discussion/llm_architecture_evolution/llm_architecture_evolution_roadmap.svg",
-    "alt": "模型架构演进学习地图",
-    "caption": "先建立共同的解码器基线，再按组件深入。"
+    "alt": "模型架构演进路线图，从解码器主干出发，按组件深入，最后核对模型结构",
+    "caption": "先走一遍解码器的数据流，再按想弄清的组件选路线。"
   }
 }
 </script>
