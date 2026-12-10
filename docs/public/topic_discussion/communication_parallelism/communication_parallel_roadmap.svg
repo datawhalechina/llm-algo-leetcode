@@ -22,7 +22,7 @@
   <path d="M390 151 H610" class="flow"/><path d="M890 151 H1110" class="flow"/>
 
   <rect x="28" y="226" width="1444" height="382" fill="#f1f8f3" stroke="#8bc39c" class="band"/>
-  <text x="52" y="255" class="group">主学习线：共同基础分流到三类并行对象，再汇入通信关键路径</text>
+  <text x="52" y="255" class="group">训练状态、模型内部计算和请求的切分都会影响通信等待</text>
 
   <rect x="48" y="310" width="190" height="130" fill="#e8f7ef" stroke="#45a36b" class="box"/>
   <text x="143" y="340" text-anchor="middle" class="task">Task0</text><text x="143" y="368" text-anchor="middle" class="text">约束、切分与拓扑</text><text x="143" y="397" text-anchor="middle" class="small">对象、路径、放置域</text><text x="143" y="419" text-anchor="middle" class="small">为什么需要多卡</text>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1500" height="650" viewBox="0 0 1500 650" role="img" aria-labelledby="title desc">
   <title id="title">反向传播与训练机制学习路线</title>
-  <desc id="desc">训练闭环依次进入计算图、Transformer 局部反向、有效更新和状态生命周期；状态压力分成激活检查点与卸载两条并列策略，在统一内存账本汇合后进入正确性、数值稳定和性能证据。</desc>
+  <desc id="desc">计算图连接 Transformer 的局部梯度和参数更新。图中比较激活重算与卸载怎样影响正确性、单步时间和峰值显存。</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M0 0L10 5L0 10Z" fill="#64748b"/>
@@ -22,7 +22,7 @@
   </defs>
 
   <rect width="1500" height="650" rx="22" fill="#f8fafc"/>
-  <text x="48" y="53" class="title">训练机制：先确认梯度与更新，再比较重算、搬运和真实代价</text>
+  <text x="48" y="53" class="title">一次训练更新：梯度、显存占用与优化代价</text>
 
   <g>
     <rect x="45" y="92" width="245" height="145" class="card core"/>
@@ -100,7 +100,7 @@
   <g>
     <rect x="1135" y="390" width="315" height="160" class="card evidence"/>
     <text x="1157" y="423" class="tag">TASK 6</text>
-    <text x="1157" y="456" class="head">正确性、数值与性能证据</text>
+    <text x="1157" y="456" class="head">正确性、数值与性能比较</text>
     <text x="1157" y="486" class="body">输入 → 梯度 → 更新 → 质量</text>
     <text x="1157" y="511" class="body">→ 峰值 / 时间 / 吞吐</text>
     <text x="1157" y="536" class="body">形成 accept / tune / reject</text>
