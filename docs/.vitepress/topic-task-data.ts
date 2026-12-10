@@ -1,3 +1,5 @@
+import { multimodalTasks } from './multimodal-task-data'
+import { agentTasks } from './agent-task-data'
 import { deploymentTasks } from './deployment-task-data'
 import { dataEngineeringTasks } from './data-engineering-task-data'
 import { communicationTasks } from './communication-task-data'
@@ -49,6 +51,8 @@ export const topicTaskPages: readonly TopicTaskPage[] = [
   ...communicationTasks.map(task => ({ ...task, folder: 'communication_parallelism', topicTitle: '通信与并行' })),
   ...dataEngineeringTasks.map(task => ({ ...task, folder: 'data_engineering', topicTitle: '数据工程与模型评测' })),
   ...deploymentTasks.map(task => ({ ...task, folder: 'deployment_heterogeneous', topicTitle: '模型部署与异构执行' })),
+  ...agentTasks.map(task => ({ ...task, folder: 'agent', topicTitle: '智能体基础设施' })),
+  ...multimodalTasks.map(task => ({ ...task, folder: 'multimodal', topicTitle: '多模态与视觉推理' })),
   ...inferenceTasks.map(task => ({ ...task, folder: 'inference_optimization', topicTitle: '推理优化' })),
   ...postTrainingTasks.map(task => ({ ...task, folder: 'post_training_optimization', topicTitle: '后训练优化' })),
 ]

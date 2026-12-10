@@ -168,12 +168,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
   '/topic_discussion/agent/': taskSidebar(
     'agent',
     'Agent 基础设施',
-    [
-      ['智能体全景与核心链路', '00_agent_workload_and_trace'],
-      ['轨迹数据生产与验证', '01_agent_trajectory_data'],
-      ['沙盒与执行环境', '02_agent_sandbox_environment'],
-      ['调度、评估、协议与 Agentic RL', 'walkthrough', '3–6'],
-    ],
+    [0, 1, 2, 3, 4, 5, 6],
     [
       ['判断手册', 'casebook'],
       ['术语表', 'glossary'],
@@ -183,19 +178,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
   '/topic_discussion/multimodal/': taskSidebar(
     'multimodal',
     '多模态与视觉推理',
-    [
-      ['视觉表示与输入身份', '00_visual_representation_cnn_to_vit'],
-      ['目标检测', [
-        ['检测输出契约', '01_detection_yolo_to_detr'],
-        ['实时检测候选', '02_realtime_detr_evolution'],
-      ], '1–2'],
-      ['视觉语言模型', [
-        ['VLM 输入与融合', '03_vlm_architecture_and_input_contract'],
-        ['多模态请求状态', '04_vlm_workload_and_cache'],
-      ], '3–4'],
-      ['关键路径归因', '05_multimodal_profiling_and_deployment', 5],
-      ['候选交付决策', '06_multimodal_delivery_decision', 6],
-    ],
+    [0, 1, 2, 3, 4, 5, 6],
     [
       ['问题链与图册', 'walkthrough'],
       ['判断手册', 'casebook'],
