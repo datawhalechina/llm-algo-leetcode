@@ -1,0 +1,60 @@
+<svg width="825" height="181"
+ viewBox="0.00 0.00 825.06 180.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title>固定训练预算下参数量与词元数量的取舍</title>
+<metadata><![CDATA[
+flowchart TB
+    B["同一笔研发预算，参数与词元怎么配？"] --> K["早期规模定律\n预算增长时更偏向扩大参数"]
+    B --> C["Chinchilla\n给定训练预算，增加参数也增加词元\n论文实例：70B 参数与 1.4T 词元"]
+    B --> O["同时考虑部署成本\n在训练期增加词元，以提升较小模型的能力"]
+]]></metadata>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 163.28)">
+<title>model</title>
+<polygon fill="#ffffff" stroke="transparent" points="-17.28,17.28 -17.28,-163.28 807.78,-163.28 807.78,17.28 -17.28,17.28"/>
+<!-- B -->
+<g id="node1" class="node">
+<title>B</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M468.5,-146C468.5,-146 223.5,-146 223.5,-146 217.5,-146 211.5,-140 211.5,-134 211.5,-134 211.5,-122 211.5,-122 211.5,-116 217.5,-110 223.5,-110 223.5,-110 468.5,-110 468.5,-110 474.5,-110 480.5,-116 480.5,-122 480.5,-122 480.5,-134 480.5,-134 480.5,-140 474.5,-146 468.5,-146"/>
+<text text-anchor="middle" x="346" y="-124.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">同一笔研发预算，参数与词元怎么配？</text>
+</g>
+<!-- K -->
+<g id="node2" class="node">
+<title>K</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M186,-55.5C186,-55.5 12,-55.5 12,-55.5 6,-55.5 0,-49.5 0,-43.5 0,-43.5 0,-19.5 0,-19.5 0,-13.5 6,-7.5 12,-7.5 12,-7.5 186,-7.5 186,-7.5 192,-7.5 198,-13.5 198,-19.5 198,-19.5 198,-43.5 198,-43.5 198,-49.5 192,-55.5 186,-55.5"/>
+<text text-anchor="middle" x="99" y="-35.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">早期规模定律</text>
+<text text-anchor="middle" x="99" y="-20.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">预算增长时更偏向扩大参数</text>
+</g>
+<!-- B&#45;&gt;K -->
+<g id="edge1" class="edge">
+<title>B&#45;&gt;K</title>
+<path fill="none" stroke="#59748b" d="M301.56,-110C263.69,-95.51 208.73,-74.48 165.61,-57.98"/>
+<polygon fill="#59748b" stroke="#59748b" points="166.22,-55.78 159.34,-55.58 164.6,-60.03 166.22,-55.78"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M461.5,-63C461.5,-63 230.5,-63 230.5,-63 224.5,-63 218.5,-57 218.5,-51 218.5,-51 218.5,-12 218.5,-12 218.5,-6 224.5,0 230.5,0 230.5,0 461.5,0 461.5,0 467.5,0 473.5,-6 473.5,-12 473.5,-12 473.5,-51 473.5,-51 473.5,-57 467.5,-63 461.5,-63"/>
+<text text-anchor="middle" x="346" y="-42.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">Chinchilla</text>
+<text text-anchor="middle" x="346" y="-27.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">给定训练预算，增加参数也增加词元</text>
+<text text-anchor="middle" x="346" y="-12.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">论文实例：70B 参数与 1.4T 词元</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#59748b" d="M346,-109.67C346,-98.49 346,-83.53 346,-69.75"/>
+<polygon fill="#59748b" stroke="#59748b" points="348.28,-69.61 346,-63.11 343.73,-69.61 348.28,-69.61"/>
+</g>
+<!-- O -->
+<g id="node4" class="node">
+<title>O</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M778.5,-55.5C778.5,-55.5 505.5,-55.5 505.5,-55.5 499.5,-55.5 493.5,-49.5 493.5,-43.5 493.5,-43.5 493.5,-19.5 493.5,-19.5 493.5,-13.5 499.5,-7.5 505.5,-7.5 505.5,-7.5 778.5,-7.5 778.5,-7.5 784.5,-7.5 790.5,-13.5 790.5,-19.5 790.5,-19.5 790.5,-43.5 790.5,-43.5 790.5,-49.5 784.5,-55.5 778.5,-55.5"/>
+<text text-anchor="middle" x="642" y="-35.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">同时考虑部署成本</text>
+<text text-anchor="middle" x="642" y="-20.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">在训练期增加词元，以提升较小模型的能力</text>
+</g>
+<!-- B&#45;&gt;O -->
+<g id="edge3" class="edge">
+<title>B&#45;&gt;O</title>
+<path fill="none" stroke="#59748b" d="M399.26,-110C445,-95.39 511.58,-74.14 563.44,-57.58"/>
+<polygon fill="#59748b" stroke="#59748b" points="564.19,-59.73 569.69,-55.58 562.81,-55.39 564.19,-59.73"/>
+</g>
+</g>
+</svg>

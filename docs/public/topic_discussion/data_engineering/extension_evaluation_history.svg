@@ -1,0 +1,61 @@
+<svg width="1157" height="98"
+ viewBox="0.00 0.00 1156.56 97.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title>从单任务指标到真实环境评测的演进</title>
+<metadata><![CDATA[
+flowchart LR
+    E1["单任务静态指标\nBLEU · F1 · Top-5"] --> E2["跨学科基准与执行验证\nGLUE → MMLU / C-Eval\nHumanEval (pass@k) · HELM 七维体检"] --> E3["开放盲测与动态防污染\nChatbot Arena · MT-Bench 裁判校准\nGPQA · LiveCodeBench 时间戳新题"] --> E4["真实环境验收与基准维护\nSWE-bench · Terminal-Bench 终端轨迹\n持续审计修复『评测维护债』"]
+]]></metadata>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 80.28)">
+<title>model</title>
+<polygon fill="#ffffff" stroke="transparent" points="-17.28,17.28 -17.28,-80.28 1139.28,-80.28 1139.28,17.28 -17.28,17.28"/>
+<!-- E1 -->
+<g id="node1" class="node">
+<title>E1</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M141,-55.5C141,-55.5 12,-55.5 12,-55.5 6,-55.5 0,-49.5 0,-43.5 0,-43.5 0,-19.5 0,-19.5 0,-13.5 6,-7.5 12,-7.5 12,-7.5 141,-7.5 141,-7.5 147,-7.5 153,-13.5 153,-19.5 153,-19.5 153,-43.5 153,-43.5 153,-49.5 147,-55.5 141,-55.5"/>
+<text text-anchor="middle" x="76.5" y="-35.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">单任务静态指标</text>
+<text text-anchor="middle" x="76.5" y="-20.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">BLEU · F1 · Top&#45;5</text>
+</g>
+<!-- E2 -->
+<g id="node2" class="node">
+<title>E2</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M470,-63C470,-63 212,-63 212,-63 206,-63 200,-57 200,-51 200,-51 200,-12 200,-12 200,-6 206,0 212,0 212,0 470,0 470,0 476,0 482,-6 482,-12 482,-12 482,-51 482,-51 482,-57 476,-63 470,-63"/>
+<text text-anchor="middle" x="341" y="-42.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">跨学科基准与执行验证</text>
+<text text-anchor="middle" x="341" y="-27.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">GLUE → MMLU / C&#45;Eval</text>
+<text text-anchor="middle" x="341" y="-12.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">HumanEval (pass@k) · HELM 七维体检</text>
+</g>
+<!-- E1&#45;&gt;E2 -->
+<g id="edge1" class="edge">
+<title>E1&#45;&gt;E2</title>
+<path fill="none" stroke="#59748b" d="M153.07,-31.5C165.7,-31.5 179.17,-31.5 192.87,-31.5"/>
+<polygon fill="#59748b" stroke="#59748b" points="193.12,-33.78 199.62,-31.5 193.12,-29.23 193.12,-33.78"/>
+</g>
+<!-- E3 -->
+<g id="node3" class="node">
+<title>E3</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M781,-63C781,-63 541,-63 541,-63 535,-63 529,-57 529,-51 529,-51 529,-12 529,-12 529,-6 535,0 541,0 541,0 781,0 781,0 787,0 793,-6 793,-12 793,-12 793,-51 793,-51 793,-57 787,-63 781,-63"/>
+<text text-anchor="middle" x="661" y="-42.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">开放盲测与动态防污染</text>
+<text text-anchor="middle" x="661" y="-27.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">Chatbot Arena · MT&#45;Bench 裁判校准</text>
+<text text-anchor="middle" x="661" y="-12.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">GPQA · LiveCodeBench 时间戳新题</text>
+</g>
+<!-- E2&#45;&gt;E3 -->
+<g id="edge2" class="edge">
+<title>E2&#45;&gt;E3</title>
+<path fill="none" stroke="#59748b" d="M482.41,-31.5C495.58,-31.5 508.93,-31.5 522.08,-31.5"/>
+<polygon fill="#59748b" stroke="#59748b" points="522.44,-33.78 528.94,-31.5 522.44,-29.23 522.44,-33.78"/>
+</g>
+<!-- E4 -->
+<g id="node4" class="node">
+<title>E4</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M1110,-63C1110,-63 852,-63 852,-63 846,-63 840,-57 840,-51 840,-51 840,-12 840,-12 840,-6 846,0 852,0 852,0 1110,0 1110,0 1116,0 1122,-6 1122,-12 1122,-12 1122,-51 1122,-51 1122,-57 1116,-63 1110,-63"/>
+<text text-anchor="middle" x="981" y="-42.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">真实环境验收与基准维护</text>
+<text text-anchor="middle" x="981" y="-27.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">SWE&#45;bench · Terminal&#45;Bench 终端轨迹</text>
+<text text-anchor="middle" x="981" y="-12.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">持续审计修复『评测维护债』</text>
+</g>
+<!-- E3&#45;&gt;E4 -->
+<g id="edge3" class="edge">
+<title>E3&#45;&gt;E4</title>
+<path fill="none" stroke="#59748b" d="M793.18,-31.5C806.41,-31.5 819.91,-31.5 833.29,-31.5"/>
+<polygon fill="#59748b" stroke="#59748b" points="833.35,-33.78 839.85,-31.5 833.35,-29.23 833.35,-33.78"/>
+</g>
+</g>
+</svg>
