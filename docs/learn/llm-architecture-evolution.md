@@ -8,36 +8,18 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
-import { topicTaskHref } from '../.vitepress/topic-task-data'
+import { topicTaskEntry } from '../.vitepress/topic-task-data'
+
+const folder = 'llm_architecture_evolution'
 
 const page = {
   "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "基础支撑专题",
   "title": "模型架构演进",
   "description": "从仅解码器基线理解模型组件，再比较注意力、专家与记忆结构。",
-  "start": {
-    "title": "Task 0 · 解码器与架构基线",
-    "href": topicTaskHref('llm_architecture_evolution', 0),
-    "description": "按顺序读解码器主干、分词与输入表示、Transformer 块与残差。"
-  },
+  "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/llm_architecture_evolution/intro.html",
-  "next": [
-    {
-      "title": "比较注意力结构",
-      "href": "/topic_discussion/llm_architecture_evolution/04_attention_evolution.html",
-      "description": "核对头映射、历史表示和对应的资源差异。"
-    },
-    {
-      "title": "理解稀疏专家",
-      "href": "/topic_discussion/llm_architecture_evolution/09_moe_sparsity_evolution.html",
-      "description": "从路由和负载出发，看稀疏计算如何改变执行。"
-    },
-    {
-      "title": "理解递推与混合记忆",
-      "href": "/topic_discussion/llm_architecture_evolution/10_linear_attention_ssm_and_hybrid.html",
-      "description": "比较显式历史和递推状态的表示方式。"
-    }
-  ],
+  "next": [1, 3, 4, 5].map(number => topicTaskEntry(folder, number)),
   "resources": [
     {
       "title": "架构演进问题链",

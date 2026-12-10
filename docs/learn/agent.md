@@ -8,30 +8,18 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
+import { topicTaskEntry } from '../.vitepress/topic-task-data'
+
+const folder = 'agent'
 
 const page = {
   "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "领域专题",
   "title": "Agent 基础设施",
   "description": "追踪模型调用、工具执行和上下文如何组成一个可观察、可评测的多步任务。",
-  "start": {
-    "title": "拆解智能体任务与轨迹",
-    "href": "/topic_discussion/agent/00_agent_workload_and_trace.html",
-    "description": "先把一次任务拆成模型调用、工具调用和可见的状态变化。"
-  },
+  "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/agent/intro.html",
-  "next": [
-    {
-      "title": "组织轨迹数据",
-      "href": "/topic_discussion/agent/01_agent_trajectory_data.html",
-      "description": "记录工具请求、结果和失败原因，支持复查与评测。"
-    },
-    {
-      "title": "理解沙盒执行",
-      "href": "/topic_discussion/agent/02_agent_sandbox_environment.html",
-      "description": "核对工具可用范围、运行环境和失败处理。"
-    }
-  ],
+  "next": [2, 3, 4, 6].map(number => topicTaskEntry(folder, number)),
   "resources": [
     {
       "title": "Agent 问题链",

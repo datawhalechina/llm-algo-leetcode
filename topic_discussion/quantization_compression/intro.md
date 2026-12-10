@@ -15,11 +15,11 @@
 |:---|:---|:---|
 | Task 0 | 要量化的是哪一类数据，主要想省什么资源？ | [量化对象与目标](https://hugging-infra.datawhale.cc/learn/quantization-compression/task-0.html) |
 | Task 1 | 为多少个数共用一组缩放参数，误差会怎样变？ | [数值表示与粒度](https://hugging-infra.datawhale.cc/learn/quantization-compression/task-1.html) |
-| Task 2 | 用哪些样本确定量化范围，裁剪会带来什么误差？ | [校准与误差验证](./02_ptq_and_qat_timing.md) |
-| Task 3 | 显存受限时怎样微调，怎样让模型适应量化误差？ | [低比特训练适配](./03_low_bit_training_adaptation.md) |
-| Task 4 | 推理时该降低权重、激活还是 KV Cache 的精度？ | [权重量化](./04_weight_only_compression.md) · [FP8 与 KV Cache 量化](./05_fp8_and_kv_cache_quantization.md) |
-| Task 5 | 量化后的模型能否加载，后端实际走了哪条执行路径？ | [验证产物与执行路径](./06_deployment_and_benchmark_decision.md#task5-验证产物与真实执行路径) |
-| Task 6 | 质量、延迟和吞吐是否达到目标，省下了多少资源？ | [按目标负载作出决策](./06_deployment_and_benchmark_decision.md#task6-在固定工作负载中作出决策) |
+| Task 2 | 用哪些样本确定量化范围，裁剪会带来什么误差？ | [校准范围、裁剪与误差验证](https://hugging-infra.datawhale.cc/learn/quantization-compression/task-2.html) |
+| Task 3 | 显存受限时怎样微调，怎样让模型适应量化误差？ | [低比特适配与训练辅助量化](https://hugging-infra.datawhale.cc/learn/quantization-compression/task-3.html) |
+| Task 4 | 推理时该降低权重、激活还是 KV Cache 的精度？ | [推理量化与位宽分配](https://hugging-infra.datawhale.cc/learn/quantization-compression/task-4.html) |
+| Task 5 | 量化后的模型能否加载，后端实际走了哪条执行路径？ | [量化产物与执行路径验证](https://hugging-infra.datawhale.cc/learn/quantization-compression/task-5.html) |
+| Task 6 | 质量、延迟和吞吐是否达到目标，省下了多少资源？ | [按工作负载作出决策](https://hugging-infra.datawhale.cc/learn/quantization-compression/task-6.html) |
 
 ## 按需查阅
 

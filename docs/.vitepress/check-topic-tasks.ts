@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { getNextTopicTask, topicSlug, topicTaskHref, topicTaskPages } from './topic-task-data'
+import { getNextTopicTask, getTopicTasks, topicSlug, topicTaskHref, topicTaskPages } from './topic-task-data'
 
 export function checkTopicTasks(outDir: string, base: string) {
   const html = new Map<string, string>()
@@ -28,6 +28,13 @@ export function checkTopicTasks(outDir: string, base: string) {
 
   const deployedHref = (href: string) => base + href.slice(1)
   const hasLink = (page: string | undefined, href: string) => page?.includes(`href="${deployedHref(href)}"`)
+
+  for (const folder of new Set(topicTaskPages.map(task => task.folder))) {
+    const numbers = getTopicTasks(folder).map(task => task.number)
+    if (numbers.join(',') !== '0,1,2,3,4,5,6') {
+      failures.push(`${folder}: expected Task 0–6, found ${numbers.join(', ')}`)
+    }
+  }
 
   for (const task of topicTaskPages) {
     const href = topicTaskHref(task.folder, task.number)
