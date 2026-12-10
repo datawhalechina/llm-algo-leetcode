@@ -31,7 +31,7 @@ def run_python(script: str, *args: str) -> None:
 
 
 def run_docs_build() -> None:
-    run_step(["npm", "run", "docs:build"], cwd=ROOT / "docs")
+    run_step(["npm", "run", "docs:build"], cwd=ROOT)
 
 
 def has_cuda() -> bool:

@@ -4,7 +4,7 @@
 
 > 🚀 **云端运行环境**
 >
-> 本章节的实战代码可以点击以下链接在免费 GPU 算力平台上直接运行：
+> 可用以下链接在云端Notebook平台打开；设备和依赖要求以本节运行环境说明为准：
 >
 > [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/datawhalechina/llm-algo-leetcode/blob/main/02_PyTorch_Algorithms/11_Gradient_Accumulation.ipynb)
 > [![Open In Studio](https://img.shields.io/badge/Open%20In-ModelScope-blueviolet?logo=alibabacloud)](https://modelscope.cn/my/mynotebook) *(国内推荐：魔搭社区免费实例)*
@@ -57,13 +57,13 @@
 | 输入与监督目标 | 分批进入模型 | 所有字段必须同步切分 |
 ## Step 3：怎样保持与完整批次相同的更新语义
 
-设完整批次被均分为 $K$ 个微批次，并且每个微批次都计算样本平均损失。为了让累计梯度与完整批次的平均梯度对齐，第 $i$ 个微批次的梯度权重应为 $1/K$。若微批次大小不相等，则权重应改为 $n_i/N$，其中 $n_i$ 是当前微批次样本数，$N$ 是有效批次总样本数。
+设完整批次被均分为 $K$ 个微批次，并且每个微批次都计算样本平均损失。为了让累计梯度与完整批次的平均梯度对齐，第 $i$ 个微批次的梯度权重应为 $1/K$。若微批次大小不相等，则权重应改为 $n_i/N$，其中 $n_i$ 是当前微批次样本数， $N$ 是有效批次总样本数。
 
 $$
 \nabla L = \sum_{i=1}^{K} \frac{n_i}{N}\nabla L_i,\qquad N=\sum_{i=1}^{K}n_i.
 $$
 
-当所有微批次等长，即 $n_i=N/K$ 时，上式化为 $\nabla L=\frac{1}{K}\sum_{i=1}^{K}\nabla L_i$。这里 $L_i$ 是第 $i$ 个微批次的样本平均损失，$n_i/N$ 才是它在完整批次平均梯度中的权重。
+当微批次样本数相等，即 $n_i=N/K$ 时，上式化为 $\nabla L=\frac{1}{K}\sum_{i=1}^{K}\nabla L_i$。本例固定形状MSE的每条样本含相同数量的目标元素，因此按样本数加权成立。SFT若按有效词元平均，权重应改为各微批次有效目标数占比；例如两个微批次各含一条样本，却分别有2与6个目标，权重为1/4与3/4，而不是各1/2。有效目标在移位和标签屏蔽后统计，实际更新见[15节](./15_End_to_End_Fine_Tuning_Experiment.md)。
 
 | 对齐条件 | 做法 | 不满足时的结果 |
 |:---|:---|:---|
@@ -83,9 +83,9 @@ $$
 
 | TODO / 函数 | 学习者完成的机制 | 必须满足的约束 | 测试证据 |
 |:---|:---|:---|:---|
-| TODO 1：同步切分微批次<br>`slice_micro_batch` | 计算当前切片边界并同步切分所有字段 | 切片连续、无重叠，所有字段使用同一范围 | `test_micro_batch_slicing` 检查内容与形状 |
-| TODO 2：缩放平均损失<br>`train_step_with_accumulation` | 将当前微批次损失换算为有效批次中的梯度权重 | 等长微批次使用 $1/K$，记录值仍保持原始损失口径 | `test_accumulated_update_equivalence` 对照完整批次 |
-| TODO 3：识别有效更新边界<br>`is_update_boundary` | 判断已完成的微批次数是否构成一次有效更新 | 只有累积次数的整数倍返回真 | `test_update_boundary` 检查边界与参数更新次数 |
+| TODO 1：同步切分微批次<br>`slice_micro_batch` | 计算当前切片边界并同步切分所有字段 | 切片连续、无重叠，所有字段使用同一范围 | 检查所有字段使用同一范围切片，并覆盖形状不一致和越界输入 |
+| TODO 2：缩放平均损失<br>`train_step_with_accumulation` | 将当前微批次损失换算为有效批次中的梯度权重 | 等长微批次使用 $1/K$，记录值仍保持原始损失口径 | 对照完整批次的损失、参数与输出，检查一次逻辑批次只更新一次 |
+| TODO 3：识别有效更新边界<br>`is_update_boundary` | 判断已完成的微批次数是否构成一次有效更新 | 只有累积次数的整数倍返回真 | 检查连续窗口的更新位置、参数更新次数和非法计数 |
 
 ```python
 import copy

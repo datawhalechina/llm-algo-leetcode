@@ -6,6 +6,10 @@
 
 下面持续跟踪这一组请求，从准入、动态补位和阶段配额进入执行时间线；当单实例安排仍不足时，再比较资源池拆分与路由。
 
+先看每轮都要重复的反馈循环：请求与缓存状态约束本轮工作，执行结果再改变下一轮的成员和可用容量。
+
+![服务迭代中读取请求与缓存、分配工作、执行及状态反馈的循环](../../docs/public/topic_discussion/inference_optimization/serving_iteration_feedback_zh.svg)
+
 ## 下一轮先读队列，也要读缓存
 
 调度器读取等待请求、活跃请求和缓存容量。准入是允许等待请求占用活跃槽位和所需缓存资源，不等同于请求刚到达服务端。请求优先级给出选择偏好，缓存决定能否保留状态，单轮词元预算约束实际工作量。三个条件要共同满足，不能按队列顺序选完请求后才发现无空间写入 KV。
@@ -41,6 +45,10 @@
 | 2 | 15 | A、C 各解码 1 个位置；D 预填充 6 个位置 | D 剩余 9 |
 | 3 | 9 | A、C 各解码 1 个位置；D 预填充 6 个位置 | D 剩余 3 |
 | 4 | 3 | A、C 各解码 1 个位置；D 预填充 3 个位置 | D 完成预填充并采出首词元；后续进入解码 |
+
+下图沿请求分别读取这四轮：B 结束后，D 每轮可处理的输入由五个位置增至六个；最后一轮只处理剩余三个位置。列宽只表示轮次顺序，实际每轮耗时仍需单独测量。
+
+![四轮中解码成员退出、预填充配额与累计输入进度的变化](../../docs/public/topic_discussion/inference_optimization/serving_round_budget_zh.svg)
 
 ## 词元数相同，不保证一轮成本相同
 
@@ -80,3 +88,5 @@ MoE 还会把同一批词元分成不同大小的专家矩阵。批次词元数�
 - [阶段调度](../../02_PyTorch_Algorithms/38_Prefill_Decode_Scheduling.ipynb)：整段与分块预填充。
 - [状态交接与执行重叠](../../02_PyTorch_Algorithms/INF-SERVING-OVERLAP_Serving_Overlap_and_State_Handoff.ipynb)：缓冲区依赖与暴露等待。
 - [Attention–FFN 解耦](../../02_PyTorch_Algorithms/INF-AFD_Attention_FFN_Disaggregation.ipynb)：角色拆分与双向载荷。
+- 用[解码调度](../../02_PyTorch_Algorithms/36_Decode_Scheduling.ipynb)和[迭代成本与批次容量](../../02_PyTorch_Algorithms/INF-ITERATION-BUDGET_Serving_Iteration_Cost_and_Batch_Bounds.ipynb)建立轮次预算，再用[服务调度基准](../../02_PyTorch_Algorithms/70_Serving_Scheduler_Benchmark.ipynb)比较策略。
+- 源码对照：[nano-vLLM 请求选择](./nano_vllm_request_walkthrough.md#iteration-scheduling)与 [Mini-SGLang 阶段调度](./mini_sglang_cache_scheduling.md#phase-scheduling)。

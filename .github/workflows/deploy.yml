@@ -1,59 +1,100 @@
-name: Deploy VitePress site to Pages
+name: Build and Deploy to EdgeOne
 
 on:
   push:
     branches: [main, master]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Setup Node
+
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: '22.11.0'
           cache: npm
-          cache-dependency-path: docs/package-lock.json
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
+          cache-dependency-path: package-lock.json
+
       - name: Install dependencies
-        working-directory: ./docs
         run: npm ci
+
+      # 保留你原版的 Python 检查
       - name: Check SVG layout regressions
         working-directory: ./
         run: python tools/check_svg_layout.py
-      - name: Build with VitePress
-        working-directory: ./docs
+
+      # 保留 8GB 内存限制，防止构建 400 多节教程时崩溃
+      - name: Build project
         env:
+          EDGEONE: 1
           NODE_OPTIONS: --max-old-space-size=8192
         run: npm run docs:build
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: docs/.vitepress/dist
 
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    needs: build
-    runs-on: ubuntu-latest
-    name: Deploy
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      # 使用官方给的部署命令，填入实际目录和项目名
+      - name: Deploy to EdgeOne
+        run: npx edgeone makers deploy docs/.vitepress/dist -n hugging-infra -t ${{ secrets.EDGEONE_API_TOKEN }}
+        env:
+          EDGEONE_API_TOKEN: ${{ secrets.EDGEONE_API_TOKEN }}
+# name: Deploy VitePress site to Pages
+
+# on:
+#   push:
+#     branches: [main, master]
+#   workflow_dispatch:
+
+# permissions:
+#   contents: read
+#   pages: write
+#   id-token: write
+
+# concurrency:
+#   group: pages
+#   cancel-in-progress: false
+
+# jobs:
+#   build:
+#     runs-on: ubuntu-latest
+#     steps:
+#       - name: Checkout
+#         uses: actions/checkout@v4
+#         with:
+#           fetch-depth: 0
+#       - name: Setup Node
+#         uses: actions/setup-node@v4
+#         with:
+#           node-version: 20
+#           cache: npm
+#           cache-dependency-path: package-lock.json
+#       - name: Setup Pages
+#         uses: actions/configure-pages@v4
+#       - name: Install dependencies
+#         run: npm ci
+#       - name: Check SVG layout regressions
+#         working-directory: ./
+#         run: python tools/check_svg_layout.py
+#       - name: Build with VitePress
+#         env:
+#           NODE_OPTIONS: --max-old-space-size=8192
+#         run: npm run docs:build
+#       - name: Upload artifact
+#         uses: actions/upload-pages-artifact@v3
+#         with:
+#           path: docs/.vitepress/dist
+
+#   deploy:
+#     environment:
+#       name: github-pages
+#       url: ${{ steps.deployment.outputs.page_url }}
+#     needs: build
+#     runs-on: ubuntu-latest
+#     name: Deploy
+#     steps:
+#       - name: Deploy to GitHub Pages
+#         id: deployment
+#         uses: actions/deploy-pages@v4

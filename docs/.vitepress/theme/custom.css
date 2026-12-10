@@ -23,131 +23,217 @@
   padding-right: 16px;
 }
 
-/* 顶部导航两行标题样式 */
-.VPNavBarMenuLink {
-  text-align: center;
-  white-space: pre-line;
-}
-
-.VPNavBarMenu {
-  align-items: center;
-}
-
-/* 正文排版自适应：不同屏幕下保持相对稳定的阅读尺度 */
+/* 站点标识和固定学习入口。 */
 :root {
-  --llm-doc-font-body: clamp(11.5px, 0.08vw + 10px, 13px);
-  --llm-doc-font-body-wide: clamp(12px, 0.06vw + 10px, 13.5px);
-  --llm-doc-font-h1: clamp(22px, 0.22vw + 19px, 27px);
-  --llm-doc-font-h2: clamp(16px, 0.16vw + 15px, 22px);
-  --llm-doc-font-h3: clamp(14px, 0.12vw + 13px, 16px);
-  --llm-doc-font-h4: clamp(13px, 0.06vw + 12px, 15px);
-  --llm-doc-line-body: 1.58;
-  --llm-doc-line-heading: 1.12;
-  --llm-doc-line-code: 1.44;
-  --llm-doc-font-family-base:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
-    'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC',
-    'Noto Sans SC', sans-serif;
+  --vp-nav-height: 60px;
+  --tutorial-nav-accent: #0e675d;
+  --tutorial-sidebar-active: #e7f2ec;
 }
 
-.vp-doc {
-  font-family: var(--llm-doc-font-family-base);
-  font-size: var(--llm-doc-font-body);
-  line-height: var(--llm-doc-line-body);
-  letter-spacing: 0.01em;
+.dark {
+  --tutorial-nav-accent: #8cddc7;
+  --tutorial-sidebar-active: #203d36;
 }
 
-@media (min-width: 1280px) {
-  .vp-doc {
-    font-size: var(--llm-doc-font-body-wide);
+.VPNavBarTitle .logo {
+  --vp-nav-logo-height: 24px;
+}
+
+.tutorial-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.15;
+}
+
+.tutorial-brand-name {
+  color: var(--vp-c-text-1);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.tutorial-brand-repo {
+  display: none;
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  font-weight: 550;
+}
+
+@media (min-width: 960px) {
+  .tutorial-brand-repo { display: block; }
+}
+
+@media (min-width: 768px) {
+  .VPNavBarMenu {
+    order: -1;
+    margin-left: 16px;
+    margin-right: auto;
+    gap: 8px;
+  }
+
+  .VPNavBarMenu .VPNavBarMenuLink {
+    min-height: 38px;
+    padding: 0 13px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    color: var(--tutorial-nav-accent);
+    background: var(--tutorial-sidebar-active);
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.25;
+  }
+
+  .VPNavBarMenu .VPNavBarMenuLink:is(:hover, .active) {
+    border-color: var(--tutorial-nav-accent);
+    color: var(--tutorial-nav-accent);
+  }
+
+  .VPNavBarMenuLink:focus-visible {
+    outline: 2px solid var(--tutorial-nav-accent);
+    outline-offset: -5px;
+    border-radius: 6px;
   }
 }
 
 @media (max-width: 767px) {
-  .vp-doc {
-    font-size: 12px;
-    line-height: 1.56;
+  .VPNavBar .VPNavBarHamburger {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 8px;
+    background: var(--tutorial-sidebar-active);
   }
+}
+
+.VPSidebarItem.is-active > .item > .link {
+  background: var(--tutorial-sidebar-active);
+  box-shadow: inset 2px 0 var(--tutorial-nav-accent);
+  border-radius: 5px;
+  padding-inline: 6px;
+}
+
+.VPSidebarItem.is-active > .item > .indicator {
+  display: none;
+}
+
+.VPSidebar .VPSidebarItem.is-active > .item > .link > .text {
+  color: var(--tutorial-nav-accent);
+}
+
+.VPSidebar .topic-sidebar-title {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--vp-c-text-1);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.VPSidebar .topic-task-label {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 5px;
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+
+.VPSidebar .topic-task-number {
+  color: var(--vp-c-text-2);
+  font-weight: 450;
+  white-space: nowrap;
+}
+
+.VPSidebarItem.is-active > .item .topic-task-label {
+  color: var(--tutorial-nav-accent);
+}
+
+.VPSidebarItem.level-1:not(:has(> .item .topic-task-label))
+  + .VPSidebarItem.level-1:has(> .item .topic-task-label),
+.VPSidebarItem.level-1:has(> .item .topic-task-label)
+  + .VPSidebarItem.level-1:not(:has(> .item .topic-task-label)) {
+  margin-top: 9px;
+}
+
+/* 正文阅读样式 */
+.vp-doc {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.78;
+}
+
+@media (max-width: 767px) {
+  .vp-doc { font-size: 15px; }
 }
 
 .vp-doc p,
 .vp-doc summary,
-.vp-doc li,
-.vp-doc td,
-.vp-doc th,
-.vp-doc blockquote > p {
+.vp-doc li {
   font-size: inherit;
   line-height: inherit;
 }
 
 .vp-doc h1 {
-  font-size: var(--llm-doc-font-h1);
-  line-height: var(--llm-doc-line-heading);
-  margin: 0 0 clamp(20px, 1.8vw, 28px);
-  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+  font-size: clamp(26px, 2.1vw, 36px);
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 .vp-doc h2 {
-  font-size: var(--llm-doc-font-h2);
-  line-height: var(--llm-doc-line-heading);
-  margin: clamp(36px, 2.2vw, 52px) 0 clamp(12px, 1vw, 18px);
-  padding-top: clamp(18px, 1.2vw, 24px);
-  letter-spacing: -0.02em;
+  margin: 38px 0 14px;
+  padding-top: 16px;
+  font-size: clamp(21px, 1.75vw, 26px);
+  line-height: 1.35;
+}
+
+.vp-doc hr:has(+ h2),
+.vp-doc hr:has(+ p > a[id]:only-child:empty):has(+ p + h2) {
+  display: none;
+}
+
+.vp-doc p:has(> a[id]:only-child:empty):has(+ h2) {
+  margin: 0;
 }
 
 .vp-doc h3 {
-  font-size: var(--llm-doc-font-h3);
-  line-height: 1.28;
-  margin: clamp(24px, 1.8vw, 32px) 0 0;
-  letter-spacing: -0.01em;
+  margin: 25px 0 0;
+  font-size: clamp(18px, 1.35vw, 21px);
+  line-height: 1.45;
 }
 
 .vp-doc h4 {
-  font-size: var(--llm-doc-font-h4);
-  line-height: 1.34;
-  margin: clamp(20px, 1.4vw, 24px) 0 0;
-  letter-spacing: -0.01em;
+  margin: 21px 0 0;
+  font-size: 17px;
+  line-height: 1.45;
 }
 
-.vp-doc p,
-.vp-doc summary {
-  margin: clamp(14px, 1.1vw, 18px) 0;
-}
-
-.vp-doc ul,
-.vp-doc ol {
-  margin: clamp(14px, 1.1vw, 18px) 0;
-  padding-left: 1.5rem;
+.vp-doc h1 + p:has(> strong) {
+  color: var(--vp-c-text-2);
+  font-size: 0.9em;
 }
 
 .vp-doc :not(pre) > code {
-  font-size: 0.98em;
+  font-size: 0.9em;
 }
 
 .vp-doc div[class*='language-'] {
-  font-size: clamp(11.5px, 0.08vw + 10px, 12.5px);
-  margin: clamp(16px, 1.4vw, 22px) 0;
-  border: 1px solid color-mix(in srgb, var(--vp-c-divider) 72%, transparent);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--vp-c-bg-soft) 88%, transparent);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  margin: 18px 0;
   overflow: hidden;
-}
-
-.vp-doc div[class*='language-'] code {
-  line-height: var(--llm-doc-line-code);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 10px;
+  background: var(--vp-code-block-bg);
 }
 
 .vp-doc div[class*='language-'] pre {
   margin: 0;
   padding: 16px 18px;
-  background: transparent;
+  overflow-x: auto;
 }
 
-.dark .vp-doc div[class*='language-'] {
-  background: color-mix(in srgb, var(--vp-c-bg-soft) 82%, transparent);
-  border-color: color-mix(in srgb, var(--vp-c-divider) 64%, transparent);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+.vp-doc div[class*='language-'] pre code {
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .vp-doc .mermaid-snapshot,
@@ -169,170 +255,19 @@
   background: color-mix(in srgb, var(--vp-c-bg-soft) 72%, transparent);
 }
 
-/* 导航栏标题过长时省略，避免挤压搜索框 */
 @media (min-width: 960px) {
-  .VPNavBar.has-sidebar .content {
-    padding-left: 16px !important;
-    padding-right: 16px !important;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .VPNavBarMenu {
-    order: 1;
-    flex: 0 0 787px;
+  .VPSidebarItem .link {
     min-width: 0;
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 4px;
-    align-items: stretch;
-    width: 787px;
-    max-width: 787px;
-    margin: 0 auto;
-    position: static;
-    transform: none;
+    border-radius: 5px;
+    padding-inline: 6px;
   }
 
-  .VPNavBarSearch {
-    order: 2;
-    margin-left: auto;
-    flex-grow: 0 !important;
-    flex-shrink: 0 !important;
-    margin-right: 12px;
+  .VPSidebarItem .link:hover {
+    background: var(--tutorial-sidebar-active);
   }
 
-  .VPNavBarAppearance {
-    order: 3;
-    flex-shrink: 0;
-  }
-
-  .VPNavBarSocialLinks {
-    order: 4;
-    flex-shrink: 0;
-  }
-
-  .VPNavBarExtra {
-    order: 5;
-  }
-
-  .VPNavBarMenuLink {
-    position: relative;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    align-items: center !important;
-    height: var(--vp-nav-height) !important;
-    line-height: 1.1 !important;
-    width: 100%;
+  .VPSidebarItem .item {
     min-width: 0;
-    padding: 0 7px !important;
-    font-size: 11px !important;
-    overflow: hidden !important;
-    border: 1px solid transparent;
-    border-radius: 14px;
-    background: color-mix(in srgb, var(--vp-c-bg-soft) 58%, var(--vp-c-brand-soft) 42%);
-    transition:
-      background-color 0.18s ease,
-      border-color 0.18s ease,
-      box-shadow 0.18s ease,
-      transform 0.18s ease;
-  }
-
-  .VPNavBarMenuLink + .VPNavBarMenuLink {
-    margin-left: 0;
-  }
-
-  .VPNavBarMenuLink:hover {
-    background: color-mix(in srgb, var(--vp-c-bg-soft) 38%, var(--vp-c-brand-soft) 62%);
-    border-color: color-mix(in srgb, var(--vp-c-brand-2) 36%, transparent);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-    transform: translateY(-1px);
-  }
-
-  .dark .VPNavBarMenuLink {
-    background: color-mix(in srgb, var(--vp-c-bg-soft) 60%, var(--vp-c-brand-soft) 40%);
-  }
-
-  .dark .VPNavBarMenuLink:hover {
-    background: color-mix(in srgb, var(--vp-c-bg-soft) 42%, var(--vp-c-brand-soft) 58%);
-    border-color: color-mix(in srgb, var(--vp-c-brand-2) 42%, transparent);
-  }
-
-  .VPNavBarMenuLink > span {
-    display: block !important;
-    line-height: 1.05 !important;
-    white-space: pre-line !important;
-    text-align: center !important;
-    word-break: keep-all;
-  }
-
-  .VPNavBarTitle {
-    flex: 0 0 auto;
-    width: 240px;
-    min-width: 240px;
-    max-width: 240px;
-    margin-right: 8px;
-    overflow: hidden;
-  }
-
-  .VPNavBarTitle .title {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    font-size: 12px;
-  }
-
-  .VPNavBarTitle .logo {
-    flex: 0 0 auto;
-  }
-
-  .DocSearch-Button-Keys {
-    display: none !important;
-  }
-}
-
-@media (min-width: 1280px) {
-  .vp-doc {
-    font-size: clamp(14px, 0.1vw + 11px, 15.2px);
-  }
-
-  .vp-doc p,
-  .vp-doc summary,
-  .vp-doc li,
-  .vp-doc td,
-  .vp-doc th,
-  .vp-doc blockquote > p {
-    line-height: 1.72;
-  }
-}
-
-@media (min-width: 960px) {
-  .VPContent .container {
-    padding-top: 14px;
-    padding-bottom: 14px;
-  }
-
-  .VPDoc.has-aside .content-container,
-  .VPSidebar,
-  .VPDoc.has-aside .aside-container,
-  .VPDoc.has-aside .aside-content {
-    background: color-mix(in srgb, var(--vp-c-bg-soft) 84%, transparent);
-    border: 1px solid color-mix(in srgb, var(--vp-c-divider) 76%, transparent);
-    border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.035);
-  }
-
-  .VPDoc.has-aside .content-container {
-    padding: clamp(18px, 1.8vw, 26px) clamp(20px, 2vw, 30px);
-  }
-
-  .VPSidebar {
-    padding: 10px 8px;
-    font-size: 12px;
   }
 
   .VPSidebarItem.level-0 {
@@ -356,24 +291,22 @@
     margin-top: -4px !important;
   }
 
-  .VPDoc.has-aside .aside-container,
-  .VPDoc.has-aside .aside-content {
-    padding: 10px 12px;
+  .VPSidebar .VPSidebarItem .text {
+    min-width: 0;
+    padding-block: 3px;
+    font-size: 13px;
+    line-height: 19px;
+    overflow-wrap: anywhere;
   }
 
-  .VPSidebarItem .text {
-    font-size: 12px;
-    line-height: 1.35;
+  .VPSidebar .VPSidebarItem.level-0 > .item > .text,
+  .VPSidebar .VPSidebarItem.collapsible > .item > .text {
+    font-size: 14px;
+    font-weight: 650;
   }
 
-  .VPSidebarItem.level-1 .text,
-  .VPSidebarItem.level-2 .text,
-  .VPSidebarItem.level-3 .text,
-  .VPSidebarItem.level-4 .text,
-  .VPSidebarItem.level-5 .text {
-    padding-top: 2px;
-    padding-bottom: 2px;
-    line-height: 20px;
+  .VPSidebar .VPSidebarItem.has-active:not(.is-active) > .item > .text {
+    color: var(--tutorial-nav-accent);
   }
 
   .VPDocOutlineItem .text,
@@ -403,24 +336,28 @@
   }
 }
 
-/* 全局图片样式设置 */
+/* 正文图按内容宽度等比缩放，运行入口徽章保持在行内。 */
 .vp-doc img {
-  max-height: 50vh;
-  /* 最大高度为视口高度的50% */
-  width: auto;
-  /* 保持宽高比 */
-  display: block;
-  /* 居中显示，上下留白 */
+  max-width: 100%;
+  height: auto;
 }
 
-/* 图片说明文字样式 */
-.vp-doc img+em {
+.vp-doc p > img:only-child {
   display: block;
-  text-align: center;
+  margin-inline: auto;
+}
+
+.vp-doc img:is([src$="/colab-badge.svg"], [src*="img.shields.io/badge/"]) {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.vp-doc img + em {
+  display: block;
+  margin-top: 8px;
   color: var(--vp-c-text-2);
   font-size: 0.9em;
-  margin-top: -1rem;
-  margin-bottom: 1.5rem;
+  text-align: center;
 }
 
 /* ============================================================================
@@ -483,9 +420,7 @@
 
 :root {
   --vp-sidebar-width: 260px;
-  --llm-doc-content-max-width: clamp(1080px, 64vw, 1360px);
-  --llm-doc-content-max-width-code: clamp(1180px, 70vw, 1520px);
-  --llm-doc-content-max-width-table: clamp(1240px, 74vw, 1600px);
+  --tutorial-reading-width: 940px;
 }
 
 /* 侧边栏背景色
@@ -671,223 +606,84 @@
       - 使用百分比宽度可以获得更好的响应式效果
    ============================================================================ */
 
-/* ============================================================================
-   内容宽度覆盖规则（解决 688px 限制问题）
-   ============================================================================
-
-   ⚠️ 问题说明：
-   VitePress 默认的内容区域最大宽度被限制为 688px，这是由多个嵌套的 CSS 规则
-   共同作用的结果。仅仅修改 --vp-layout-max-width 变量是不够的，还需要覆盖
-   以下几个关键选择器的 max-width 属性。
-
-   📊 默认宽度计算（在 1440px 窗口宽度下）：
-   1. 整体布局：1440px
-   2. 减去左右边距：1440 - 32 - 32 = 1376px
-   3. 减去侧边栏：1376 - 240 = 1136px
-   4. 减去右侧目录：1136 - 224 = 912px
-   5. 减去内容左右边距：912 - 112 - 112 = 688px
-
-   💡 解决方案：
-   通过覆盖以下选择器的 max-width 属性，可以在宽屏显示器上获得更宽的内容区域。
-
-   参考来源：
-   - https://github.com/vuejs/vitepress/discussions/1646
-   - https://github.com/vuejs/vitepress/discussions/1709
-   ============================================================================ */
-
-/* 1. 无侧边栏时的容器宽度
- * 说明：当页面没有左侧边栏时（如首页），容器的最大宽度
- * 默认值：约 1136px
- * 推荐值：1584px（适合 1920px 宽屏）/ 2000px（适合 2560px 宽屏）
- */
-.VPDoc:not(.has-sidebar) .container {
-  max-width: 100% !important;
+/* 限制正文行宽，并给图、代码和表格留出可用空间。 */
+.VPDoc .container {
+  margin-inline: auto !important;
+  max-width: calc(var(--tutorial-reading-width) + 252px) !important;
+  padding-inline: 0;
 }
 
-/* 2. 无侧边栏时的内容宽度
- * 说明：当页面没有左侧边栏时，主内容区域的最大宽度
- * 默认值：约 912px
- * 推荐值：1264px（适合 1920px 宽屏）/ 1600px（适合 2560px 宽屏）
- */
-.VPDoc:not(.has-sidebar) .content {
-  max-width: 1600px !important;
+.VPDoc .content,
+.VPDoc.has-aside .content {
+  min-width: 0;
 }
 
-/* 3. 有右侧目录时的内容容器宽度（最重要）
- * 说明：当页面有右侧目录（Aside）时，内容容器的最大宽度
- * 这是导致 688px 限制的主要原因
- * 默认值：约 912px
- * 推荐值：1168px（适合 1920px 宽屏）/ 1500px（适合 2560px 宽屏）
- *
- * 💡 这是最关键的规则！
- * 如果你的内容区域被限制在 688px，主要就是这个选择器在起作用。
- */
+.VPDoc .content-container,
 .VPDoc.has-aside .content-container {
-  max-width: min(100%, var(--llm-doc-content-max-width)) !important;
+  max-width: var(--tutorial-reading-width) !important;
 }
 
-/* 代码密集页 / 表格密集页：适度放宽内容宽度 */
+.VPDoc.has-aside .aside:has(.VPDocOutlineItem.root:empty) {
+  display: none;
+}
+
 @media (min-width: 1280px) {
-  .vp-doc:has(pre) .content-container {
-    max-width: min(100%, var(--llm-doc-content-max-width-code)) !important;
+  .VPDoc.has-aside .content {
+    flex: 1 1 0;
+    width: auto;
+    padding-inline: 22px;
   }
 
-  .vp-doc:has(table) .content-container {
-    max-width: min(100%, var(--llm-doc-content-max-width-table)) !important;
+  .VPDoc.has-aside .aside {
+    flex: 0 0 210px;
+    width: 210px;
+    padding-inline-start: 20px;
   }
-}
-
-/* 右侧 outline 也显式收窄，避免内容区两侧都显得过宽 */
-.VPDoc.has-aside .aside {
-  width: 240px !important;
-  min-width: 240px !important;
-  max-width: 240px !important;
-  margin-top: 0;
-}
 
   .VPDoc.has-aside .aside-container,
-  .VPDoc.has-aside .aside-content {
-    width: 240px !important;
-    min-width: 240px !important;
-    max-width: 240px !important;
-    padding-top: calc(var(--vp-nav-height) + var(--vp-layout-top-height, 0px) + var(--vp-doc-top-height, 0px) + 30px) !important;
+  .VPDoc.has-aside .aside-curtain {
+    width: 190px;
   }
-
-/* 如果右侧目录本身为空，直接隐藏，避免 intro / group 页右侧空白过大 */
-.VPDoc.has-aside .aside:has(.VPDocOutlineItem.root:empty) {
-  display: none !important;
 }
 
-/* 4. 通用容器边距重置
- * 说明：移除容器的默认边距，让内容更靠近边缘
- */
-.VPDoc .container {
-  margin: 0;
-}
-
-/* 5. 宽屏正文组对齐
- * 说明：默认主题在宽屏会把“正文 + 右侧目录”整体居中，
- * 这会造成左右两侧出现很大的空白。这里改为左对齐，让正文占满可用宽度。
- */
-@media (min-width: 1280px) {
-  .VPSidebarItem .item {
-    min-width: 0;
+@media (1280px <= width < 1440px) {
+  .VPDoc.has-aside .aside {
+    display: none;
   }
 
-  .VPSidebarItem .link {
-    min-width: 0;
-    flex: 1 1 auto;
-  }
-
-  .VPSidebarItem .text {
+  /* 复用 VitePress 的本页目录菜单，适配仍显示章节侧栏的桌面窗口。 */
+  .Layout .VPLocalNav:not(.empty) {
     display: block;
-    min-width: 0;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
   }
 
-  .VPDoc.has-aside .container {
-    justify-content: flex-start !important;
-    width: 100% !important;
-    max-width: none !important;
-  }
-
-  .VPDoc.has-aside .content {
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    width: auto !important;
-  }
-
-  .VPDoc.has-aside .content-container {
-    width: 100% !important;
-    max-width: min(100%, var(--llm-doc-content-max-width)) !important;
+  .VPLocalNav:not(.has-sidebar) .VPLocalNavOutlineDropdown .items {
+    left: 32px;
   }
 }
 
-/* ============================================================================
-   宽度调整建议
-   ============================================================================
-
-   根据你的显示器分辨率，可以参考以下推荐值：
-
-   📱 1920px 宽屏（Full HD）：
-   :root {
-     --vp-layout-max-width: 90%;
-   }
-   .VPDoc:not(.has-sidebar) .container {
-     max-width: 1584px !important;
-   }
-   .VPDoc:not(.has-sidebar) .content {
-     max-width: 1264px !important;
-   }
-   .VPDoc.has-aside .content-container {
-     max-width: 1168px !important;
-   }
-
-   🖥️ 2560px 宽屏（2K/QHD）：
-   :root {
-     --vp-layout-max-width: 90%;
-   }
-   .VPDoc:not(.has-sidebar) .container {
-     max-width: 2000px !important;
-   }
-   .VPDoc:not(.has-sidebar) .content {
-     max-width: 1600px !important;
-   }
-   .VPDoc.has-aside .content-container {
-     max-width: 1500px !important;
-   }
-
-   🖥️ 3840px 宽屏（4K/UHD）：
-   :root {
-     --vp-layout-max-width: 90%;
-   }
-   .VPDoc:not(.has-sidebar) .container {
-     max-width: 3000px !important;
-   }
-   .VPDoc:not(.has-sidebar) .content {
-     max-width: 2400px !important;
-   }
-   .VPDoc.has-aside .content-container {
-     max-width: 2200px !important;
-   }
-
-   ⚠️ 注意事项：
-   1. 使用 !important 是必要的，因为需要覆盖 VitePress 的内联样式
-   2. 这些修改不会影响移动端布局（< 960px），VitePress 会自动切换为响应式布局
-   3. 建议保持内容宽度在合理范围内，过宽的文本行会影响阅读体验
-   4. 可以使用浏览器开发者工具（F12）实时调整这些值，找到最适合你的宽度
-
-   🔍 如何验证修改效果：
-   1. 打开浏览器开发者工具（F12）
-   2. 选择 Elements 标签
-   3. 找到 <div class="VPDoc has-aside"> 元素
-   4. 查看其子元素 <div class="content-container"> 的 Computed 样式
-   5. 确认 max-width 值已经被成功覆盖
-   ============================================================================ */
-
-/* 表格样式 */
 .vp-doc table {
-  font-size: 13px;
-  line-height: 1.42;
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .vp-doc th,
 .vp-doc td {
-  font-size: 13px;
-  line-height: 1.42;
-  /* white-space: nowrap !important; */
-  /* 不让th，td内容换行显示 */
-  width: 10%;
-  /* 强制均匀分配宽度 */
+  min-width: 7rem;
+  padding: 8px 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  vertical-align: top;
 }
-/* Blockquote 样式调整 */
+
 .vp-doc blockquote {
-  margin: 1.5rem 0;
-  line-height: 1.8;
+  margin: 18px 0;
+  padding: 8px 14px;
+  border-inline-start-color: var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
 }
 
 .vp-doc blockquote p {
-  margin: 0.5rem 0;
+  margin: 6px 0;
+  font-size: 0.92em;
+  line-height: 1.65;
 }
