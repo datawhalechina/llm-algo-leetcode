@@ -85,18 +85,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
   [architecturePath]: taskSidebar(
     'llm_architecture_evolution',
     '模型架构演进',
-    [
-      0,
-      ['注意力与 KV 表示', '04_attention_evolution'],
-      ['归一化与前馈网络', [
-        ['归一化演进', '03_norm_evolution'],
-        ['MLP / FFN 演进', '07_mlp_ffn_evolution'],
-      ]],
-      ['位置与长上下文', '05_rope_position_encoding'],
-      ['MoE 与稀疏容量', '09_moe_sparsity_evolution'],
-      ['SSM 与混合记忆', '10_linear_attention_ssm_and_hybrid'],
-      ['架构审计与选型', '08_representative_models'],
-    ],
+    [0, 1, 2, 3, 4, 5, 6],
     [
       ['架构演进问题链', 'walkthrough'],
       ['问题排查手册', 'casebook'],

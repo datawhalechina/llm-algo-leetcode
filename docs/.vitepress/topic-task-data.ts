@@ -1,3 +1,4 @@
+import { architectureEvolutionTasks } from './architecture-evolution-task-data'
 import { architectureTrainingTasks } from './architecture-training-task-data'
 import { operatorTasks } from './operator-task-data'
 import { performanceTasks } from './performance-task-data'
@@ -37,42 +38,9 @@ export const topicTaskPages: readonly TopicTaskPage[] = [
   ...performanceTasks.map(task => ({ ...task, folder: 'performance_optimization', topicTitle: '性能优化' })),
   ...operatorTasks.map(task => ({ ...task, folder: 'operator_optimization', topicTitle: '算子优化' })),
   ...architectureTrainingTasks.map(task => ({ ...task, folder: 'model_architecture_and_training', topicTitle: '模型架构与训练' })),
+  ...architectureEvolutionTasks.map(task => ({ ...task, folder: 'llm_architecture_evolution', topicTitle: '模型架构演进' })),
   ...inferenceTasks.map(task => ({ ...task, folder: 'inference_optimization', topicTitle: '推理优化' })),
   ...postTrainingTasks.map(task => ({ ...task, folder: 'post_training_optimization', topicTitle: '后训练优化' })),
-  {
-    folder: 'llm_architecture_evolution',
-    topicTitle: '模型架构演进',
-    number: 0,
-    title: '解码器与架构基线',
-    goal: '三篇正文沿同一次解码器前向展开，解释词元编号怎样一步步变成下一词元的预测。',
-    reading: [
-      {
-        title: '01 · 仅解码器主干',
-        href: '/topic_discussion/llm_architecture_evolution/01_transformer_decoder.html',
-        description: '从整体看解码器的输入、各层隐状态和最后给出的词表分数。',
-      },
-      {
-        title: '02 · 分词与输入表示',
-        href: '/topic_discussion/llm_architecture_evolution/02_tokenization_embedding.html',
-        description: '回到前向的输入端，解释分词、词元编号和嵌入向量怎样接在一起。',
-      },
-      {
-        title: '06 · Transformer 块与残差',
-        href: '/topic_discussion/llm_architecture_evolution/06_block_residual_path.html',
-        description: '放大到一个 Transformer 块，分别看注意力和前馈网络产生的结果怎样加回隐状态。',
-      },
-    ],
-    practice: [{
-      title: 'Part 02 · LLaMA3 Block',
-      href: '/02_PyTorch_Algorithms/05_LLaMA3_Block_Tutorial.html',
-      description: 'Notebook 把注意力、前馈网络和残差放进同一个 Block，展示每部分的输入输出怎样衔接。',
-    }],
-    completion: '一次完整的前向记录能把词元嵌入、注意力、前馈网络和两次残差更新连起来。',
-    next: {
-      title: '下一步 · 注意力与 KV 表示',
-      href: '/topic_discussion/llm_architecture_evolution/04_attention_evolution.html',
-    },
-  },
   {
     folder: 'quantization_compression',
     topicTitle: '量化与压缩',

@@ -15,12 +15,12 @@
 | 任务 | 解决什么问题 | 学习入口 |
 |:---|:---|:---|
 | Task 0 | 输入怎样经过解码器，形成下一词元的预测？ | [解码器与架构基线](https://hugging-infra.datawhale.cc/learn/llm-architecture-evolution/task-0.html) |
-| Task 1 | 查询头怎样共享 KV，历史状态要占多少显存？ | [注意力表示演进](./04_attention_evolution.md) |
-| Task 2 | 归一化放在哪里，前馈网络怎样处理隐状态？ | [归一化演进](./03_norm_evolution.md) → [MLP 与前馈网络](./07_mlp_ffn_evolution.md) |
-| Task 3 | 位置怎样进入注意力，模型能读到哪些历史词元？ | [RoPE 与长上下文](./05_rope_position_encoding.md) |
-| Task 4 | 能否增加总参数量，同时控制每个词元的计算量？ | [MoE 与稀疏容量](./09_moe_sparsity_evolution.md) |
-| Task 5 | 把历史压进递推状态后，模型还能保留和读取什么？ | [线性注意力、SSM 与混合记忆](./10_linear_attention_ssm_and_hybrid.md) |
-| Task 6 | 怎样从配置和模块树核对模型实际采用的结构？ | [代表模型与结构审计](./08_representative_models.md) |
+| Task 1 | 查询头怎样共享 KV，历史状态要占多少显存？ | [注意力表示与 KV 压缩](https://hugging-infra.datawhale.cc/learn/llm-architecture-evolution/task-1.html) |
+| Task 2 | 归一化放在哪里，前馈网络怎样处理隐状态？ | [归一化与前馈网络](https://hugging-infra.datawhale.cc/learn/llm-architecture-evolution/task-2.html) |
+| Task 3 | 位置怎样进入注意力，模型能读到哪些历史词元？ | [位置、访问范围与长上下文](https://hugging-infra.datawhale.cc/learn/llm-architecture-evolution/task-3.html) |
+| Task 4 | 能否增加总参数量，同时控制每个词元的计算量？ | [MoE 与稀疏容量](https://hugging-infra.datawhale.cc/learn/llm-architecture-evolution/task-4.html) |
+| Task 5 | 把历史压进递推状态后，模型还能保留和读取什么？ | [递推状态与混合记忆](https://hugging-infra.datawhale.cc/learn/llm-architecture-evolution/task-5.html) |
+| Task 6 | 怎样从配置和模块树核对模型实际采用的结构？ | [架构审计与选型](https://hugging-infra.datawhale.cc/learn/llm-architecture-evolution/task-6.html) |
 
 ## 按需查阅
 
