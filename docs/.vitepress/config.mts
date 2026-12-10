@@ -5,7 +5,9 @@ import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { groupRoute, partRoute, parts } from './course-landing-data'
 import { projectSidebars } from './project-sidebars'
-import { scopedTopicSidebars } from './topic-sidebars'
+import { scopedTopicSidebars, taskPageSidebars } from './topic-sidebars'
+import { topicTaskHref, topicTaskPages } from './topic-task-data'
+import { checkTopicTasks } from './check-topic-tasks'
 
 const mermaidCachePath = new URL('./cache/mermaid-cache.json', import.meta.url)
 const mermaidCache = existsSync(mermaidCachePath)
@@ -31,6 +33,7 @@ const renderMermaidSvg = (content: string) => {
 
 const isEdgeOne = process.env.EDGEONE === '1'
 const baseConfig = isEdgeOne ? '/' : '/hugging-infra/'
+const taskTitles = new Map(topicTaskPages.map(task => [topicTaskHref(task.folder, task.number), task.title]))
 
 function createSidebars(sections: DefaultTheme.SidebarItem[]): DefaultTheme.SidebarMulti {
   const courseSidebars = Object.fromEntries(parts.map(part => {
@@ -45,6 +48,7 @@ function createSidebars(sections: DefaultTheme.SidebarItem[]): DefaultTheme.Side
     ...courseSidebars,
     ...projectSidebars,
     ...scopedTopicSidebars,
+    ...taskPageSidebars,
     '/topic_discussion/intro.md': [
       { text: '查看新版专题总览', link: '/learn/topics' },
     ],
@@ -68,10 +72,21 @@ export default defineConfig({
     if (missing.length) {
       throw new Error(`Missing generated course pages: ${missing.join(', ')}`)
     }
+    checkTopicTasks(outDir, baseConfig)
   },
   markdown: {
     math: true,
     config(md) {
+      md.core.ruler.after('inline', 'topic_task_titles', ({ env, tokens }) => {
+        if (!/^topic_discussion\/[^/]+\/intro\.md$/.test(env.relativePath ?? '')) return
+        tokens.forEach((token, index) => {
+          if (tokens[index - 1]?.type !== 'td_open') return
+          const link = token.children
+          if (link?.length !== 3 || link[0].type !== 'link_open' || link[1].type !== 'text') return
+          const title = taskTitles.get(link[0].attrGet('href') ?? '')
+          if (title) link[1].content = title
+        })
+      })
       const defaultFence = md.renderer.rules.fence
       md.renderer.rules.fence = (tokens, idx, options, env, self) => {
         const token = tokens[idx]

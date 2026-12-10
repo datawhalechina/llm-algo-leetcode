@@ -1,45 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="740" viewBox="0 0 1500 740" role="img" aria-labelledby="title desc">
-  <title id="title">模型架构与训练学习路线</title>
-  <desc id="desc">Task0建立解码器与损失基线，Task1理解注意力、位置和访问范围，Task2从稠密前馈进入按需学习的专家计算。可以直接在选定模型上进入Task4，也可先深入Task3递推与混合记忆。Task4到6依次学习计算图与局部反向，损失归约、梯度累积与有效更新，以及训练状态与重算卸载取舍。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="398" viewBox="0 0 680 398" role="img" aria-labelledby="title desc">
+  <title id="title">模型架构怎样接到训练</title>
+  <desc id="desc">Task 0 把解码器前向预测接到损失。已掌握前向时可直接进入 Task 4 的计算图与局部反向，注意力、专家和混合记忆属于 Task 1 至 3 的结构选读。Task 5 学梯度怎样合成参数更新，Task 6 比较重算和卸载。</desc>
   <defs>
-    <marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#52677d"/></marker>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #172033; }
+      .title { font-size: 30px; font-weight: 700; }
+      .label { font-size: 25px; font-weight: 700; }
+      .caption { font-size: 22px; fill: #475569; }
+      .node { stroke-width: 2; }
+      .line { fill: none; stroke: #475569; stroke-width: 2.4; marker-end: url(#arrow); }
+      .branch { stroke-dasharray: 7 5; }
+    </style>
   </defs>
-  <style>
-    text{font-family:"Noto Sans CJK SC","Microsoft YaHei",sans-serif;fill:#17324d}
-    .title{font-size:32px;font-weight:700}.head{font-size:23px;font-weight:700}.body{font-size:21px;font-weight:400}.note{font-size:19px;font-weight:400;fill:#475569}
-    .node{stroke:#829ab1;stroke-width:2.5;rx:12}.edge{fill:none;stroke:#52677d;stroke-width:3;marker-end:url(#arrow)}.choice{fill:none;stroke:#52677d;stroke-width:3;stroke-dasharray:8 6;marker-end:url(#arrow)}
-  </style>
-  <rect width="1500" height="740" fill="#f8fafc"/>
-  <text x="45" y="48" class="title">从结构选择到一次正确、可比较的训练更新</text>
-  <text x="45" y="82" class="note">实线：稠密 Transformer 的学习主线；虚线：按目标深入递推记忆，结构之间不表示优劣替代。</text>
-  <rect x="70" y="130" width="360" height="95" class="node" fill="#e0f2fe"/>
-  <text x="250" y="166" text-anchor="middle" class="head">Task0 解码器与训练起点</text>
-  <text x="250" y="199" text-anchor="middle" class="body">输入、解码器块、预测与损失</text>
-  <rect x="570" y="130" width="360" height="95" class="node" fill="#e0f2fe"/>
-  <text x="750" y="166" text-anchor="middle" class="head">Task1 注意力、位置与访问</text>
-  <text x="750" y="199" text-anchor="middle" class="body">历史怎样表示、哪些位置可见</text>
-  <rect x="1070" y="130" width="360" height="95" class="node" fill="#e0f2fe"/>
-  <text x="1250" y="166" text-anchor="middle" class="head">Task2 前馈与专家计算</text>
-  <text x="1250" y="199" text-anchor="middle" class="body">先稠密前馈，MoE 按需深入</text>
-  <path d="M430 177 H570" class="edge"/>
-  <path d="M930 177 H1070" class="edge"/>
-  <text x="575" y="284" class="note">选定模型后可直接进入反向传播</text>
-  <rect x="1070" y="350" width="360" height="95" class="node" fill="#e0f2fe"/>
-  <text x="1250" y="386" text-anchor="middle" class="head">Task3 递推与混合记忆</text>
-  <text x="1250" y="419" text-anchor="middle" class="body">历史怎样压缩、更新和检索</text>
-  <rect x="570" y="350" width="360" height="95" class="node" fill="#dcfce7"/>
-  <text x="750" y="386" text-anchor="middle" class="head">Task4 计算图与局部反向</text>
-  <text x="750" y="419" text-anchor="middle" class="body">梯度来源与保存状态</text>
-  <path d="M1120 225 V310 H850 V350" class="edge"/>
-  <path d="M1250 225 V350" class="choice"/>
-  <path d="M1070 397 H930" class="choice"/>
-  <rect x="570" y="590" width="360" height="95" class="node" fill="#dcfce7"/>
-  <text x="750" y="616" text-anchor="middle" class="head">Task5 损失归约、梯度累积</text>
-  <text x="750" y="642" text-anchor="middle" class="head">与有效更新</text>
-  <text x="750" y="669" text-anchor="middle" class="body">加权目标 → 参数更新</text>
-  <rect x="1070" y="590" width="360" height="95" class="node" fill="#fef3c7"/>
-  <text x="1250" y="626" text-anchor="middle" class="head">Task6 状态与重算卸载</text>
-  <text x="1250" y="659" text-anchor="middle" class="body">梯度、质量、峰值与时间</text>
-  <path d="M750 445 V590" class="edge"/>
-  <path d="M930 637 H1070" class="edge"/>
+
+  <rect width="680" height="398" rx="24" fill="#F8FAFC" data-layout-role="background"/>
+  <rect x="12" y="12" width="656" height="374" rx="18" fill="#FFFFFF" stroke="#CBD5E1" data-layout-role="panel"/>
+  <text x="32" y="52" class="title">模型架构怎样接到训练</text>
+
+  <rect id="forward" x="102" y="74" width="476" height="52" rx="12" class="node" fill="#E0F2FE" stroke="#0284C7"/>
+  <text x="340" y="108" class="label" text-anchor="middle">Task 0 · 从解码器前向到损失</text>
+  <path data-source="forward" data-target="structure" d="M240 126V147H168V174" class="line branch"/>
+  <path data-source="forward" data-target="backward" d="M440 126V147H512V174" class="line"/>
+
+  <rect id="structure" x="28" y="174" width="280" height="88" rx="12" class="node" fill="#FFF7ED" stroke="#C2410C"/>
+  <text x="168" y="210" class="label" text-anchor="middle">Task 1–3 · 结构选读</text>
+  <text x="168" y="241" class="caption" text-anchor="middle">注意力、专家、混合记忆</text>
+  <path data-source="structure" data-target="backward" d="M308 199H372" class="line branch"/>
+
+  <rect id="backward" x="372" y="174" width="280" height="50" rx="12" class="node" fill="#DCFCE7" stroke="#15803D"/>
+  <text x="512" y="207" class="label" text-anchor="middle">Task 4 · 计算图与反向</text>
+  <path data-source="backward" data-target="update" d="M512 224V246" class="line"/>
+
+  <rect id="update" x="372" y="246" width="280" height="50" rx="12" class="node" fill="#DCFCE7" stroke="#15803D"/>
+  <text x="512" y="279" class="label" text-anchor="middle">Task 5 · 梯度与更新</text>
+  <path data-source="update" data-target="memory" d="M512 296V318" class="line"/>
+
+  <rect id="memory" x="372" y="318" width="280" height="50" rx="12" class="node" fill="#F3EDFF" stroke="#7C3AED"/>
+  <text x="512" y="351" class="label" text-anchor="middle">Task 6 · 重算与卸载</text>
 </svg>

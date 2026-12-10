@@ -1,4 +1,5 @@
 import type { DefaultTheme } from 'vitepress/theme'
+import { getTopicTask, topicSlug, topicTaskPages, topicTaskPath } from './topic-task-data'
 
 const architecturePath = '/topic_discussion/llm_architecture_evolution/'
 
@@ -6,7 +7,7 @@ const topicTask = (number: number | string, text: string) =>
   `<span class="topic-task-label"><span class="topic-task-number">Task ${number} ·</span> <span class="topic-task-name">${text}</span></span>`
 
 type Lesson = readonly [title: string, page: string]
-type Task = readonly [title: string, pages: string | readonly Lesson[], number?: number | string]
+type Task = number | readonly [title: string, pages: string | readonly Lesson[], number?: number | string]
 type LessonGroup = readonly [title: string, pages: readonly Lesson[]]
 
 function taskSidebar(
@@ -30,9 +31,19 @@ function taskSidebar(
   return [{
     text: `<span class="topic-sidebar-title">${title}</span>`,
     items: [
-      { text: '学习首页', link: '/learn/' + folder.replaceAll('_', '-') },
+      { text: '学习首页', link: '/learn/' + topicSlug(folder) },
       lesson('完整专题导读', 'intro'),
-      ...tasks.map(([label, pages, number], index) => {
+      ...tasks.map((entry, index) => {
+        if (typeof entry === 'number') {
+          const taskPage = getTopicTask(folder, entry)
+          if (!taskPage) throw new Error(`Missing Task ${entry} in ${folder}`)
+          const chapters = taskPage.reading.map(({ title, href }) => [title, href] as const)
+          return {
+            ...group(topicTask(entry, taskPage.title), chapters),
+            link: topicTaskPath(folder, entry),
+          }
+        }
+        const [label, pages, number] = entry
         const text = topicTask(number ?? index, label)
         return typeof pages === 'string'
           ? lesson(text, pages)
@@ -59,15 +70,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
   '/topic_discussion/inference_optimization/': taskSidebar(
     'inference_optimization',
     '推理优化',
-    [
-      ['请求链路与测量基线', '01_request_path_and_metrics'],
-      ['模型前向与计算执行', '02_prefill_and_attention_kernel'],
-      ['解码与投机验证', '03_decoding_strategies'],
-      ['KV Cache 复用', '04_kv_cache_lifecycle_and_reuse'],
-      ['连续批处理与调度', '05_serving_scheduling_and_pd'],
-      ['低精度推理', '06_quantized_inference_and_deployment'],
-      ['端到端复测与决策', '07_benchmark_and_decision'],
-    ],
+    [0, 1, 2, 3, 4, 5, 6],
     labResources.filter(([, page]) => page !== 'formula_reference'),
     [
       ['扩展阅读', [
@@ -83,11 +86,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
     'llm_architecture_evolution',
     '模型架构演进',
     [
-      ['解码器与架构基线', [
-        ['仅解码器主干', '01_transformer_decoder'],
-        ['分词与输入表示', '02_tokenization_embedding'],
-        ['Transformer 块与残差', '06_block_residual_path'],
-      ]],
+      0,
       ['注意力与 KV 表示', '04_attention_evolution'],
       ['归一化与前馈网络', [
         ['归一化演进', '03_norm_evolution'],
@@ -110,7 +109,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
     'model_architecture_and_training',
     '模型架构与训练',
     [
-      ['解码器与训练起点', architecturePath + '01_transformer_decoder'],
+      ['解码器与训练起点', 'intro#task-0-forward-and-loss'],
       ['注意力、位置与历史读取', architecturePath + '04_attention_evolution'],
       ['前馈网络与稀疏专家', architecturePath + '07_mlp_ffn_evolution'],
       ['SSM 与混合记忆', architecturePath + '10_linear_attention_ssm_and_hybrid'],
@@ -128,17 +127,14 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
     'post_training_optimization',
     '后训练优化',
     [
-      ['目标诊断与阶段准入', '04_end_to_end_experiment'],
+      0,
       ['数据准备与监督目标', '01_sft_data_and_loss'],
       ['更新范围与高效适配', [
         ['LoRA、PEFT 与训练对象', '02_lora_peft_design'],
         ['训练控制与低资源 SFT', '03_training_control'],
       ]],
       ['偏好数据与离线优化', '05_dpo_and_preference_optimization'],
-      ['奖励与在线策略更新', [
-        ['奖励信号、PPO 与 RLHF', '06_rlhf_and_ppo_system_cost'],
-        ['GRPO、RLOO 与组内奖励', '07_grpo_and_groupwise_alignment'],
-      ]],
+      4,
       ['轨迹、执行与恢复', [
         ['轨迹生命周期与环境交互', '08_trajectory_lifecycle_and_environment_interaction'],
         ['在线训练交付与执行系统', '09_rl_execution_system_and_efficiency'],
@@ -181,7 +177,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
     'operator_optimization',
     '算子优化',
     [
-      ['优化对象与比较基线', '01_optimization_targets_and_baselines'],
+      0,
       ['图编译、融合与准备成本', '02_graph_compilation_and_fusion'],
       ['布局、逐元素融合与归约', '03_kernel_semantics_and_memory'],
       ['矩阵分块与 Attention', '04_attention_and_inference_data_paths'],
@@ -208,7 +204,8 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
     'quantization_compression',
     '量化与压缩',
     [
-      ['量化对象、表示与粒度', '01_quantization_object_and_error', '0–1'],
+      0,
+      1,
       ['校准范围与误差验证', '02_ptq_and_qat_timing', 2],
       ['低比特适配与训练', '03_low_bit_training_adaptation', 3],
       ['推理量化与位宽分配', [
@@ -317,3 +314,10 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
     ],
   ),
 }
+
+export const taskPageSidebars = Object.fromEntries(
+  [...new Set(topicTaskPages.map(task => task.folder))].map(folder => [
+    `/learn/${topicSlug(folder)}/`,
+    scopedTopicSidebars[`/topic_discussion/${folder}/`],
+  ]),
+)
