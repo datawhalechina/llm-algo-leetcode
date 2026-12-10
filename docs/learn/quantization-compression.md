@@ -8,6 +8,7 @@ footer: false
 
 <script setup>
 import LearningLanding from '../.vitepress/theme/LearningLanding.vue'
+import { topicTaskPath } from '../.vitepress/topic-task-data'
 
 const page = {
   "parent": { "title": "专题总览", "href": "/learn/topics.html" },
@@ -15,9 +16,9 @@ const page = {
   "title": "量化与压缩",
   "description": "判断哪些状态适合低精度表示，并核对误差、质量与实际执行路径。",
   "start": {
-    "title": "找到量化对象与误差来源",
-    "href": "/topic_discussion/quantization_compression/01_quantization_object_and_error.html",
-    "description": "分清权重、激活和 KV Cache，再看缩放粒度怎样改变误差。"
+    "title": "Task 0 · 找到量化对象与误差来源",
+    "href": topicTaskPath('quantization_compression', 0) + '.html',
+    "description": "这一任务区分权重、激活、训练状态和 KV Cache，说明量化分别能省什么资源。"
   },
   "intro": "/topic_discussion/quantization_compression/intro.html",
   "next": [
@@ -53,9 +54,9 @@ const page = {
     }
   ],
   "map": {
-    "src": "/topic_discussion/quantization_compression/quantization_knowledge_map.svg",
-    "alt": "量化与压缩学习地图",
-    "caption": "按量化对象选择机制，再检查产物与执行条件。"
+    "src": "/topic_discussion/quantization_compression/quantization_strategy_map.svg",
+    "alt": "量化与压缩路线图，从对象与误差出发，分训练与推理两条路线，最后验证效果",
+    "caption": "先确认要压哪一块，再按训练或推理目标选择方法。"
   }
 }
 </script>
