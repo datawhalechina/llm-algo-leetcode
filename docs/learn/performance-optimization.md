@@ -33,7 +33,7 @@ const page = {
   "map": {
     "src": "/topic_discussion/performance_optimization/performance_optimization_roadmap.svg",
     "alt": "性能优化学习地图",
-    "caption": "训练和推理共用测量与诊断方法，单项复测后再比较组合收益。"
+    "caption": "训练和推理共用时间和显存的测量方法。图中也列出单项改动和多项改动一起使用时的比较。"
   }
 }
 </script>

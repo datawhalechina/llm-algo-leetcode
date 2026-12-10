@@ -1,6 +1,6 @@
 # 性能优化（Performance Optimization）
 
-训练步变慢、显存顶满、服务尾延迟升高，背后的原因可能完全不同。先复现现象、测清时间和显存花在哪里，再改一项并用同样的条件复测。
+训练步变慢、显存顶满、服务尾延迟升高，背后的原因可能完全不同。这条路线说明怎样定位时间和显存花在哪里，以及如何用相同条件判断一项改动是否有效。
 
 ## Task 0 · 建立可重复的基线
 
@@ -8,7 +8,7 @@
 
 ## 学习路线
 
-已有基线时，按想查的问题进入对应任务。先找等待发生在什么阶段，或者哪些对象一起占着显存，再选择改动。
+时间分析关注等待发生在哪个阶段，显存分析关注哪些数据同时占着空间。两者给出的线索适用于不同的改动。
 
 | 任务 | 解决什么问题 | 学习入口 |
 |:---|:---|:---|
@@ -22,6 +22,6 @@
 
 ## 按需查阅
 
-- 需要补测量方法时，查[测量与诊断方法](./methods/intro.md)。想跟一个完整过程，读[性能优化问题链](./walkthrough.md)。
-- 要运行实验，先看[实验环境与预检](./quickstart.md)，再用[测量资产表](./measurement_assets.md)找对应记录。要自行完成端到端对照，可做 [Part 05 的性能优化与回归项目](../../05_Integrated_Projects_and_Decisions/03_Performance_Optimization_Delivery/index.md)。
-- 想查某类瓶颈该收集哪些证据，可以打开[性能问题与验证对照图](../../docs/public/topic_discussion/performance_optimization/performance_optimization_knowledge_map.svg)。
+- [测量与诊断方法](./methods/intro.md)说明如何看时间线、显存和重复测量的结果。[性能优化问题链](./walkthrough.md)把这些方法用于一次完整的性能比较。
+- [实验环境与预检](./quickstart.md)说明软硬件要求，[测量资产表](./measurement_assets.md)列出实验和记录位置。[Part 05 的性能优化与回归项目](../../05_Integrated_Projects_and_Decisions/03_Performance_Optimization_Delivery/index.md)比较整个训练步在优化前后的变化。
+- [性能问题与验证对照图](../../docs/public/topic_discussion/performance_optimization/performance_optimization_knowledge_map.svg)把常见瓶颈与相应的测量方法放在一起。

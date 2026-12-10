@@ -1,14 +1,16 @@
 # 算子优化（Operator Optimization）
 
-同样做一次计算，为什么换成 Triton 或 CUDA 以后有时反而更慢？先核对两种实现的输出，再分清时间花在计算、数据搬运还是任务提交上。
+同样做一次计算，为什么换成 Triton 或 CUDA 以后有时反而更慢？两种实现的输出一致时，耗时差异可以从计算、数据搬运或任务提交中解释。
 
-## Task 0 · 做一次向量加法对照
+<a id="task-0-·-做一次向量加法对照"></a>
+
+## Task 0 · 向量加法对照
 
 向量加法用相同输入对照 PyTorch 和 Triton 的输出，区分整块和尾块。计时环节采用相同的测量范围。
 
 ## 学习路线
 
-已定位到中间张量写回，先看图编译和融合。内核本身占主要时间时，看布局、归约与分块。若时间主要花在传输和调用间隙，直接看 Task 5 的运行时方法。
+图编译和融合解释中间张量为何写回显存，以及融合怎样减少读写。布局、归约和分块关注内核本身的耗时。Task 5 的运行时方法关注数据传输和内核调用之间的等待。
 
 | 任务 | 解决什么问题 | 学习入口 |
 |:---|:---|:---|
@@ -22,6 +24,6 @@
 
 ## 按需查阅
 
-- 想看一个算子从定位到复测的过程，读[算子优化问题链](./walkthrough.md)。遇到错误或性能回退，查[判断手册](./casebook.md)。
-- 要运行练习，先看[环境 Quickstart](./quickstart.md)，再从[实验资产表](./experiment_assets.md)找对应 Notebook。要做独立的组件对照，可以进入 [Part 05 的算子优化交付项目](../../05_Integrated_Projects_and_Decisions/05_Operator_Optimization_Delivery/index.md)。
-- 想查某种计算该补哪些原理，可以打开[算子机制与验证对照图](../../docs/public/topic_discussion/operator_optimization/operator_optimization_knowledge_map.svg)。想对照几种融合方式，可以看[融合图解](../../docs/public/topic_discussion/operator_optimization/operator_fusion_theme.svg)。
+- [算子优化问题链](./walkthrough.md)记录一次算子优化中怎样定位原因、修改和复测。[判断手册](./casebook.md)按错误现象和性能回退整理可能原因。
+- [实验准备](./quickstart.md)说明运行所需的软硬件，[实验资产表](./experiment_assets.md)列出对应 Notebook。[Part 05 的算子优化交付项目](../../05_Integrated_Projects_and_Decisions/05_Operator_Optimization_Delivery/index.md)比较替换组件前后的正确性、延迟和显存。
+- [算子机制与验证对照图](../../docs/public/topic_discussion/operator_optimization/operator_optimization_knowledge_map.svg)列出常见计算及相应的验证方法。[融合图解](../../docs/public/topic_discussion/operator_optimization/operator_fusion_theme.svg)展示几种融合方式如何处理各自的中间结果。

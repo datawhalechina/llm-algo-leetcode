@@ -2,7 +2,7 @@
 layout: page
 sidebar: false
 title: 算子优化
-description: 从算子的数值语义和运行轨迹出发，选择图融合、内核实现或运行时改动。
+description: 这条路线比较图融合、内核实现和运行时调度怎样影响算子的输出、显存读写和耗时。
 footer: false
 ---
 
@@ -16,7 +16,7 @@ const page = {
   "parent": { "title": "专题总览", "href": "/learn/topics.html" },
   "section": "跨 Part 学习路线",
   "title": "算子优化",
-  "description": "从算子的数值语义和运行轨迹出发，选择图融合、内核实现或运行时改动。",
+  "description": "这条路线比较图融合、内核实现和运行时调度怎样影响算子的输出、显存读写和耗时。",
   "start": topicTaskEntry(folder, 0),
   "intro": "/topic_discussion/operator_optimization/intro.html",
   "sections": topicTaskSections(folder),

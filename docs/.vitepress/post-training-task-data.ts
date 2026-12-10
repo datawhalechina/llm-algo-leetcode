@@ -6,7 +6,7 @@ const part02 = '/02_PyTorch_Algorithms/'
 export const postTrainingTasks: readonly TopicTask[] = [
   {
     number: 0,
-    title: '目标诊断与阶段准入',
+    title: '判断是否需要后训练',
     goal: '同样是回答出错，改提示、补外部信息、接工具和更新参数解决的是不同问题。这里从一组可复现的失败出发比较这些方法。',
     reading: [{
       title: '问题链 · 先判断是否需要改变模型参数',
@@ -14,7 +14,7 @@ export const postTrainingTasks: readonly TopicTask[] = [
       description: '同一例子区分答错和格式出错，展示如何用提示、计算工具和检索复测已有模型。',
     }],
     practice: [{
-      title: 'Part 02 · 后训练准入练习',
+      title: 'Part 02 · 判断是否需要微调',
       href: part02 + '33_Fine_Tuning_Readiness.html',
       description: '练习用失败记录、示范和评测条件比较不同干预，说明哪些情况已有模型足以解决。',
     }],
@@ -45,7 +45,7 @@ export const postTrainingTasks: readonly TopicTask[] = [
       href: topic + '04_end_to_end_experiment.html#sft-upgrade-conditions',
       description: '针对已经有监督微调基线的情况，解释何时继续补示范、何时考虑其他反馈。',
     }],
-    completion: '诊断记录能对应上失败现象、已有反馈和选择的改进方法，并保留用于复测的条件。',
+    completion: '能用一个答错的例子，说明手头有哪些参考答案或反馈，为什么改提示、补检索或微调，并用同一组输入复测。',
   },
   {
     number: 1,
@@ -60,7 +60,7 @@ export const postTrainingTasks: readonly TopicTask[] = [
     ],
     practice: [
       {
-        title: "Part 02 · 数据契约与泄漏审计",
+        title: "Part 02 · 检查数据格式与评测泄漏",
         href: "/02_PyTorch_Algorithms/32_Data_Engineering_for_SFT.html",
         description: "练习检查样本来源、切分和训练评测之间的重合。",
       },
@@ -189,11 +189,11 @@ export const postTrainingTasks: readonly TopicTask[] = [
   },
   {
     number: 6,
-    title: "独立评测与采用决策",
-    goal: "平均分提高时，一些能力或失败样本仍可能退化。采用判断还要看固定条件下的质量保持和资源预算。",
+    title: "用独立评测比较方案",
+    goal: "平均分提高时，有些题仍可能比原来答得差。这里用同一套题目比较不同能力的表现，也记录各方案需要的时间和显存。",
     reading: [
       {
-        title: "独立评测与采用决策",
+        title: "用独立评测比较方案",
         href: "/topic_discussion/post_training_optimization/10_evaluation_and_adoption_decision.html",
         description: "正文用同一任务和评分方法比较基线与候选，说明为什么总分不能替代失败切片。",
       },
@@ -212,6 +212,6 @@ export const postTrainingTasks: readonly TopicTask[] = [
         description: "项目从固定基座和本地数据出发，提供端到端训练、评测与对照。",
       },
     ],
-    completion: "候选比较包含固定评测条件、能力回归、失败样本和采用或回退的理由。",
+    completion: "能用同一套题目找出哪些能力进步、哪些退步，并用具体错例说明为什么保留改动或切回原来的方法。",
   },
 ]
