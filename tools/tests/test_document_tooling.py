@@ -91,6 +91,24 @@ class DocumentToolingTests(unittest.TestCase):
             "[section](./one.md#intro) [cell](./one.md)",
         )
 
+    def test_generated_task_links_use_the_site_base(self):
+        text = (
+            "[task](https://hugging-infra.datawhale.cc/learn/quantization-compression/task-1.html) "
+            "[external](https://example.com/learn/quantization-compression/task-1.html)"
+        )
+        self.assertEqual(
+            converter.normalize_markdown_links(text),
+            "[task](/learn/quantization-compression/task-1.html) "
+            "[external](https://example.com/learn/quantization-compression/task-1.html)",
+        )
+
+    def test_public_asset_links_point_to_site_root(self):
+        text = "[diagram](../../docs/public/topic/map.svg) ![diagram](../../docs/public/topic/map.svg)"
+        self.assertEqual(
+            converter.normalize_markdown_links(text),
+            "[diagram](/topic/map.svg) ![diagram](../../public/topic/map.svg)",
+        )
+
     def test_explicit_empty_directory_does_not_fall_back_to_all_parts(self):
         """A local conversion must not silently select unrelated chapters."""
         with tempfile.TemporaryDirectory() as directory, working_directory(directory):
