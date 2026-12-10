@@ -133,7 +133,10 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
   '/topic_discussion/data_engineering/': taskSidebar(
     'data_engineering',
     '数据工程与模型评测',
-    labResources.filter(([, page]) => page !== 'quickstart'),
+    [
+      ['发展历史与趋势', 'extension'],
+      ...labResources.filter(([, page]) => page !== 'quickstart'),
+    ],
   ),
   '/topic_discussion/deployment_heterogeneous/': taskSidebar(
     'deployment_heterogeneous',

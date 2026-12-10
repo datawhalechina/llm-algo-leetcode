@@ -1,0 +1,109 @@
+<svg width="824" height="491"
+ viewBox="0.00 0.00 823.56 490.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title>机器学习的阶段变化与语言模型三个训练阶段</title>
+<metadata><![CDATA[
+flowchart LR
+    subgraph ERA["三次底层范式跃迁"]
+        direction TB
+        ML["传统 ML 时代\n小规模表格 + 人工特征工程"] --> DL["监督 DL 时代\n大规模人工精标 (ImageNet / SQuAD)\n专才模型 · 卡在标注成本"] --> LLM["大模型 LLM 时代\n自监督学习 + 全生命周期数据工程\n通才模型 · 跨任务与真实环境评测"]
+    end
+
+    subgraph STAGES["现代大模型『三阶段』数据漏斗（体量逐级浓缩，质量密度逐级跃升）"]
+        direction TB
+        S1["1. 预训练 (Pre-training)\n数万亿 ~ 十余万亿词元\n洗净全网语料，筑牢语言规律与广泛世界常识"] --> S2["2. 中期训练 (Mid-training)\n数百亿 ~ 数千亿高纯度词元\n集中注入数理推理、高质代码、合成教材与超长文档"] --> S3["3. 后训练 (Post-training)\n数千 ~ 数百万条精标或可验证任务\nSFT 指令遵循 → 偏好对齐 (RLHF/DPO) → 可验证强化学习 (RLVR)"]
+    end
+
+    LLM --> STAGES
+]]></metadata>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 473.28)">
+<title>model</title>
+<polygon fill="#ffffff" stroke="transparent" points="-17.28,17.28 -17.28,-473.28 806.28,-473.28 806.28,17.28 -17.28,17.28"/>
+<g id="clust1" class="cluster">
+<title>cluster_ERA</title>
+<path fill="#f7faff" stroke="#b7cbdc" d="M20,-8C20,-8 289,-8 289,-8 295,-8 301,-14 301,-20 301,-20 301,-270 301,-270 301,-276 295,-282 289,-282 289,-282 20,-282 20,-282 14,-282 8,-276 8,-270 8,-270 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text text-anchor="middle" x="154.5" y="-266.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">三次底层范式跃迁</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_STAGES</title>
+<path fill="#f7faff" stroke="#b7cbdc" d="M324,-159C324,-159 769,-159 769,-159 775,-159 781,-165 781,-171 781,-171 781,-436 781,-436 781,-442 775,-448 769,-448 769,-448 324,-448 324,-448 318,-448 312,-442 312,-436 312,-436 312,-171 312,-171 312,-165 318,-159 324,-159"/>
+<text text-anchor="middle" x="546.5" y="-432.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">现代大模型『三阶段』数据漏斗（体量逐级浓缩，质量密度逐级跃升）</text>
+</g>
+<!-- ML -->
+<g id="node1" class="node">
+<title>ML</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M241,-74C241,-74 68,-74 68,-74 62,-74 56,-68 56,-62 56,-62 56,-38 56,-38 56,-32 62,-26 68,-26 68,-26 241,-26 241,-26 247,-26 253,-32 253,-38 253,-38 253,-62 253,-62 253,-68 247,-74 241,-74"/>
+<text text-anchor="middle" x="154.5" y="-53.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">传统 ML 时代</text>
+<text text-anchor="middle" x="154.5" y="-38.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">小规模表格 + 人工特征工程</text>
+</g>
+<!-- DL -->
+<g id="node2" class="node">
+<title>DL</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M271,-157.5C271,-157.5 38,-157.5 38,-157.5 32,-157.5 26,-151.5 26,-145.5 26,-145.5 26,-106.5 26,-106.5 26,-100.5 32,-94.5 38,-94.5 38,-94.5 271,-94.5 271,-94.5 277,-94.5 283,-100.5 283,-106.5 283,-106.5 283,-145.5 283,-145.5 283,-151.5 277,-157.5 271,-157.5"/>
+<text text-anchor="middle" x="154.5" y="-137.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">监督 DL 时代</text>
+<text text-anchor="middle" x="154.5" y="-122.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">大规模人工精标 (ImageNet / SQuAD)</text>
+<text text-anchor="middle" x="154.5" y="-107.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">专才模型 · 卡在标注成本</text>
+</g>
+<!-- ML&#45;&gt;DL -->
+<g id="edge1" class="edge">
+<title>ML&#45;&gt;DL</title>
+<path fill="none" stroke="#59748b" d="M154.5,-74.05C154.5,-78.59 154.5,-83.14 154.5,-87.68"/>
+<polygon fill="#59748b" stroke="#59748b" points="152.23,-87.84 154.5,-94.34 156.78,-87.84 152.23,-87.84"/>
+</g>
+<!-- LLM -->
+<g id="node3" class="node">
+<title>LLM</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M265.5,-240.5C265.5,-240.5 43.5,-240.5 43.5,-240.5 37.5,-240.5 31.5,-234.5 31.5,-228.5 31.5,-228.5 31.5,-189.5 31.5,-189.5 31.5,-183.5 37.5,-177.5 43.5,-177.5 43.5,-177.5 265.5,-177.5 265.5,-177.5 271.5,-177.5 277.5,-183.5 277.5,-189.5 277.5,-189.5 277.5,-228.5 277.5,-228.5 277.5,-234.5 271.5,-240.5 265.5,-240.5"/>
+<text text-anchor="middle" x="154.5" y="-220.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">大模型 LLM 时代</text>
+<text text-anchor="middle" x="154.5" y="-205.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">自监督学习 + 全生命周期数据工程</text>
+<text text-anchor="middle" x="154.5" y="-190.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">通才模型 · 跨任务与真实环境评测</text>
+</g>
+<!-- DL&#45;&gt;LLM -->
+<g id="edge2" class="edge">
+<title>DL&#45;&gt;LLM</title>
+<path fill="none" stroke="#59748b" d="M154.5,-157.77C154.5,-162.06 154.5,-166.35 154.5,-170.64"/>
+<polygon fill="#59748b" stroke="#59748b" points="152.23,-170.88 154.5,-177.38 156.78,-170.88 152.23,-170.88"/>
+</g>
+<!-- S1 -->
+<g id="node4" class="node">
+<title>S1</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M690.5,-240.5C690.5,-240.5 402.5,-240.5 402.5,-240.5 396.5,-240.5 390.5,-234.5 390.5,-228.5 390.5,-228.5 390.5,-189.5 390.5,-189.5 390.5,-183.5 396.5,-177.5 402.5,-177.5 402.5,-177.5 690.5,-177.5 690.5,-177.5 696.5,-177.5 702.5,-183.5 702.5,-189.5 702.5,-189.5 702.5,-228.5 702.5,-228.5 702.5,-234.5 696.5,-240.5 690.5,-240.5"/>
+<text text-anchor="middle" x="546.5" y="-220.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">1. 预训练 (Pre&#45;training)</text>
+<text text-anchor="middle" x="546.5" y="-205.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">数万亿 ~ 十余万亿词元</text>
+<text text-anchor="middle" x="546.5" y="-190.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">洗净全网语料，筑牢语言规律与广泛世界常识</text>
+</g>
+<!-- LLM&#45;&gt;S1 -->
+<g id="edge5" class="edge">
+<title>LLM&#45;&gt;S1</title>
+<path fill="none" stroke="#59748b" d="M277.56,-209C286.63,-209 295.95,-209 305.42,-209"/>
+<polygon fill="#59748b" stroke="#59748b" points="305.5,-211.28 312,-209 305.5,-206.73 305.5,-211.28"/>
+</g>
+<!-- S2 -->
+<g id="node5" class="node">
+<title>S2</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M711.5,-323.5C711.5,-323.5 381.5,-323.5 381.5,-323.5 375.5,-323.5 369.5,-317.5 369.5,-311.5 369.5,-311.5 369.5,-272.5 369.5,-272.5 369.5,-266.5 375.5,-260.5 381.5,-260.5 381.5,-260.5 711.5,-260.5 711.5,-260.5 717.5,-260.5 723.5,-266.5 723.5,-272.5 723.5,-272.5 723.5,-311.5 723.5,-311.5 723.5,-317.5 717.5,-323.5 711.5,-323.5"/>
+<text text-anchor="middle" x="546.5" y="-303.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">2. 中期训练 (Mid&#45;training)</text>
+<text text-anchor="middle" x="546.5" y="-288.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">数百亿 ~ 数千亿高纯度词元</text>
+<text text-anchor="middle" x="546.5" y="-273.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">集中注入数理推理、高质代码、合成教材与超长文档</text>
+</g>
+<!-- S1&#45;&gt;S2 -->
+<g id="edge3" class="edge">
+<title>S1&#45;&gt;S2</title>
+<path fill="none" stroke="#59748b" d="M546.5,-240.77C546.5,-245.06 546.5,-249.35 546.5,-253.64"/>
+<polygon fill="#59748b" stroke="#59748b" points="544.23,-253.88 546.5,-260.38 548.78,-253.88 544.23,-253.88"/>
+</g>
+<!-- S3 -->
+<g id="node6" class="node">
+<title>S3</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M751,-406.5C751,-406.5 342,-406.5 342,-406.5 336,-406.5 330,-400.5 330,-394.5 330,-394.5 330,-355.5 330,-355.5 330,-349.5 336,-343.5 342,-343.5 342,-343.5 751,-343.5 751,-343.5 757,-343.5 763,-349.5 763,-355.5 763,-355.5 763,-394.5 763,-394.5 763,-400.5 757,-406.5 751,-406.5"/>
+<text text-anchor="middle" x="546.5" y="-386.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">3. 后训练 (Post&#45;training)</text>
+<text text-anchor="middle" x="546.5" y="-371.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">数千 ~ 数百万条精标或可验证任务</text>
+<text text-anchor="middle" x="546.5" y="-356.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">SFT 指令遵循 → 偏好对齐 (RLHF/DPO) → 可验证强化学习 (RLVR)</text>
+</g>
+<!-- S2&#45;&gt;S3 -->
+<g id="edge4" class="edge">
+<title>S2&#45;&gt;S3</title>
+<path fill="none" stroke="#59748b" d="M546.5,-323.77C546.5,-328.06 546.5,-332.35 546.5,-336.64"/>
+<polygon fill="#59748b" stroke="#59748b" points="544.23,-336.88 546.5,-343.38 548.78,-336.88 544.23,-336.88"/>
+</g>
+</g>
+</svg>

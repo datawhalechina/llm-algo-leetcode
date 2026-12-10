@@ -1,0 +1,149 @@
+<svg width="954" height="799"
+ viewBox="0.00 0.00 953.56 798.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title>数据工程流水线、模型评测和失败结果回流</title>
+<metadata><![CDATA[
+flowchart TB
+    subgraph DATA_PIPE["数据工程流水线（按训练生命周期分层供给）"]
+        direction LR
+        P1["1. 采集与保结构抽取\n网页 WARC (trafilatura) · 代码 · PDF\n保住表格键值、代码块与公式行关系"] --> P2["2. 分语种过滤与细粒度去重\n按语种自适应阈值 (FineWeb2)\nMinHash + 子串去重 + 被删样本抽检"] --> P3["3. 模型打分蒸馏、忠实改写与去污染\n轻量教育/推理价值打分器分级\n残帖忠实改写 + 剔除评测集同簇文本"] --> P4["4. 三阶段分层投喂\n预训练：十万亿通用底盘\n中期退火：高纯度代码/数学/长文档\n后训练：SFT → 偏好对 → RLVR 沙箱"]
+    end
+
+    subgraph EVAL_PIPE["模型评测流水线（层层防虚高与细粒度归因）"]
+        direction LR
+        E1["1. 按『文档簇』隔离切分\n原件、转载、改写及衍生题整组打包\n严分开发集 (Dev) 与一次性封存集 (Test)"] --> E2["2. 锁定统一推理与环境契约\n固定提示模板、解码温度、\n最大输出长度与沙箱工具权限"] --> E3["3. 多路客观判分与裁判纠偏\n单元测试 / 结论+依据双判分 /\n双序交换+事实锚定的大模型裁判"] --> E4["4. 核心分片拆解与探针诊断\n拒看单一均分，紧盯高优分片涨跌\n跑同义改写(鲁棒)与反事实换证据(忠实度)"]
+    end
+
+    DATA_PIPE -->|"输出各阶段检查点模型"| EVAL_PIPE
+    EVAL_PIPE -->|"定位短板分片 → 定向回流中期退火或后训练数据\n定期审计考卷自身漏洞，轮换新封存验收集"| DATA_PIPE
+]]></metadata>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 781.28)">
+<title>model</title>
+<polygon fill="#ffffff" stroke="transparent" points="-17.28,17.28 -17.28,-781.28 936.28,-781.28 936.28,17.28 -17.28,17.28"/>
+<g id="clust1" class="cluster">
+<title>cluster_DATA_PIPE</title>
+<path fill="#f7faff" stroke="#b7cbdc" d="M20,-8C20,-8 301,-8 301,-8 307,-8 313,-14 313,-20 313,-20 313,-442 313,-442 313,-448 307,-454 301,-454 301,-454 20,-454 20,-454 14,-454 8,-448 8,-442 8,-442 8,-20 8,-20 8,-14 14,-8 20,-8"/>
+<text text-anchor="middle" x="160.5" y="-438.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">数据工程流水线（按训练生命周期分层供给）</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_EVAL_PIPE</title>
+<path fill="#f7faff" stroke="#b7cbdc" d="M600,-324C600,-324 899,-324 899,-324 905,-324 911,-330 911,-336 911,-336 911,-744 911,-744 911,-750 905,-756 899,-756 899,-756 600,-756 600,-756 594,-756 588,-750 588,-744 588,-744 588,-336 588,-336 588,-330 594,-324 600,-324"/>
+<text text-anchor="middle" x="749.5" y="-740.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">模型评测流水线（层层防虚高与细粒度归因）</text>
+</g>
+<!-- P1 -->
+<g id="node1" class="node">
+<title>P1</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M283,-89.5C283,-89.5 38,-89.5 38,-89.5 32,-89.5 26,-83.5 26,-77.5 26,-77.5 26,-38.5 26,-38.5 26,-32.5 32,-26.5 38,-26.5 38,-26.5 283,-26.5 283,-26.5 289,-26.5 295,-32.5 295,-38.5 295,-38.5 295,-77.5 295,-77.5 295,-83.5 289,-89.5 283,-89.5"/>
+<text text-anchor="middle" x="160.5" y="-69.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">1. 采集与保结构抽取</text>
+<text text-anchor="middle" x="160.5" y="-54.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">网页 WARC (trafilatura) · 代码 · PDF</text>
+<text text-anchor="middle" x="160.5" y="-39.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">保住表格键值、代码块与公式行关系</text>
+</g>
+<!-- P2 -->
+<g id="node2" class="node">
+<title>P2</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M275,-192.5C275,-192.5 46,-192.5 46,-192.5 40,-192.5 34,-186.5 34,-180.5 34,-180.5 34,-141.5 34,-141.5 34,-135.5 40,-129.5 46,-129.5 46,-129.5 275,-129.5 275,-129.5 281,-129.5 287,-135.5 287,-141.5 287,-141.5 287,-180.5 287,-180.5 287,-186.5 281,-192.5 275,-192.5"/>
+<text text-anchor="middle" x="160.5" y="-172.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">2. 分语种过滤与细粒度去重</text>
+<text text-anchor="middle" x="160.5" y="-157.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">按语种自适应阈值 (FineWeb2)</text>
+<text text-anchor="middle" x="160.5" y="-142.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">MinHash + 子串去重 + 被删样本抽检</text>
+</g>
+<!-- P1&#45;&gt;P2 -->
+<g id="edge1" class="edge">
+<title>P1&#45;&gt;P2</title>
+<path fill="none" stroke="#59748b" d="M160.5,-89.79C160.5,-100.69 160.5,-111.59 160.5,-122.5"/>
+<polygon fill="#59748b" stroke="#59748b" points="158.23,-122.79 160.5,-129.29 162.78,-122.79 158.23,-122.79"/>
+</g>
+<!-- P3 -->
+<g id="node3" class="node">
+<title>P3</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M276,-295.5C276,-295.5 45,-295.5 45,-295.5 39,-295.5 33,-289.5 33,-283.5 33,-283.5 33,-244.5 33,-244.5 33,-238.5 39,-232.5 45,-232.5 45,-232.5 276,-232.5 276,-232.5 282,-232.5 288,-238.5 288,-244.5 288,-244.5 288,-283.5 288,-283.5 288,-289.5 282,-295.5 276,-295.5"/>
+<text text-anchor="middle" x="160.5" y="-275.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">3. 模型打分蒸馏、忠实改写与去污染</text>
+<text text-anchor="middle" x="160.5" y="-260.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">轻量教育/推理价值打分器分级</text>
+<text text-anchor="middle" x="160.5" y="-245.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">残帖忠实改写 + 剔除评测集同簇文本</text>
+</g>
+<!-- P2&#45;&gt;P3 -->
+<g id="edge2" class="edge">
+<title>P2&#45;&gt;P3</title>
+<path fill="none" stroke="#59748b" d="M160.5,-192.79C160.5,-203.69 160.5,-214.59 160.5,-225.5"/>
+<polygon fill="#59748b" stroke="#59748b" points="158.23,-225.79 160.5,-232.29 162.78,-225.79 158.23,-225.79"/>
+</g>
+<!-- P4 -->
+<g id="node4" class="node">
+<title>P4</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M276,-413C276,-413 45,-413 45,-413 39,-413 33,-407 33,-401 33,-401 33,-347 33,-347 33,-341 39,-335 45,-335 45,-335 276,-335 276,-335 282,-335 288,-341 288,-347 288,-347 288,-401 288,-401 288,-407 282,-413 276,-413"/>
+<text text-anchor="middle" x="160.5" y="-392.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">4. 三阶段分层投喂</text>
+<text text-anchor="middle" x="160.5" y="-377.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">预训练：十万亿通用底盘</text>
+<text text-anchor="middle" x="160.5" y="-362.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">中期退火：高纯度代码/数学/长文档</text>
+<text text-anchor="middle" x="160.5" y="-347.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">后训练：SFT → 偏好对 → RLVR 沙箱</text>
+</g>
+<!-- P3&#45;&gt;P4 -->
+<g id="edge3" class="edge">
+<title>P3&#45;&gt;P4</title>
+<path fill="none" stroke="#59748b" d="M160.5,-295.8C160.5,-306.59 160.5,-317.38 160.5,-328.18"/>
+<polygon fill="#59748b" stroke="#59748b" points="158.23,-328.4 160.5,-334.9 162.78,-328.4 158.23,-328.4"/>
+</g>
+<!-- E1 -->
+<g id="node5" class="node">
+<title>E1</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M875.5,-405.5C875.5,-405.5 623.5,-405.5 623.5,-405.5 617.5,-405.5 611.5,-399.5 611.5,-393.5 611.5,-393.5 611.5,-354.5 611.5,-354.5 611.5,-348.5 617.5,-342.5 623.5,-342.5 623.5,-342.5 875.5,-342.5 875.5,-342.5 881.5,-342.5 887.5,-348.5 887.5,-354.5 887.5,-354.5 887.5,-393.5 887.5,-393.5 887.5,-399.5 881.5,-405.5 875.5,-405.5"/>
+<text text-anchor="middle" x="749.5" y="-385.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">1. 按『文档簇』隔离切分</text>
+<text text-anchor="middle" x="749.5" y="-370.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">原件、转载、改写及衍生题整组打包</text>
+<text text-anchor="middle" x="749.5" y="-355.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">严分开发集 (Dev) 与一次性封存集 (Test)</text>
+</g>
+<!-- P4&#45;&gt;E1 -->
+<g id="edge7" class="edge">
+<title>P4&#45;&gt;E1</title>
+<path fill="none" stroke="#59748b" d="M313,-374C395.15,-374 496.86,-374 581.33,-374"/>
+<polygon fill="#59748b" stroke="#59748b" points="581.5,-376.28 588,-374 581.5,-371.73 581.5,-376.28"/>
+<text text-anchor="middle" x="450.5" y="-377.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#36566e">输出各阶段检查点模型</text>
+</g>
+<!-- E2 -->
+<g id="node6" class="node">
+<title>E2</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M843.5,-508.5C843.5,-508.5 655.5,-508.5 655.5,-508.5 649.5,-508.5 643.5,-502.5 643.5,-496.5 643.5,-496.5 643.5,-457.5 643.5,-457.5 643.5,-451.5 649.5,-445.5 655.5,-445.5 655.5,-445.5 843.5,-445.5 843.5,-445.5 849.5,-445.5 855.5,-451.5 855.5,-457.5 855.5,-457.5 855.5,-496.5 855.5,-496.5 855.5,-502.5 849.5,-508.5 843.5,-508.5"/>
+<text text-anchor="middle" x="749.5" y="-488.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">2. 锁定统一推理与环境契约</text>
+<text text-anchor="middle" x="749.5" y="-473.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">固定提示模板、解码温度、</text>
+<text text-anchor="middle" x="749.5" y="-458.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">最大输出长度与沙箱工具权限</text>
+</g>
+<!-- E1&#45;&gt;E2 -->
+<g id="edge4" class="edge">
+<title>E1&#45;&gt;E2</title>
+<path fill="none" stroke="#59748b" d="M749.5,-405.79C749.5,-416.69 749.5,-427.59 749.5,-438.5"/>
+<polygon fill="#59748b" stroke="#59748b" points="747.23,-438.79 749.5,-445.29 751.78,-438.79 747.23,-438.79"/>
+</g>
+<!-- E3 -->
+<g id="node7" class="node">
+<title>E3</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M854.5,-611.5C854.5,-611.5 644.5,-611.5 644.5,-611.5 638.5,-611.5 632.5,-605.5 632.5,-599.5 632.5,-599.5 632.5,-560.5 632.5,-560.5 632.5,-554.5 638.5,-548.5 644.5,-548.5 644.5,-548.5 854.5,-548.5 854.5,-548.5 860.5,-548.5 866.5,-554.5 866.5,-560.5 866.5,-560.5 866.5,-599.5 866.5,-599.5 866.5,-605.5 860.5,-611.5 854.5,-611.5"/>
+<text text-anchor="middle" x="749.5" y="-591.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">3. 多路客观判分与裁判纠偏</text>
+<text text-anchor="middle" x="749.5" y="-576.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">单元测试 / 结论+依据双判分 /</text>
+<text text-anchor="middle" x="749.5" y="-561.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">双序交换+事实锚定的大模型裁判</text>
+</g>
+<!-- E2&#45;&gt;E3 -->
+<g id="edge5" class="edge">
+<title>E2&#45;&gt;E3</title>
+<path fill="none" stroke="#59748b" d="M749.5,-508.79C749.5,-519.69 749.5,-530.59 749.5,-541.5"/>
+<polygon fill="#59748b" stroke="#59748b" points="747.23,-541.79 749.5,-548.29 751.78,-541.79 747.23,-541.79"/>
+</g>
+<!-- E4 -->
+<g id="node8" class="node">
+<title>E4</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M881,-714.5C881,-714.5 618,-714.5 618,-714.5 612,-714.5 606,-708.5 606,-702.5 606,-702.5 606,-663.5 606,-663.5 606,-657.5 612,-651.5 618,-651.5 618,-651.5 881,-651.5 881,-651.5 887,-651.5 893,-657.5 893,-663.5 893,-663.5 893,-702.5 893,-702.5 893,-708.5 887,-714.5 881,-714.5"/>
+<text text-anchor="middle" x="749.5" y="-694.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">4. 核心分片拆解与探针诊断</text>
+<text text-anchor="middle" x="749.5" y="-679.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">拒看单一均分，紧盯高优分片涨跌</text>
+<text text-anchor="middle" x="749.5" y="-664.3" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">跑同义改写(鲁棒)与反事实换证据(忠实度)</text>
+</g>
+<!-- E3&#45;&gt;E4 -->
+<g id="edge6" class="edge">
+<title>E3&#45;&gt;E4</title>
+<path fill="none" stroke="#59748b" d="M749.5,-611.79C749.5,-622.69 749.5,-633.59 749.5,-644.5"/>
+<polygon fill="#59748b" stroke="#59748b" points="747.23,-644.79 749.5,-651.29 751.78,-644.79 747.23,-644.79"/>
+</g>
+<!-- E4&#45;&gt;P1 -->
+<g id="edge8" class="edge">
+<title>E4&#45;&gt;P1</title>
+<path fill="none" stroke="#59748b" d="M588,-622C570.03,-596.73 593.51,-370.92 580,-343 528.31,-236.19 414.78,-162.78 318.99,-117.25"/>
+<polygon fill="#59748b" stroke="#59748b" points="319.85,-115.14 313,-114.42 317.91,-119.25 319.85,-115.14"/>
+<text text-anchor="middle" x="450.5" y="-359.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#36566e">定位短板分片 → 定向回流中期退火或后训练数据</text>
+<text text-anchor="middle" x="450.5" y="-346.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#36566e">定期审计考卷自身漏洞，轮换新封存验收集</text>
+</g>
+</g>
+</svg>

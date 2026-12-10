@@ -18,4 +18,6 @@
 
 [问题链](./walkthrough.md)串起正文中的机制。[判断手册](./casebook.md)按常见现象整理排查线索。[实验资产表](./experiment_assets.md)汇总运行环境、样本和结果位置。
 
+[发展历史与趋势](./extension.md)用一则客服答错旧政策的例子，说明数据准备和模型评测怎样影响训练、上线与后续改进。
+
 [数据工程与评测路线图](/topic_discussion/data_engineering/data_engineering_roadmap.svg) · [数据工程与评测知识图](/topic_discussion/data_engineering/data_engineering_knowledge_map.svg)。

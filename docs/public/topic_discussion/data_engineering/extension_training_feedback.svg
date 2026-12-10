@@ -1,0 +1,62 @@
+<svg width="825" height="140"
+ viewBox="0.00 0.00 824.56 139.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title>数据工程、模型训练和评测之间的反馈</title>
+<metadata><![CDATA[
+flowchart LR
+    D["数据工程\n收集 · 清洗 · 去重 · 阶段化配比"] --> M["模型全生命周期训练\n预训练 → 中期训练 → 后训练"]
+    M --> E["模型评测\n基准设计 · 多维判分 · 分片归因"]
+    E -->|"暴露能力短板，定向补齐或重配语料"| D
+    E -.->|"去污染红线：严防测试集混入训练语料"| D
+]]></metadata>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 122.28)">
+<title>model</title>
+<polygon fill="#ffffff" stroke="transparent" points="-17.28,17.28 -17.28,-122.28 807.28,-122.28 807.28,17.28 -17.28,17.28"/>
+<!-- D -->
+<g id="node1" class="node">
+<title>D</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M232,-48C232,-48 12,-48 12,-48 6,-48 0,-42 0,-36 0,-36 0,-12 0,-12 0,-6 6,0 12,0 12,0 232,0 232,0 238,0 244,-6 244,-12 244,-12 244,-36 244,-36 244,-42 238,-48 232,-48"/>
+<text text-anchor="middle" x="122" y="-27.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">数据工程</text>
+<text text-anchor="middle" x="122" y="-12.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">收集 · 清洗 · 去重 · 阶段化配比</text>
+</g>
+<!-- M -->
+<g id="node2" class="node">
+<title>M</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M491,-105C491,-105 305,-105 305,-105 299,-105 293,-99 293,-93 293,-93 293,-69 293,-69 293,-63 299,-57 305,-57 305,-57 491,-57 491,-57 497,-57 503,-63 503,-69 503,-69 503,-93 503,-93 503,-99 497,-105 491,-105"/>
+<text text-anchor="middle" x="398" y="-84.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">模型全生命周期训练</text>
+<text text-anchor="middle" x="398" y="-69.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">预训练 → 中期训练 → 后训练</text>
+</g>
+<!-- D&#45;&gt;M -->
+<g id="edge1" class="edge">
+<title>D&#45;&gt;M</title>
+<path fill="none" stroke="#59748b" d="M238.41,-48.01C254.15,-51.28 270.28,-54.64 285.94,-57.9"/>
+<polygon fill="#59748b" stroke="#59748b" points="285.79,-60.19 292.62,-59.29 286.72,-55.73 285.79,-60.19"/>
+</g>
+<!-- E -->
+<g id="node3" class="node">
+<title>E</title>
+<path fill="#edf5ff" stroke="#9fb4cb" d="M778,-48C778,-48 564,-48 564,-48 558,-48 552,-42 552,-36 552,-36 552,-12 552,-12 552,-6 558,0 564,0 564,0 778,0 778,0 784,0 790,-6 790,-12 790,-12 790,-36 790,-36 790,-42 784,-48 778,-48"/>
+<text text-anchor="middle" x="671" y="-27.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">模型评测</text>
+<text text-anchor="middle" x="671" y="-12.8" font-family="Noto Sans CJK SC" font-size="14.00" fill="#17324b">基准设计 · 多维判分 · 分片归因</text>
+</g>
+<!-- M&#45;&gt;E -->
+<g id="edge2" class="edge">
+<title>M&#45;&gt;E</title>
+<path fill="none" stroke="#59748b" d="M503,-59.13C518.02,-55.97 533.59,-52.69 548.9,-49.47"/>
+<polygon fill="#59748b" stroke="#59748b" points="549.56,-51.66 555.45,-48.09 548.62,-47.2 549.56,-51.66"/>
+</g>
+<!-- E&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>E&#45;&gt;D</title>
+<path fill="none" stroke="#59748b" d="M551.62,-24C462.92,-24 341.72,-24 250.82,-24"/>
+<polygon fill="#59748b" stroke="#59748b" points="250.56,-21.73 244.06,-24 250.56,-26.28 250.56,-21.73"/>
+<text text-anchor="middle" x="398" y="-27.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#36566e">暴露能力短板，定向补齐或重配语料</text>
+</g>
+<!-- E&#45;&gt;D -->
+<g id="edge4" class="edge">
+<title>E&#45;&gt;D</title>
+<path fill="none" stroke="#59748b" stroke-dasharray="5,2" d="M551.98,-9.69C535.55,-8.16 518.87,-6.85 503,-6 409.8,-0.99 386.2,-1.08 293,-6 279.25,-6.73 264.9,-7.78 250.62,-9.02"/>
+<polygon fill="#59748b" stroke="#59748b" points="250.34,-6.76 244.07,-9.6 250.74,-11.29 250.34,-6.76"/>
+<text text-anchor="middle" x="398" y="-9.4" font-family="Noto Sans CJK SC" font-size="12.00" fill="#36566e">去污染红线：严防测试集混入训练语料</text>
+</g>
+</g>
+</svg>
