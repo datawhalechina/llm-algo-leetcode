@@ -18,7 +18,7 @@ const topics = [
   { title: '算子优化', description: '从算子和访存分析走到 Triton、CUDA 与端到端验证。', href: '/learn/operator-optimization.html' },
 ]
 
-const roadmap = withBase('/decorative/tutorial_roadmap_hero_v7.svg')
+const roadmap = withBase('/decorative/tutorial_roadmap_readme.svg')
 </script>
 
 <template>
