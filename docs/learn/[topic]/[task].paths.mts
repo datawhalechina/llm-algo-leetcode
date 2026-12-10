@@ -5,6 +5,7 @@ import type { TaskEntry } from '../../.vitepress/topic-task-data'
 export default defineRoutes({
   watch: [
     '../../.vitepress/topic-task-data.ts',
+    '../../.vitepress/inference-task-data.ts',
   ],
   paths() {
     return topicTaskPages.map(task => {

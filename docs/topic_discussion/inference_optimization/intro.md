@@ -8,13 +8,13 @@
 
 | 任务 | 解决什么问题 | 学习入口 |
 |:---|:---|:---|
-| Task 0 | 怎样记录一次请求的工作量、等待和生成时间？ | [请求链路与测量基线](./01_request_path_and_metrics.md) |
-| Task 1 | 怎样减少一次前向的计算、读写与提交成本？ | [模型前向与计算执行](./02_prefill_and_attention_kernel.md) |
-| Task 2 | 怎样加快生成并验证候选词元？ | [解码与投机验证](./03_decoding_strategies.md) |
-| Task 3 | 怎样管理增长的 KV Cache，并复用已有前缀？ | [KV Cache 复用](./04_kv_cache_lifecycle_and_reuse.md) |
-| Task 4 | 怎样给请求组批，并分配预填充与解码的执行预算？ | [连续批处理与调度](./05_serving_scheduling_and_pd.md) |
-| Task 5 | 权重、激活和 KV 分别在什么条件下适合降精度？ | [低精度推理](./06_quantized_inference_and_deployment.md) |
-| Task 6 | 组合方案能否满足目标负载的质量、延迟和资源门槛？ | [端到端复测与决策](./07_benchmark_and_decision.md) |
+| Task 0 | 怎样记录一次请求的工作量、等待和生成时间？ | [请求链路与测量基线](/learn/inference-optimization/task-0.html) |
+| Task 1 | 怎样减少一次前向的计算、读写与提交成本？ | [模型前向与计算执行](/learn/inference-optimization/task-1.html) |
+| Task 2 | 怎样加快生成并验证候选词元？ | [解码与投机验证](/learn/inference-optimization/task-2.html) |
+| Task 3 | 怎样管理增长的 KV Cache，并复用已有前缀？ | [KV Cache 复用](/learn/inference-optimization/task-3.html) |
+| Task 4 | 怎样给请求组批，并分配预填充与解码的执行预算？ | [连续批处理与调度](/learn/inference-optimization/task-4.html) |
+| Task 5 | 权重、激活和 KV 分别在什么条件下适合降精度？ | [低精度推理](/learn/inference-optimization/task-5.html) |
+| Task 6 | 组合方案能否满足目标负载的质量、延迟和资源门槛？ | [端到端复测与决策](/learn/inference-optimization/task-6.html) |
 
 ## 动手验证
 

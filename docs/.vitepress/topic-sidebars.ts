@@ -70,15 +70,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
   '/topic_discussion/inference_optimization/': taskSidebar(
     'inference_optimization',
     '推理优化',
-    [
-      ['请求链路与测量基线', '01_request_path_and_metrics'],
-      ['模型前向与计算执行', '02_prefill_and_attention_kernel'],
-      ['解码与投机验证', '03_decoding_strategies'],
-      ['KV Cache 复用', '04_kv_cache_lifecycle_and_reuse'],
-      ['连续批处理与调度', '05_serving_scheduling_and_pd'],
-      ['低精度推理', '06_quantized_inference_and_deployment'],
-      ['端到端复测与决策', '07_benchmark_and_decision'],
-    ],
+    [0, 1, 2, 3, 4, 5, 6],
     labResources.filter(([, page]) => page !== 'formula_reference'),
     [
       ['扩展阅读', [
