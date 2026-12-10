@@ -1,10 +1,17 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress'
+import { computed } from 'vue'
 
 interface Entry {
   title: string
   href: string
   description?: string
+}
+
+interface LandingSection {
+  title: string
+  entries: readonly Entry[]
+  intro?: Entry
 }
 
 interface LearningPage {
@@ -13,23 +20,37 @@ interface LearningPage {
   description: string
   start?: Entry
   startLabel?: string
+  startInHero?: boolean
+  relatedReading?: readonly Entry[]
   intro: string
   introLabel?: string
   next?: Entry[]
   nextTitle?: string
-  sections?: { title: string; entries: Entry[] }[]
+  sections?: LandingSection[]
   resources: Entry[]
   resourceLabel?: string
   completion?: string
   map?: { src: string; alt: string; caption: string }
 }
 
-defineProps<{ page: LearningPage }>()
+const props = defineProps<{ page: LearningPage }>()
+
+const sections = computed<LandingSection[]>(() => {
+  const { page } = props
+  const following = page.sections ?? [{ title: page.nextTitle ?? '接下来学什么', entries: page.next ?? [] }]
+  if (!page.start || page.startInHero) return following
+
+  return [{
+    title: page.startLabel ?? '第一步',
+    entries: [page.start, ...(page.relatedReading ?? [])],
+    intro: { title: page.introLabel ?? '查看完整导读', href: page.intro },
+  }, ...following]
+})
 </script>
 
 <template>
   <main class="learning-page" :class="{ 'task-landing': page.completion }">
-    <header class="learning-hero" :class="{ 'directory-hero': !page.start }">
+    <header class="learning-hero" :class="{ 'directory-hero': !page.start || !page.startInHero }">
       <div class="learning-heading">
         <p class="learning-section">{{ page.section }}</p>
         <h1>{{ page.title }}</h1>
@@ -38,7 +59,7 @@ defineProps<{ page: LearningPage }>()
           {{ page.introLabel ?? '查看完整导读' }} <span aria-hidden="true">↗</span>
         </a>
       </div>
-      <div v-if="page.start" class="first-step">
+      <div v-if="page.start && page.startInHero" class="first-step">
         <h2>{{ page.startLabel ?? '第一步' }}</h2>
         <a class="start-entry" :href="withBase(page.start.href)">
           {{ page.start.title }} <span aria-hidden="true">→</span>
@@ -51,15 +72,24 @@ defineProps<{ page: LearningPage }>()
     </header>
 
     <section
-      v-for="(section, index) in page.sections ?? [{ title: page.nextTitle ?? '接下来学什么', entries: page.next ?? [] }]"
+      v-for="(section, index) in sections"
       :key="section.title"
       class="landing-section"
+      :class="{ 'first-step-section': section.intro }"
       :aria-labelledby="'entries-title-' + index"
     >
-      <h2 :id="'entries-title-' + index">{{ section.title }}</h2>
+      <div class="section-heading">
+        <h2 :id="'entries-title-' + index">{{ section.title }}</h2>
+        <a v-if="section.intro" class="text-link" :href="withBase(section.intro.href)">
+          {{ section.intro.title }} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
       <ul class="learning-entries">
-        <li v-for="entry in section.entries" :key="entry.href">
-          <a :href="withBase(entry.href)" :class="{ 'entry-with-description': entry.description }">
+        <li v-for="(entry, entryIndex) in section.entries" :key="entry.href">
+          <a
+            :href="withBase(entry.href)"
+            :class="{ 'entry-with-description': entry.description, 'start-entry': section.intro && entryIndex === 0 }"
+          >
             <span class="entry-name">{{ entry.title }}</span>
             <span v-if="entry.description" class="entry-explanation">{{ entry.description }}</span>
             <span class="entry-arrow" aria-hidden="true">→</span>
@@ -69,7 +99,7 @@ defineProps<{ page: LearningPage }>()
     </section>
 
     <section v-if="page.map" class="landing-section" aria-labelledby="learning-map-title">
-      <div class="map-heading">
+      <div class="section-heading">
         <h2 id="learning-map-title">学习地图</h2>
         <a class="text-link" :href="withBase(page.map.src)">查看大图 <span aria-hidden="true">↗</span></a>
       </div>
@@ -135,8 +165,8 @@ defineProps<{ page: LearningPage }>()
 .learning-description { max-width: 34em; margin: 12px 0 0; color: #c2d8ce; font-size: 15px; line-height: 1.72; }
 .first-step { padding: 15px 18px; border: 1px solid #547166; border-radius: 13px; background: #173a32; }
 .first-step h2 { margin: 0 0 8px; color: #c2d8ce; font-size: 14px; font-weight: 650; }
-.start-entry { display: inline-block; color: #e4fae8; font-size: 17px; line-height: 1.45; font-weight: 750; }
-.start-entry:hover { color: #b8e6cb; }
+.first-step .start-entry { display: inline-block; color: #e4fae8; font-size: 17px; line-height: 1.45; font-weight: 750; }
+.first-step .start-entry:hover { color: #b8e6cb; }
 .first-step p { margin: 8px 0; color: #e1eee5; font-size: 13px; line-height: 1.65; }
 .intro-link { color: #b8e6cb; font-size: 13px; font-weight: 650; }
 .landing-section { margin-top: clamp(27px, 5vw, 52px); }
@@ -149,7 +179,11 @@ defineProps<{ page: LearningPage }>()
 .entry-name { font-size: 15px; font-weight: 750; }
 .entry-explanation, figcaption { color: var(--landing-muted); font-size: 13px; line-height: 1.65; }
 .entry-arrow { color: var(--landing-accent); font-weight: 750; }
-.map-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px; }
+.section-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 10px; }
+.first-step-section { margin-top: clamp(20px, 3vw, 32px); }
+.first-step-section + .landing-section { margin-top: clamp(24px, 4vw, 40px); }
+.first-step-section .learning-entries { border-inline-start: 3px solid var(--landing-accent); }
+.first-step-section .start-entry .entry-name { color: var(--landing-accent); font-size: 16px; }
 .text-link { font-size: 13px; }
 figure { margin: 0; }
 figure img { display: block; width: 100%; height: auto; border-radius: 12px; }

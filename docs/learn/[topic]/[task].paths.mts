@@ -7,9 +7,8 @@ export default defineRoutes({
   paths() {
     return topicTaskPages.map(task => {
       const topic = topicSlug(task.folder)
-      const [start, ...remaining] = task.reading
+      const [start, ...relatedReading] = task.reading
       const sections: { title: string; entries: readonly TaskEntry[] }[] = []
-      if (remaining.length) sections.push({ title: '正文续篇', entries: remaining })
       if (task.practice?.length) sections.push({ title: '练习', entries: task.practice })
       if (task.choices?.length) sections.push({ title: '按情况选择', entries: task.choices })
       if (task.optional?.length) sections.push({ title: '参考资料', entries: task.optional })
@@ -25,6 +24,7 @@ export default defineRoutes({
             description: task.goal,
             start,
             startLabel: '正文',
+            relatedReading,
             intro: `/learn/${topic}.html`,
             introLabel: '查看专题首页',
             sections,
