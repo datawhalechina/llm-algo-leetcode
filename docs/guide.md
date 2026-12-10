@@ -1,3 +1,7 @@
+---
+sidebar: false
+---
+
 # 使用指南
 
 本指南面向学习者和实验运行者，依次回答四个问题：从哪里开始、使用什么环境、怎样确认环境可用、结果保存在哪里。
@@ -88,6 +92,8 @@ python tools/environment_preflight.py --profile <PROFILE_ID>
 4. 在 `benchmarks/results/` 查看结果 JSON、日志和 artifact；已有结果存在时更换唯一 `RUN_LABEL`，不要覆盖。
 
 结果应记录运行时快照、配置、状态、失败原因和证据等级。CPU 账本、模拟结果和 smoke test 不能替代真实 GPU、后端或多卡证据；公共字段和证据等级见 [Part 02 结果资产与证据契约](./part02_result_assets.md)。推理项目的安装与预检见[推理实验 Quickstart](./topic_discussion/inference_optimization/quickstart.md)，已登记结果与待验证项见[推理实验资产表](./topic_discussion/inference_optimization/experiment_assets.md)；具体运行阶段和参数以项目 Notebook 为准。
+
+![实验验证范围：从基础练习到综合项目](./public/readme/experiment_evidence_pyramid.svg)
 
 ## 常见问题
 
