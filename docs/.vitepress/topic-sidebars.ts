@@ -148,17 +148,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
   '/topic_discussion/quantization_compression/': taskSidebar(
     'quantization_compression',
     '量化与压缩',
-    [
-      0,
-      1,
-      ['校准范围与误差验证', '02_ptq_and_qat_timing', 2],
-      ['低比特适配与训练', '03_low_bit_training_adaptation', 3],
-      ['推理量化与位宽分配', [
-        ['权重量化与压缩', '04_weight_only_compression'],
-        ['FP8 与 KV Cache 量化', '05_fp8_and_kv_cache_quantization'],
-      ], 4],
-      ['产物验证与采用决策', '06_deployment_and_benchmark_decision', '5–6'],
-    ],
+    [0, 1, 2, 3, 4, 5, 6],
     [
       ['剪枝、蒸馏与结构稀疏', '07_pruning_distillation_and_structured_sparsity'],
       ...labResources,

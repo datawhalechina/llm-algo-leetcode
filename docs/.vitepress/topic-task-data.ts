@@ -1,3 +1,4 @@
+import { quantizationTasks } from './quantization-task-data'
 import { architectureEvolutionTasks } from './architecture-evolution-task-data'
 import { architectureTrainingTasks } from './architecture-training-task-data'
 import { operatorTasks } from './operator-task-data'
@@ -39,48 +40,9 @@ export const topicTaskPages: readonly TopicTaskPage[] = [
   ...operatorTasks.map(task => ({ ...task, folder: 'operator_optimization', topicTitle: '算子优化' })),
   ...architectureTrainingTasks.map(task => ({ ...task, folder: 'model_architecture_and_training', topicTitle: '模型架构与训练' })),
   ...architectureEvolutionTasks.map(task => ({ ...task, folder: 'llm_architecture_evolution', topicTitle: '模型架构演进' })),
+  ...quantizationTasks.map(task => ({ ...task, folder: 'quantization_compression', topicTitle: '量化与压缩' })),
   ...inferenceTasks.map(task => ({ ...task, folder: 'inference_optimization', topicTitle: '推理优化' })),
   ...postTrainingTasks.map(task => ({ ...task, folder: 'post_training_optimization', topicTitle: '后训练优化' })),
-  {
-    folder: 'quantization_compression',
-    topicTitle: '量化与压缩',
-    number: 0,
-    title: '量化对象与目标',
-    goal: '同样叫量化，压缩权重、激活或 KV Cache 解决的是不同的资源问题。这个任务介绍量化对象和可接受的误差。',
-    reading: [{
-      title: '第 01 章 · 量化对象与目标',
-      href: '/topic_discussion/quantization_compression/01_quantization_object_and_error.html#task-0-quantization-objects',
-      description: '这一节比较权重、激活、训练状态和 KV Cache 的存留时间，并说明压缩它们分别可能影响哪些开销。',
-    }],
-    optional: [{
-      title: 'Part 01 · 数据类型与精度',
-      href: '/01_Hardware_Math_and_Systems/01_Data_Types_and_Precision.html',
-      description: '介绍位宽、数值范围和精度的关系，是理解量化误差时可回查的基础。',
-    }],
-    completion: '一份量化问题定义包含具体负载、量化对象、希望节省的资源，以及可以接受的误差。',
-  },
-  {
-    folder: 'quantization_compression',
-    topicTitle: '量化与压缩',
-    number: 1,
-    title: '数值表示与粒度',
-    goal: '给同一组权重换一种缩放方式，恢复后的数值和需要保存的参数都会变。这个任务比较这两项代价。',
-    reading: [{
-      title: '第 01 章 · 量化映射',
-      href: '/topic_discussion/quantization_compression/01_quantization_object_and_error.html#task-1-quantization-granularity',
-      description: '这一节解释浮点数怎样映射到整数，以及缩放因子和零点由多少个数共享。',
-    }],
-    practice: [{
-      title: 'Part 02 · W8A16 量化',
-      href: '/02_PyTorch_Algorithms/25_Quantization_W8A16.html',
-      description: '练习对同一组权重比较逐张量、逐通道和逐组量化，结果列出恢复误差和量化参数占用的字节。',
-    }],
-    completion: '同一组权重的对照结果包含量化粒度、恢复误差和额外参数占用。',
-    next: {
-      title: '下一步 · 校准与误差验证',
-      href: '/topic_discussion/quantization_compression/02_ptq_and_qat_timing.html',
-    },
-  },
 ]
 
 export function getTopicTask(folder: string, number: number | string) {
