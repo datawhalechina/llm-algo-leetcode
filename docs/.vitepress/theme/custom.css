@@ -646,6 +646,21 @@
   }
 }
 
+@media (min-width: 960px) {
+  .VPDoc.has-sidebar .container {
+    margin-inline-start: 0 !important;
+  }
+
+  /* 外层正文已有 32px 留白，桌面章节页只补少量内边距。 */
+  .VPDoc.has-sidebar .content {
+    padding-inline-start: 4px;
+  }
+
+  .VPDoc.has-sidebar .content-container {
+    margin-inline-start: 0;
+  }
+}
+
 @media (1280px <= width < 1440px) {
   .VPDoc.has-aside .aside {
     display: none;
