@@ -164,6 +164,18 @@
 
 @media (max-width: 767px) {
   .vp-doc { font-size: 15px; }
+
+  .vp-doc mjx-container {
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .vp-doc mjx-container:not([display]) {
+    display: inline-block;
+    vertical-align: middle;
+  }
 }
 
 .vp-doc p,
@@ -178,6 +190,38 @@
   font-size: clamp(26px, 2.1vw, 36px);
   line-height: 1.25;
   text-wrap: balance;
+}
+
+.vp-doc .chapter-subtitle {
+  display: block;
+  margin-top: 6px;
+  color: var(--vp-c-text-2);
+  font-size: clamp(16px, 1.7vw, 21px);
+  font-weight: 550;
+  letter-spacing: normal;
+}
+
+.vp-doc .chapter-run-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 14px 0;
+  font-size: 14px;
+}
+
+.vp-doc .chapter-environment {
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: var(--tutorial-nav-accent);
+  background: var(--tutorial-sidebar-active);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.vp-doc .chapter-validation-heading {
+  border-top: 1px solid var(--vp-c-divider);
+  padding-top: 12px;
 }
 
 .vp-doc h2 {
@@ -320,8 +364,13 @@
     overflow-wrap: anywhere;
   }
 
+  .VPDocAsideOutline .outline-title {
+    font-size: 14px;
+    font-weight: 650;
+  }
+
   .VPDocAsideOutline .outline-link {
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.5;
     white-space: normal !important;
     overflow: visible !important;
@@ -333,6 +382,10 @@
 
   .VPDocAsideOutline .VPDocOutlineItem li {
     margin-bottom: 4px;
+  }
+
+  .VPDocAsideOutline .VPDocOutlineItem.nested {
+    padding-inline: 12px 0;
   }
 }
 
@@ -421,6 +474,8 @@
 :root {
   --vp-sidebar-width: 260px;
   --tutorial-reading-width: 940px;
+  --tutorial-outline-width: 156px;
+  --tutorial-outline-gap: 12px;
 }
 
 /* 侧边栏背景色
@@ -607,14 +662,19 @@
    ============================================================================ */
 
 /* 限制正文行宽，并给图、代码和表格留出可用空间。 */
+.Layout {
+  --tutorial-doc-width: calc(
+    var(--tutorial-reading-width) + var(--tutorial-outline-width) + var(--tutorial-outline-gap) + 36px
+  );
+}
+
 .VPDoc .container {
   margin-inline: auto !important;
-  max-width: calc(var(--tutorial-reading-width) + 252px) !important;
+  max-width: var(--tutorial-doc-width) !important;
   padding-inline: 0;
 }
 
-.VPDoc .content,
-.VPDoc.has-aside .content {
+.VPDoc .container > .content {
   min-width: 0;
 }
 
@@ -628,21 +688,43 @@
 }
 
 @media (min-width: 1280px) {
-  .VPDoc.has-aside .content {
+  .VPDoc.has-aside .container > .content {
     flex: 1 1 0;
     width: auto;
-    padding-inline: 22px;
+    padding-inline: 18px;
   }
 
   .VPDoc.has-aside .aside {
-    flex: 0 0 210px;
-    width: 210px;
-    padding-inline-start: 20px;
+    width: calc(var(--tutorial-outline-width) + var(--tutorial-outline-gap));
+    flex: 0 0 auto;
+    padding-inline-start: var(--tutorial-outline-gap);
   }
 
   .VPDoc.has-aside .aside-container,
   .VPDoc.has-aside .aside-curtain {
-    width: 190px;
+    width: var(--tutorial-outline-width);
+  }
+
+  .VPDocAsideOutline > .content {
+    padding-inline: 10px 0;
+  }
+}
+
+@media (min-width: 1600px) {
+  /* 用同一个宽度上限对齐顶部导航、章节导航和正文目录。 */
+  .Layout:has(> .VPContent > .VPDoc.has-sidebar.has-aside) {
+    --tutorial-reading-width: 1080px;
+    --vp-layout-max-width: min(
+      100%,
+      calc(var(--vp-sidebar-width) + var(--tutorial-doc-width) + 64px)
+    );
+  }
+
+  /* 左侧视口留白保持页面底色，章节导航面板本身维持原宽度。 */
+  .Layout:has(> .VPContent > .VPDoc.has-sidebar.has-aside) > .VPSidebar {
+    left: calc((100% - var(--vp-layout-max-width)) / 2);
+    width: var(--vp-sidebar-width);
+    padding-left: 32px;
   }
 }
 
@@ -652,7 +734,7 @@
   }
 
   /* 外层正文已有 32px 留白，桌面章节页只补少量内边距。 */
-  .VPDoc.has-sidebar .content {
+  .VPDoc.has-sidebar .container > .content {
     padding-inline-start: 4px;
   }
 

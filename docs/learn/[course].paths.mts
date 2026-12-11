@@ -13,7 +13,6 @@ interface Landing {
   description: string
   parent?: Entry
   start: Entry
-  startInHero?: boolean
   intro: string
   introLabel: string
   nextTitle: string
@@ -83,7 +82,6 @@ export default defineRoutes({
           parent,
           description: group.description,
           start: { ...start, description: group.startNote },
-          startInHero: true,
           intro: `/${part.folder}/${group.id}.html`,
           introLabel: '查看完整组内导读',
           nextTitle: '本组学习入口',

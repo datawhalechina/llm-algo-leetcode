@@ -8,6 +8,7 @@ import { projectSidebars } from './project-sidebars'
 import { scopedTopicSidebars, taskPageSidebars } from './topic-sidebars'
 import { topicTaskHref, topicTaskPages } from './topic-task-data'
 import { checkTopicTasks } from './check-topic-tasks'
+import { configureChapterPresentation, hasChapterOutline } from './chapter-presentation'
 
 const mermaidCachePath = new URL('./cache/mermaid-cache.json', import.meta.url)
 const mermaidCache = existsSync(mermaidCachePath)
@@ -61,6 +62,9 @@ export default defineConfig({
   description: "大模型训练、推理与优化原理",
   base: baseConfig,
   ignoreDeadLinks: true,
+  transformPageData(page) {
+    if (hasChapterOutline(page.relativePath)) page.frontmatter.outline = [2, 3]
+  },
   buildEnd({ outDir }) {
     const coursePages = parts.flatMap(part => [
       partRoute(part.number),
@@ -77,6 +81,7 @@ export default defineConfig({
   markdown: {
     math: true,
     config(md) {
+      configureChapterPresentation(md)
       md.core.ruler.after('inline', 'topic_task_titles', ({ env, tokens }) => {
         if (!/^topic_discussion\/[^/]+\/intro\.md$/.test(env.relativePath ?? '')) return
         tokens.forEach((token, index) => {
@@ -107,7 +112,7 @@ export default defineConfig({
     nav: [
       { text: '教程首页', link: '/' },
       { text: '按 Part 学习', link: '/#按-part-学习', activeMatch: '^/(?:0[0-5]_|learn/(?:part-|group-))' },
-      { text: '按方向学习', link: '/learn/topics', activeMatch: '^/(?:topic_discussion/|learn/(?!part-|group-))' },
+      { text: '按方向学习', link: '/#按方向学习', activeMatch: '^/(?:topic_discussion/|learn/(?!part-|group-))' },
       { component: 'TutorialLocation' },
     ],
     sidebar: createSidebars([
