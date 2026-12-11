@@ -107,7 +107,7 @@ export default defineConfig({
     nav: [
       { text: '教程首页', link: '/' },
       { text: '按 Part 学习', link: '/#按-part-学习', activeMatch: '^/(?:0[0-5]_|learn/(?:part-|group-))' },
-      { text: '按方向学习', link: '/learn/topics', activeMatch: '^/(?:topic_discussion/|learn/(?!part-|group-))' },
+      { text: '按方向学习', link: '/#按方向学习', activeMatch: '^/(?:topic_discussion/|learn/(?!part-|group-))' },
       { component: 'TutorialLocation' },
     ],
     sidebar: createSidebars([
