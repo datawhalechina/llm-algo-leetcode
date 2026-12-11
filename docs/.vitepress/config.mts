@@ -64,6 +64,9 @@ export default defineConfig({
   ignoreDeadLinks: true,
   transformPageData(page) {
     if (hasChapterOutline(page.relativePath)) page.frontmatter.outline = [2, 3]
+    if (/^(?:0[0-5]_[^/]+|topic_discussion)\//.test(page.relativePath)) {
+      page.frontmatter.pageClass = [page.frontmatter.pageClass, 'tutorial-reading-page'].filter(Boolean).join(' ')
+    }
   },
   buildEnd({ outDir }) {
     const coursePages = parts.flatMap(part => [

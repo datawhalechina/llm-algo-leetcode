@@ -713,11 +713,32 @@
 @media (min-width: 1600px) {
   /* 用同一个宽度上限对齐顶部导航、章节导航和正文目录。 */
   .Layout:has(> .VPContent > .VPDoc.has-sidebar.has-aside) {
-    --tutorial-reading-width: 1080px;
+    --tutorial-reading-width: clamp(
+      1080px, calc(80vw - 200px), var(--tutorial-page-width-limit, 1080px)
+    );
     --vp-layout-max-width: min(
       100%,
       calc(var(--vp-sidebar-width) + var(--tutorial-doc-width) + 64px)
     );
+  }
+
+  /* 按渲染后的独立公式与表格列数分配额外空间。 */
+  .Layout.tutorial-reading-page {
+    --tutorial-page-width-limit: 1120px;
+  }
+
+  .Layout.tutorial-reading-page:has(.vp-doc :where(mjx-container[display="true"], thead th:nth-child(5))) {
+    --tutorial-page-width-limit: 1440px;
+  }
+
+  .Layout.tutorial-reading-page:has(.vp-doc :where(thead th:nth-child(6))) {
+    --tutorial-page-width-limit: 1760px;
+  }
+
+  /* 文字与标题共用左侧基线，图、表、独立公式和代码可使用整个中间栏。 */
+  .tutorial-reading-page .vp-doc > div >
+    :where(h1, h2, h3, h4, h5, h6, p, ul, ol, blockquote):not(:has(> :is(img, picture, mjx-container[display]))) {
+    max-inline-size: 960px;
   }
 
   /* 左侧视口留白保持页面底色，章节导航面板本身维持原宽度。 */
