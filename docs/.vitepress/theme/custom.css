@@ -164,6 +164,18 @@
 
 @media (max-width: 767px) {
   .vp-doc { font-size: 15px; }
+
+  .vp-doc mjx-container {
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 380px) {
+  .vp-doc mjx-container:not([display]) {
+    display: inline-block;
+    vertical-align: middle;
+  }
 }
 
 .vp-doc p,
@@ -178,6 +190,29 @@
   font-size: clamp(26px, 2.1vw, 36px);
   line-height: 1.25;
   text-wrap: balance;
+}
+
+.vp-doc .chapter-subtitle {
+  display: block;
+  margin-top: 6px;
+  color: var(--vp-c-text-2);
+  font-size: clamp(16px, 1.7vw, 21px);
+  font-weight: 550;
+  letter-spacing: normal;
+}
+
+.vp-doc .chapter-run-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 14px 0;
+  font-size: 14px;
+}
+
+.vp-doc .chapter-validation-heading {
+  border-top: 1px solid var(--vp-c-divider);
+  padding-top: 12px;
 }
 
 .vp-doc h2 {
@@ -338,6 +373,10 @@
 
   .VPDocAsideOutline .VPDocOutlineItem li {
     margin-bottom: 4px;
+  }
+
+  .VPDocAsideOutline .VPDocOutlineItem.nested {
+    padding-inline: 12px 0;
   }
 }
 
