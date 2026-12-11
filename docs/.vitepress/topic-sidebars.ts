@@ -56,7 +56,7 @@ export const scopedTopicSidebars: DefaultTheme.SidebarMulti = {
   '/topic_discussion/inference_optimization/': taskSidebar(
     'inference_optimization',
     '推理优化',
-    labResources.filter(([, page]) => page !== 'formula_reference'),
+    [['推理优化入门导读', 'history_future'], ...labResources.filter(([, page]) => page !== 'formula_reference')],
     [
       ['扩展阅读', [
         ['分布式推理与并行扩展', '08_distributed_inference_and_parallelism'],
