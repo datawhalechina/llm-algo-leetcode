@@ -2,6 +2,31 @@ import type { MarkdownRenderer } from 'vitepress'
 
 const flopsChapter = '01_Hardware_Math_and_Systems/02_LLM_Params_and_FLOPs.md'
 
+const chapterEnvironments = new Map([
+  ['CPU-first', '[CPU]'],
+  ['CPU 主线', '[CPU]'],
+  ['CPU 多进程', '[CPU]'],
+  ['CPU 与本地训练产物', '[CPU]'],
+  ['CPU 主线，GPU 可选', '[CPU,GPU]'],
+  ['CPU基础练习，GPU可选', '[CPU,GPU]'],
+  ['CPU基础练习，可选多GPU实验', '[CPU,GPU]'],
+  ['CPU数值与筛选练习，GPU策略测量', '[CPU,GPU]'],
+  ['CPU报告练习，GPU性能剖析与候选复测', '[CPU,GPU]'],
+  ['CPU基础练习，GPU训练测量', '[CPU,GPU]'],
+  ['CPU-first；GPU 可选', '[CPU,GPU]'],
+  ['CPU比较规则，单GPU执行路径测量', '[CPU,GPU]'],
+  ['CPU 练习，单卡 GPU 实验', '[CPU,GPU]'],
+  ['CPU 主线，GPU 实验', '[CPU,GPU]'],
+  ['CPU + GPU', '[CPU,GPU]'],
+  ['NVIDIA GPU 必需', '[GPU]'],
+])
+
+const gpuProjectEnvironments = new Set([
+  'INF-VLLM-011-CU128',
+  'PT-SFT-CUDA',
+  'PERF-CUDA-MECHANISM',
+])
+
 const chapterOutlines: Record<string, Record<string, string>> = {
   '00_Prerequisites/07_PyTorch_Autograd_and_Backward.md': {
     'Q1': 'Q1 · 计算图与标量梯度',
@@ -50,6 +75,47 @@ export function configureChapterPresentation(md: MarkdownRenderer) {
       const token = new state.Token('span_open', 'span', 1)
       token.attrSet('class', className)
       return token
+    }
+
+    // Format the existing environment field, keeping its links and separators.
+    if (/^0[0-4]_/.test(path)) {
+      const metadata = state.tokens.slice(0, 8).find(token =>
+        token.type === 'inline' && token.content.startsWith('**难度：**') &&
+        token.content.includes('**环境：**'),
+      )
+      const fields = metadata?.children
+      const environment = fields?.findIndex((token, index) =>
+        token.type === 'strong_open' && fields[index + 1]?.content === '环境：',
+      ) ?? -1
+      if (fields && environment >= 0) {
+        const start = environment + 3
+        const linked = fields[start]?.type === 'text' && !fields[start].content.trim() &&
+          fields[start + 1]?.type === 'link_open' && fields[start + 3]?.type === 'link_close'
+        const index = start + (linked ? 2 : 0)
+        const value = fields[index]
+        const match = value?.type === 'text' && /^(\s*)([^|]+?)(\s*(?:\|.*)?)$/.exec(value.content)
+        const label = match && chapterEnvironments.get(match[2])
+        if (match && label) {
+          const badge = span('chapter-environment')
+          badge.attrSet('title', match[2])
+          fields.splice(index, 1,
+            text(match[1]), badge, text(label), new state.Token('span_close', 'span', -1), text(match[3]),
+          )
+        }
+      }
+    } else if (/^05_[^/]+\/0[1-5]_[^/]+\/index\.md$/.test(path)) {
+      const summary = state.tokens.slice(0, 8).find(token =>
+        token.type === 'inline' && /^项目类型：.+环境：`/.test(token.content),
+      )
+      const fields = summary?.children
+      const index = fields?.findIndex(token =>
+        token.type === 'code_inline' && gpuProjectEnvironments.has(token.content),
+      ) ?? -1
+      if (fields && index >= 0) {
+        fields.splice(index, 0,
+          span('chapter-environment'), text('[GPU]'), new state.Token('span_close', 'span', -1), text(' '),
+        )
+      }
     }
 
     if (!hasChapterOutline(path)) return

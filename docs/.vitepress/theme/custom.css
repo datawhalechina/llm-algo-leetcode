@@ -210,6 +210,15 @@
   font-size: 14px;
 }
 
+.vp-doc .chapter-environment {
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: var(--tutorial-nav-accent);
+  background: var(--tutorial-sidebar-active);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
 .vp-doc .chapter-validation-heading {
   border-top: 1px solid var(--vp-c-divider);
   padding-top: 12px;
